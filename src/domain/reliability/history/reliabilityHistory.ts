@@ -1,7 +1,7 @@
 import type { PageKey } from "../types";
 import { NOVEMBER_FAILURES } from "./novemberFailures";
 import { novemberDailyField, novemberDailyMeta } from "./novemberDailyGte";
-import { novemberDailyPad4Field, novemberDailyPad4Meta } from "./novemberDailyPad4";
+import { decemberDailyField, decemberDailyMeta } from "./decemberDailyGte";
 
 function novemberDayBars(field: "costayaco" | "pad4") {
   const counts = new Map<string, number>();
@@ -213,16 +213,37 @@ export const PUTN_HISTORY: PutnMonth[] = [
     const day = meta.corteDay;
     const fmt = (v: number | null) =>
       v == null ? "—" : `${(v * 100).toFixed(2).replace(".", ",")} %`;
+    const foCount = novemberFieldCount("costayaco");
     return {
       key: "Nov",
       label: "Noviembre",
+      coverage: "abierto" as const,
+      copower: kpi(cyc.disp ?? 0, cyc.conf ?? 0, cyc.mwh, foCount),
+      gte: null,
+      gteExcelAvailability: null,
+      vonuAvailability: vonu.disp,
+      vonuReliability: vonu.conf,
+      note: `Corte al ${day} nov con reporte diario GTE (${meta.recordCount} filas): Costayaco Disp ${fmt(cyc.disp)} / Conf ${fmt(cyc.conf)} / ${cyc.mwh.toLocaleString("es-CO", { maximumFractionDigits: 0 })} MWh · ${cyc.obsCount} observaciones. Vonú Disp ${fmt(vonu.disp)} / Conf ${fmt(vonu.conf)} / ${vonu.mwh.toLocaleString("es-CO", { maximumFractionDigits: 0 })} MWh. FO-GE-033 Costayaco: ${foCount} registros (RF01–RF12). Sin cierre contractual; sábana diaria hasta el ${day}.`,
+      source: meta.sourceFile,
+    };
+  })(),
+  (() => {
+    const cyc = decemberDailyField("costayaco");
+    const vonu = decemberDailyField("vonu");
+    const meta = decemberDailyMeta();
+    const day = meta.corteDay;
+    const fmt = (v: number | null) =>
+      v == null ? "—" : `${(v * 100).toFixed(2).replace(".", ",")} %`;
+    return {
+      key: "Dic",
+      label: "Diciembre",
       coverage: "abierto" as const,
       copower: kpi(cyc.disp ?? 0, cyc.conf ?? 0, cyc.mwh, cyc.fallas),
       gte: null,
       gteExcelAvailability: null,
       vonuAvailability: vonu.disp,
       vonuReliability: vonu.conf,
-      note: `Corte al ${day} nov con reporte diario GTE (${meta.recordCount} filas): Costayaco Disp ${fmt(cyc.disp)} / Conf ${fmt(cyc.conf)} / ${cyc.mwh.toLocaleString("es-CO", { maximumFractionDigits: 0 })} MWh · ${cyc.obsCount} observaciones. Vonú Disp ${fmt(vonu.disp)} / Conf ${fmt(vonu.conf)} / ${vonu.mwh.toLocaleString("es-CO", { maximumFractionDigits: 0 })} MWh. FO-GE-033 Costayaco: ${novemberFieldCount("costayaco")} registros. Aún no hay cierre contractual.`,
+      note: `Corte al ${day} dic con reporte diario GTE (${meta.recordCount} filas): Costayaco Disp ${fmt(cyc.disp)} / Conf ${fmt(cyc.conf)} / ${cyc.mwh.toLocaleString("es-CO", { maximumFractionDigits: 1 })} MWh · ${cyc.obsCount} observaciones. Vonú Disp ${fmt(vonu.disp)} / Conf ${fmt(vonu.conf)} / ${vonu.mwh.toLocaleString("es-CO", { maximumFractionDigits: 1 })} MWh. Sin FO-GE-033 cargados en diciembre todavía.`,
       source: meta.sourceFile,
     };
   })(),
@@ -249,24 +270,18 @@ export const ACRD_HISTORY: AcrdMonth[] = [
     key: "Oct",
     label: "Octubre",
     coverage: "presentacion",
-    kpi: kpi(1, 1, 4467.2, 14),
+    kpi: kpi(1, 1, 4467.2, 13),
     note: "N+1 operacional en 100 % y 4.467,2 MWh. Probabilístico 99,80 % de disponibilidad y 99,99 % de confiabilidad. G804 queda en 97,29 % como máquina.",
     source: "Presentación Acordionero Pad 4 · octubre",
   },
-  (() => {
-    const live = novemberDailyPad4Field();
-    const meta = novemberDailyPad4Meta();
-    const fmt = (v: number | null) =>
-      v == null ? "—" : `${(v * 100).toFixed(2).replace(".", ",")} %`;
-    return {
-      key: "Nov",
-      label: "Noviembre",
-      coverage: "abierto" as const,
-      kpi: kpi(live.disp ?? 0, live.conf ?? 0, live.mwh, live.fallas),
-      note: `Corte al ${meta.corteDay} nov con reporte diario ACR (${live.days} d · ${live.units} máq.): Disp ${fmt(live.disp)} / Conf ${fmt(live.conf)} / ${live.mwh.toLocaleString("es-CO", { maximumFractionDigits: 0 })} MWh. FO documentados: ${novemberFieldCount("pad4")} (incluye parada del 12 · 9,2 MW). Aún no hay cierre N+1.`,
-      source: meta.sourceFile,
-    };
-  })(),
+  {
+    key: "Nov",
+    label: "Noviembre",
+    coverage: "presentacion",
+    kpi: kpi(1, 1, 4556.5, 1),
+    note: "Cierre GTE 01–30. N+1 operacional 100 % / 100 % y 4.556,5 MWh (1 falla máquina · G801 válvula 3 vías · 20-nov · 1,13 h). Probabilístico 98,08 % disp. / 100 % conf. G804 67,56 % por preventivo DEIF desde 21-nov (233,55 h). FO RF01–RF05 externas; RF06 única falla imputable.",
+    source: "Indicadores COPOWER ACRD · Noviembre 2026 GTE",
+  },
 ];
 
 /** Registros FO-GE-033 de noviembre 2026. No es el cierre de disponibilidad. */
@@ -293,8 +308,7 @@ export const PLATFORM_GROUPS: PlatformGroup[] = [
       { page: "indicadores", leaf: "ind-comparacion", label: "Tabla de indicadores" },
       { page: "dashboard", leaf: "dash-indicadores", label: "Indicadores del mes" },
       { page: "dashboard", leaf: "dash-contrato", label: "Metas contractuales" },
-      { page: "dashboard", leaf: "dash-resumen", label: "15 láminas" },
-      { page: "informes", leaf: "inf-conf-presentacion", label: "Informe mensual", adminOnly: true },
+      { page: "dashboard", leaf: "dash-indicadores", label: "Indicadores del mes" },
     ],
   },
   {

@@ -87,7 +87,7 @@ function App() {
     "capa-root": true,
   });
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [selectedMonth, setSelectedMonth] = useState<string>("Nov");
+  const [selectedMonth, setSelectedMonth] = useState<string>("Dic");
   const [activeWorkModuleId, setActiveWorkModuleId] = useState<string | null>(
     () => moduleForLeaf(boot.page, boot.leaf)?.id ?? null,
   );
@@ -117,10 +117,13 @@ function App() {
   );
 
   useEffect(() => {
+    // En rutas /parques/* el timeline usa PLATFORM_MONTH_ORDER; no forzar el monthOrder
+    // del leaf previo (sigue activo en estado aunque el park esté montado).
+    if (parkRoute) return;
     if (!viewContext.monthOrder.includes(selectedMonth)) {
       setSelectedMonth(defaultMonth(viewContext));
     }
-  }, [viewContext, selectedMonth]);
+  }, [viewContext, selectedMonth, parkRoute]);
 
   useEffect(() => {
     const mq = window.matchMedia(MOBILE_MQ);
@@ -541,22 +544,41 @@ function App() {
         <button type="button" className="brand-home" onClick={goHome} title="Inicio">
           <InformeLogo className="app-logo app-logo--bar" />
         </button>
-        {viewContext.fixedPeriod ? (
-          <p className="mobile-month-fixed">{viewContext.periodLabel ?? monthLabel}</p>
-        ) : (
-          <select
-            className="mobile-month-select"
-            aria-label="Mes"
-            value={selectedMonth}
-            onChange={(e) => setSelectedMonth(e.target.value)}
-          >
-            {viewContext.monthOrder.map((month) => (
-              <option key={month} value={month}>
-                {monthOptionLabel(month, viewContext)}
-              </option>
-            ))}
-          </select>
-        )}
+        <div className="mobile-topbar-filters">
+          {!isInformesOnlyRole(session.role) ? (
+            <select
+              className="mobile-park-select"
+              aria-label="Campo"
+              value={parkRoute ?? ""}
+              onChange={(e) => {
+                const next = e.target.value;
+                if (!next) goHome();
+                else openPark(next as FieldParkId);
+              }}
+            >
+              <option value="">Inicio</option>
+              <option value="costayaco">PutNorte</option>
+              <option value="vonu">Vonú</option>
+              <option value="pad4">Pad 4</option>
+            </select>
+          ) : null}
+          {timelineFixed ? (
+            <p className="mobile-month-fixed">{viewContext.periodLabel ?? monthLabel}</p>
+          ) : (
+            <select
+              className="mobile-month-select"
+              aria-label="Mes"
+              value={selectedMonth}
+              onChange={(e) => setSelectedMonth(e.target.value)}
+            >
+              {timelineMonths.map((month) => (
+                <option key={month} value={month}>
+                  {monthOptionLabel(month, monthContext)}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
         {AUTH_ENABLED ? (
         <button
           type="button"

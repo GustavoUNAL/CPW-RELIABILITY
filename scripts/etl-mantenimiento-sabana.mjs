@@ -32,8 +32,14 @@ const agostoCandidate = path.join(
   "2026-08",
   "SABANA MMTOS GEN PUTUMAYO Agosto 2026.xlsx",
 );
+const noviembreCandidate = path.join(
+  sabanaDir,
+  "2026-11",
+  "SABANA MMTOS GEN PUTUMAYO 1 (1).xlsx",
+);
 const JULIO_PATH = fs.existsSync(julioCandidate) ? julioCandidate : null;
 const AGOSTO_PATH = fs.existsSync(agostoCandidate) ? agostoCandidate : null;
+const NOVIEMBRE_PATH = fs.existsSync(noviembreCandidate) ? noviembreCandidate : null;
 const OUT = path.join(ROOT, "src/domain/reliability/reports/maintenancePlansData.ts");
 
 const MONTH_MAP = {
@@ -306,6 +312,26 @@ if (AGOSTO_PATH) {
   executions = [...executions.filter(keepAgo), ...agoExec];
   console.log(
     `overlay agosto ${path.relative(ROOT, AGOSTO_PATH)} · ${agoExec.length} ejecuciones · ${agoSlots.length} slots`,
+  );
+}
+
+if (NOVIEMBRE_PATH) {
+  const noviembre = loadSheetRows(NOVIEMBRE_PATH);
+  const novUnits = unitsFromRows(noviembre.rows);
+  const overlay = extractCalendar(noviembre.rows, novUnits.length ? novUnits : units);
+  const novDays = overlay.days.filter((row) => row.monthKey === "Nov" || (row.date ?? "").startsWith("2026-11"));
+  const novSlots = overlay.calendarSlots.filter(
+    (row) => row.monthKey === "Nov" || (row.date ?? "").startsWith("2026-11"),
+  );
+  const novExec = overlay.executions.filter(
+    (row) => row.monthKey === "Nov" || (row.date ?? "").startsWith("2026-11"),
+  );
+  const keepNov = (row) => row.monthKey !== "Nov" && !(row.date ?? "").startsWith("2026-11");
+  days = [...days.filter(keepNov), ...novDays];
+  calendarSlots = [...calendarSlots.filter(keepNov), ...novSlots];
+  executions = [...executions.filter(keepNov), ...novExec];
+  console.log(
+    `overlay noviembre ${path.relative(ROOT, NOVIEMBRE_PATH)} · ${novExec.length} ejecuciones · ${novSlots.length} slots`,
   );
 }
 

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Indicadores COPOWER PUTN · Diciembre 2026</title>
+<style>
+:root {
+  --navy: #0B1F33;
+  --teal: #0E7C66;
+  --teal-soft: #D7EFE9;
+  --bg: #F4F7F5;
+  --text: #1A2430;
+  --muted: #5B6B7A;
+  --card: #FFFFFF;
+  --line: #D5DEE6;
+  --warn: #B45309;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--text);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+body { overflow: hidden; }
+.deck { height: 100vh; width: 100vw; position: relative; }
+.slide {
+  display: none; height: 100%; width: 100%; padding: 2.2rem 3rem 3.2rem;
+  flex-direction: column; position: absolute; inset: 0;
+}
+.slide.active { display: flex; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 2px solid var(--teal); padding-bottom: .55rem; margin-bottom: 1.2rem;
+}
+.brand { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); font-weight: 700; }
+.meta { font-size: .78rem; color: var(--muted); }
+h1 { font-size: 2.1rem; color: var(--navy); margin: 0 0 .4rem; line-height: 1.15; }
+h2 { font-size: 1.55rem; color: var(--navy); margin: 0 0 .85rem; }
+h3 { font-size: 1.05rem; color: var(--navy); margin: 0 0 .45rem; }
+.lede { color: var(--muted); max-width: 52rem; line-height: 1.45; margin: 0 0 1.2rem; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; margin: 1rem 0 1.4rem; }
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 1rem 1.1rem; box-shadow: 0 1px 0 rgba(11,31,51,.04);
+}
+.kpi .label { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.kpi .value { font-size: 1.75rem; font-weight: 700; color: var(--navy); margin-top: .25rem; }
+.kpi .hint { font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+.note {
+  background: #FFF8EB; border-left: 4px solid var(--warn); padding: .75rem 1rem;
+  border-radius: 0 8px 8px 0; color: #7A4B12; font-size: .92rem; margin: .6rem 0 1rem;
+}
+.cover {
+  background: linear-gradient(145deg, #0B1F33 0%, #123A4A 48%, #0E7C66 140%);
+  color: #fff; justify-content: center;
+}
+.cover .brand, .cover .meta, .cover h1, .cover .lede { color: #fff; }
+.cover .lede { color: rgba(255,255,255,.82); }
+.cover .pill {
+  display: inline-block; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+  padding: .35rem .8rem; border-radius: 999px; font-size: .8rem; margin-bottom: 1rem;
+}
+.grid2 { display: grid; grid-template-columns: 1.1fr .9fr; gap: 1.2rem; flex: 1; min-height: 0; }
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.15rem;
+  overflow: auto;
+}
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
+.nav {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 2.6rem;
+  background: rgba(11,31,51,.92); color: #fff; display: flex; align-items: center;
+  justify-content: space-between; padding: 0 1.2rem; font-size: .82rem; z-index: 20;
+}
+.nav button {
+  background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff;
+  border-radius: 6px; padding: .25rem .7rem; cursor: pointer;
+}
+.nav button:hover { background: rgba(255,255,255,.1); }
+.pdf-frame {
+  flex: 1; width: 100%; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-height: 0;
+}
+.links a { color: var(--teal); font-weight: 600; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.list { margin: 0; padding-left: 1.1rem; line-height: 1.55; }
+.list li { margin-bottom: .35rem; }
+.tag { display:inline-block; background: var(--teal-soft); color: var(--teal); font-size:.72rem; font-weight:700;
+  padding:.15rem .45rem; border-radius:4px; margin-right:.25rem; }
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .grid2 { grid-template-columns: 1fr; }
+  .slide { padding: 1.2rem 1.2rem 3.2rem; }
+}
+</style>
+</head>
+<body>
+<div class="deck">
+  <section class="slide cover active">
+    <div class="pill">Costayaco / PUTN · Diciembre 2026</div>
+    <div class="brand">COPOWER · Confiabilidad</div>
+    <h1>Indicadores COPOWER PUTN · Diciembre 2026</h1>
+    <p class="lede">Deck preliminar · Corte 1 dic 2026. Sin FO-GE-033 cargados en diciembre todavía.</p>
+  </section>
+  <section class="slide">
+    <div class="topbar"><div class="brand">PUTN</div><div class="meta">Resumen</div></div>
+    <h2>Corte preliminar</h2>
+    <div class="note">Corte abierto / sin cierre contractual. Solo 1 día(s) en sábana GTE.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="label">Disp. CYC</div><div class="value">95,42 %</div></div>
+      <div class="kpi"><div class="label">Conf. CYC</div><div class="value">100,00 %</div></div>
+      <div class="kpi"><div class="label">MWh CYC</div><div class="value">96,8</div></div>
+      <div class="kpi"><div class="label">Vonú Disp.</div><div class="value">100,00 %</div><div class="hint">15,5 MWh</div></div>
+    </div>
+    <div class="panel" style="flex:1">
+      <h3>Máquinas Costayaco · día 2026-12-01</h3>
+      <table><thead><tr><th>Unidad</th><th>MWh</th><th>Disp.</th><th>Conf.</th></tr></thead>
+      <tbody><tr><td>CPW-04</td><td>17,4</td><td>100,00 %</td><td>100,00 %</td></tr><tr><td>CPW-02</td><td>15,1</td><td>100,00 %</td><td>100,00 %</td></tr><tr><td>CPW-01</td><td>15</td><td>100,00 %</td><td>100,00 %</td></tr><tr><td>CPW-05</td><td>14,2</td><td>100,00 %</td><td>100,00 %</td></tr><tr><td>CPW-06</td><td>13,1</td><td>100,00 %</td><td>100,00 %</td></tr><tr><td>CPW-03</td><td>12,2</td><td>100,00 %</td><td>100,00 %</td></tr><tr><td>CPW-07</td><td>4,8</td><td>54,17 %</td><td>100,00 %</td></tr><tr><td>CPW-11</td><td>3,3</td><td>100,00 %</td><td>100,00 %</td></tr><tr><td>CPW-12</td><td>1,7</td><td>100,00 %</td><td>100,00 %</td></tr><tr><td>CPW-10</td><td>0</td><td>100,00 %</td><td>100,00 %</td></tr></tbody></table>
+    </div>
+  </section>
+  <section class="slide">
+    <div class="topbar"><div class="brand">PUTN</div><div class="meta">Notas</div></div>
+    <h2>Estado del mes</h2>
+    <div class="panel">
+      <ul class="list">
+        <li>Datos vivos desde reporte diario GTE diciembre.</li>
+        <li>Vonú conf. 100,00 % · 2 máquinas.</li>
+        <li>Sin pack Pad 4 diciembre ni FO cargados.</li>
+        <li>Fuente: data/Costayaco/operacion/reporte-diario/2026-12/1. REPORTE DIARIO DE OPERACIONES COSTAYACO DICIEMBRE.xlsx</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<div class="nav">
+  <div>
+    <button type="button" id="prev">← Anterior</button>
+    <button type="button" id="next" style="margin-left:.4rem">Siguiente →</button>
+  </div>
+  <div id="counter">1 / 1</div>
+  <div>PUTN · Dic 2026</div>
+</div>
+
+
+<script>
+(function(){
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  const counter = document.getElementById('counter');
+  function show(n){
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    if (counter) counter.textContent = (i+1) + ' / ' + slides.length;
+  }
+  document.getElementById('prev').addEventListener('click', () => show(i-1));
+  document.getElementById('next').addEventListener('click', () => show(i+1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i+1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i-1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length-1);
+  });
+  show(0);
+})();
+</script>
+
+</body>
+</html>

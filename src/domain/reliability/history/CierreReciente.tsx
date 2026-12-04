@@ -20,7 +20,7 @@ const mwh = (value: number | null | undefined) =>
 export function CierreReciente({ month, monthLabel, onOpen }: Props) {
   const putn = PUTN_HISTORY.find((row) => row.key === month);
   const acrd = ACRD_HISTORY.find((row) => row.key === month);
-  const abierto = month === "Nov";
+  const abierto = month === "Nov" || month === "Dic";
   const [open, setOpen] = useState(false);
   const series = PUTN_HISTORY.map((row) => ({
     mes: row.label.slice(0, 3),

@@ -39,6 +39,7 @@ import { InformeCopowerConfiabilidad } from "./InformeCopowerConfiabilidad";
 import { FacturacionDashboard } from "./FacturacionDashboard";
 import { NovemberRecords } from "../history/NovemberRecords";
 import { GRAN_TIERRA_MONTHLY_DATA, type GranTierraMonthKey } from "./granTierraMonthly";
+import { DashboardLaminasPage } from "./DashboardViews";
 
 type Props = {
   leafId: string;
@@ -228,6 +229,9 @@ export function InformesResultadosDashboard({ leafId, month, monthLabel }: Props
     return <InformeCopowerConfiabilidad leafId={leafId} month={month} monthLabel={monthLabel} />;
   }
     if (leafId === "inf-conf-resumen" || leafId.startsWith("inf-conf-")) {
+      if (leafId === "inf-conf-presentacion") {
+        return <DashboardLaminasPage month={month} monthLabel={monthLabel} />;
+      }
       const gteReady = month in GRAN_TIERRA_MONTHLY_DATA;
       const gteMonth = (gteReady ? month : "Ago") as GranTierraMonthKey;
       const gteLabel = gteReady ? monthLabel : "Agosto";

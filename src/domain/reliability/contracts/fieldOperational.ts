@@ -8,11 +8,7 @@ import {
   type GranTierraMonthKey,
 } from "../reports/granTierraMonthly";
 import type { FieldKey } from "./fieldAssets";
-import {
-  novemberDailyField,
-  novemberDailyHasData,
-  novemberDailyMeta,
-} from "../history/novemberDailyGte";
+import { putnDailyField, putnDailyHasData, putnDailyMeta } from "../history/putnDailyGte";
 
 const CAMPO: Record<FieldKey, string> = {
   costayaco: "COSTAYACO",
@@ -63,12 +59,13 @@ function assetForField(fieldKey: FieldKey, asset: string) {
   return fieldKey === "costayaco" ? /costayaco/i.test(asset) : /von/i.test(asset);
 }
 
-function fromNovemberDaily(
+function fromPutnDaily(
+  month: string,
   fieldKey: Extract<FieldKey, "costayaco" | "vonu">,
   reportLabel: string,
 ): FieldOperationalData {
-  const live = novemberDailyField(fieldKey);
-  const meta = novemberDailyMeta();
+  const live = putnDailyField(month, fieldKey);
+  const meta = putnDailyMeta(month);
   const gasKwh = live.unitsDetail
     .filter((u) => /GAS/i.test(u.fuel))
     .reduce((s, u) => s + u.kwh, 0);
@@ -107,14 +104,14 @@ export function getFieldOperational(
   const campo = CAMPO[fieldKey];
   const reportLabel = report === "gran_tierra" ? "Gran Tierra Energy" : "COPOWER";
 
-  // Noviembre abierto: el pack diario GTE (carpeta reporte-diario/2026-11) alimenta GTE.
+  // Mes abierto PutNorte: pack diario GTE (reporte-diario/AAAA-MM) alimenta indicadores.
   if (
     !snap &&
     report === "gran_tierra" &&
-    novemberDailyHasData(month) &&
+    putnDailyHasData(month) &&
     (fieldKey === "costayaco" || fieldKey === "vonu")
   ) {
-    return fromNovemberDaily(fieldKey, reportLabel);
+    return fromPutnDaily(month, fieldKey, reportLabel);
   }
 
   if (!snap) {

@@ -81,6 +81,11 @@ export function novemberDailyPad4Field(): Pad4DailySnap {
   return DATA.field;
 }
 
+/**
+ * Noviembre ya cerró por presentación GTE (N+1). La sábana JSON se
+ * conserva como detalle histórico, pero no alimenta el mes “abierto” de la UI.
+ */
 export function novemberDailyPad4HasData(month: string): boolean {
-  return month === "Nov" || month === DATA.month;
+  void month;
+  return false;
 }

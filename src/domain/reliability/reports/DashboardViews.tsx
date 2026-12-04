@@ -36,7 +36,7 @@ import { AGOSTO_WEEKLY_PLANNING, informeMonthCoverage } from "./agostoWeeklyPlan
 import { INVENTORY_MINIMUMS } from "./inventoryMinimumsData";
 import { getInventoryItemsWithOverrides } from "./inventoryPlanningCritical";
 import { InformeMonthCoverageBanner } from "./InformeMonthCoverageBanner";
-import { InformeConfiabilidadPdfDeck } from "./InformeConfiabilidadPdfDeck";
+import { MonthlyPresentationBoard } from "./MonthlyPresentationBoard";
 
 const META = CONTRACTUAL_KPI_TARGETS.reliability;
 const META_PCT = META * 100;
@@ -304,7 +304,7 @@ function DualValueCard({
 export function DashboardLaminasPage({ month, monthLabel }: { month: string; monthLabel: string }) {
   return (
     <div className="dash-module icpdf-page dash-laminas-page">
-      <InformeConfiabilidadPdfDeck month={month} monthLabel={monthLabel} />
+      <MonthlyPresentationBoard month={month} monthLabel={monthLabel} />
     </div>
   );
 }

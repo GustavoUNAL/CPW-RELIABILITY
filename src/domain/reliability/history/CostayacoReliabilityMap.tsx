@@ -65,7 +65,7 @@ export function CostayacoReliabilityMap({
   const setFocus = (next: SystemNode["id"] | null) => {
     const value = next === "parque" ? null : next;
     if (onFocusOrigin) {
-      onFocusOrigin(value && value !== "parque" ? (value as FailureOrigin) : null);
+      onFocusOrigin(value ? (value as FailureOrigin) : null);
       return;
     }
     setLocalFocus(next);

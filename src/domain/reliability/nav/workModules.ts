@@ -1,9 +1,9 @@
 import {
   Factory,
   LayoutDashboard,
+  ListChecks,
   MapPin,
   MapPinned,
-  Presentation,
   Search,
   type LucideIcon,
 } from "lucide-react";
@@ -42,8 +42,8 @@ export const WORK_MODULES: WorkModule[] = [
   },
   {
     id: "costayaco",
-    label: "Costayaco",
-    hint: "Meta 98 %",
+    label: "PutNorte",
+    hint: "Costayaco · meta 98 %",
     icon: MapPin,
     items: [
       { label: "Resumen", page: "campos", leaf: "cfg-campos-costayaco-resumen" },
@@ -97,10 +97,9 @@ export const WORK_MODULES: WorkModule[] = [
   {
     id: "reunion",
     label: "Reunión",
-    hint: "Indicadores con GTE",
-    icon: Presentation,
+    hint: "Agenda e indicadores GTE",
+    icon: ListChecks,
     items: [
-      { label: "Presentación", page: "dashboard", leaf: "dash-resumen" },
       { label: "Indicadores", page: "dashboard", leaf: "dash-indicadores" },
       { label: "Tabla de indicadores", page: "indicadores", leaf: "ind-comparacion" },
       { label: "Metas", page: "dashboard", leaf: "dash-contrato" },
@@ -125,8 +124,8 @@ export const WORK_MODULES: WorkModule[] = [
 export const HOME_MODULE_IDS = ["parque", "costayaco", "vonu", "pad4", "analisis", "reunion"] as const;
 
 export const PARK_OPTIONS = [
-  { id: "parque", label: "Parque", detail: "Costayaco, Vonú y Pad 4" },
-  { id: "costayaco", label: "Costayaco", detail: "Meta de disponibilidad 98 %" },
+  { id: "parque", label: "Parque", detail: "PutNorte, Vonú y Pad 4" },
+  { id: "costayaco", label: "PutNorte", detail: "Costayaco · meta 98 %" },
   { id: "vonu", label: "Vonú", detail: "Meta de disponibilidad 90 %" },
   { id: "pad4", label: "Pad 4", detail: "Acordionero, otro contrato" },
 ] as const;

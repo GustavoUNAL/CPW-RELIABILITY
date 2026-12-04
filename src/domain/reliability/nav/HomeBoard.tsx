@@ -3,8 +3,9 @@ import { useMemo } from "react";
 import type { FieldParkId } from "./urlRouting";
 import { PARK_PROFILE } from "./ParkDossier";
 import { NOVEMBER_2026 } from "../history/reliabilityHistory";
-import { fmtHours, quantifiedNovember, reliabilitySnapshot } from "../history/failureMetrics";
-import { novemberDailyField, novemberDailyMeta } from "../history/novemberDailyGte";
+import { quantifiedNovember, reliabilitySnapshot } from "../history/failureMetrics";
+import { putnDailyField, putnDailyMeta, putnOpenMonthHint } from "../history/putnDailyGte";
+import { pad4DailyField, pad4OpenMonthHint } from "../history/pad4Daily";
 import type { WorkModule } from "./workModules";
 import type { PageKey } from "../types";
 
@@ -20,18 +21,23 @@ function pctShort(v: number | null | undefined) {
 }
 
 export function HomeBoard({ monthLabel, activePark, onOpenPark }: Props) {
-  const meta = novemberDailyMeta();
+  const liveMonth = putnOpenMonthHint();
+  const pad4Month = pad4OpenMonthHint();
+  const meta = putnDailyMeta(liveMonth);
   const pulses = useMemo(() => {
-    const cycLive = novemberDailyField("costayaco");
-    const vonuLive = novemberDailyField("vonu");
+    const cycLive = putnDailyField(liveMonth, "costayaco");
+    const vonuLive = putnDailyField(liveMonth, "vonu");
+    const padLive = pad4DailyField(pad4Month);
     const cycFo = reliabilitySnapshot(quantifiedNovember(["costayaco"]));
-    const pad = reliabilitySnapshot(quantifiedNovember(["pad4"]));
+    const padFo = reliabilitySnapshot(quantifiedNovember(["pad4"]));
+    const foHint =
+      liveMonth === "Nov" ? ` · ${cycFo.events} FO` : cycLive.fallas ? ` · ${cycLive.fallas} FO` : "";
     return {
-      costayaco: `${pctShort(cycLive.disp)} · ${Math.round(cycLive.mwh)} MWh · ${cycFo.events} FO`,
+      costayaco: `${pctShort(cycLive.disp)} · ${Math.round(cycLive.mwh)} MWh${foHint}`,
       vonu: `${pctShort(vonuLive.disp)} · ${Math.round(vonuLive.mwh)} MWh`,
-      pad4: `${pad.events} FO · ${fmtHours(pad.downtimeHours)} · parada ${NOVEMBER_2026.trip}`,
+      pad4: `${pctShort(padLive.disp)} · ${Math.round(padLive.mwh)} MWh · ${padFo.events} FO · parada ${NOVEMBER_2026.trip}`,
     };
-  }, []);
+  }, [liveMonth, pad4Month]);
 
   const parks: { id: FieldParkId; icon: typeof MapPin; figure: string }[] = [
     { id: "costayaco", icon: MapPin, figure: pulses.costayaco },
@@ -43,7 +49,8 @@ export function HomeBoard({ monthLabel, activePark, onOpenPark }: Props) {
     <div className="home-board">
       <header className="home-hero">
         <p className="eyebrow">
-          {monthLabel} · corte {meta.corteDay}
+          {liveMonth === "Dic" ? "Diciembre" : liveMonth === "Nov" ? "Noviembre" : monthLabel} · corte{" "}
+          {meta.corteDay}
         </p>
         <h1>Parques</h1>
         <p>Corte con reporte diario GTE. Entre a cada parque para indicadores y gráficas.</p>

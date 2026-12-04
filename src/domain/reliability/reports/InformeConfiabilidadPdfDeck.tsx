@@ -937,12 +937,12 @@ export function InformeConfiabilidadPdfDeck({ month, monthLabel }: Props) {
                 <article className="tone-blue">
                   <span>Sistema N · Costayaco</span>
                   <strong>
-                    {model.sistemaCyc
+                    {model.sistemaCyc?.disponibilidadPct != null
                       ? `${model.sistemaCyc.disponibilidadPct.toFixed(2)} %`
                       : pct(model.fieldCyc.disp)}
                   </strong>
                   <small>
-                    {model.sistemaCyc
+                    {model.sistemaCyc?.confiabilidadPct != null
                       ? `vs jul 80,65 % · Conf. ${model.sistemaCyc.confiabilidadPct.toFixed(0)} %`
                       : `${n(model.fieldCyc.units)} und · uso ${pct(model.fieldCyc.uso, 1)}`}
                   </small>
@@ -950,7 +950,7 @@ export function InformeConfiabilidadPdfDeck({ month, monthLabel }: Props) {
                 <article className={model.fieldVonu.disp != null && model.fieldVonu.disp < META_VONU ? "is-warn" : "is-ok"}>
                   <span>Sistema N · Vonú</span>
                   <strong>
-                    {model.sistemaVonu
+                    {model.sistemaVonu?.disponibilidadPct != null
                       ? `${model.sistemaVonu.disponibilidadPct.toFixed(2)} %`
                       : pct(model.fieldVonu.disp)}
                   </strong>
@@ -2182,7 +2182,7 @@ export function InformeConfiabilidadPdfDeck({ month, monthLabel }: Props) {
             Costayaco ni Vonú. Confiabilidad 100 % en todas las unidades y sistemas. El parque
             entrega {n((model.gte ?? model.cpw)?.kpi.generationMwh ?? model.genMwh, 1)} MWh.
             Sistema N Costayaco pasa de 80,65 % (julio) a{" "}
-            {model.sistemaCyc
+            {model.sistemaCyc?.disponibilidadPct != null
               ? `${model.sistemaCyc.disponibilidadPct.toFixed(2)} %`
               : pct(model.disp.dispOficial)}
             ; Sistema CPW +5,73 % en energía vs julio.
@@ -2195,7 +2195,7 @@ export function InformeConfiabilidadPdfDeck({ month, monthLabel }: Props) {
           </li>
           <li>
             <strong>Vonú controlada.</strong> Sistema N Vonú{" "}
-            {model.sistemaVonu
+            {model.sistemaVonu?.disponibilidadPct != null
               ? `${model.sistemaVonu.disponibilidadPct.toFixed(2)} %`
               : pct(model.fieldVonu.disp)}{" "}
             (bajo julio, dentro de meta ≥ 90 %). Sin señal correctiva; la baja se mantiene trazable

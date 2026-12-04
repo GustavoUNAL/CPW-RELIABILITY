@@ -157,6 +157,130 @@ export const NOVEMBER_FAILURES: NovemberFailure[] = [
     units: ["CPW04"],
   },
   {
+    field: "costayaco",
+    day: "2026-11-21",
+    rf: "RF08",
+    file: "FO-GE-033_RF08 - 21-11-2026 - MRU.xlsx",
+    proceso: "Generación de energía",
+    title:
+      "A las 14:55 se presentó una perturbación eléctrica de origen externo en el circuito de 34,5 kV de Villagarzón. Las tend…",
+    antecedentes:
+      "El 21 de noviembre de 2026 el parque de Generación Costayaco operaba con una carga total aproximada de 6.200 kW. Las unidades CPW-01, CPW-02 y CPW-04 funcionaban con gas MQT a 152 psi. CPW-11 y los equipos Jinan 01 y 02 funcionaban con gas CYC y gas Vonu. CPW-10 y CPW-12 estaban disponibles.\n\nLas unidades CPW-03, CPW-05, CPW-06 y CPW-07 funcionaban con gas tratado proveniente de la MRU. En el momento del evento estaban en paralelo con parámetros eléctricos normales y aportaban en conjunto cerca de 2.740 kW, CPW-03 con 627 kW, CPW-05 con 730 kW, CPW-06 con 686 kW y CPW-07 con 697 kW, a 60,0 Hz.",
+    descripcion:
+      "A las 14:55 se presentó una perturbación eléctrica de origen externo en el circuito de 34,5 kV de Villagarzón. Las tendencias de los controladores registraron el evento unos 2 a 3 segundos antes de la salida de las unidades, la tensión de barra subió de forma transitoria de 462 V a 485 V, y hubo oscilaciones de potencia activa y reactiva en CPW-06 y CPW-07 y una variación de potencia reactiva en CPW-03. Los grupos electrógenos soportaron la perturbación dentro de sus márgenes de diseño y ninguna de sus protecciones eléctricas actuó.\n\nAl mismo tiempo, la unidad MRU, que suministra el gas tratado, salió de operación de forma automática. Al recibir la señal de salida de la MRU, el sistema de control de los motores Jenbacher activó la secuencia de parada segura Shutdown salida por MRU",
+    analisis:
+      "Causa inmediata\n\nEl 21 de noviembre de 2026, a las 14:55, salieron de servicio las unidades CPW-03, CPW-05, CPW-06 y CPW-07, que operan con gas tratado suministrado por la MRU.\nLa salida no se debió a una falla interna de los grupos electrógenos, sus protecciones eléctricas no actuaron y los parámetros de operación estaban dentro de rango de operación cuando llegó la señal de parada.\n\nHipótesis de causa raíz\n\nEl evento iniciador fue una perturbación eléctrica en la red externa, asociada a una alarma por sobrecorriente en el circuito de 34,5 kV de Villagarzón que reportó el operador de red, las tendencias de los controladores muestran una sobretensión transitoria en la barra, de 462 V a 485 V, y oscilaciones de potencia activa y reactiva unos dos a tres segundos antes de la parada. y el personal de Soenergy reportó como causa probable una perturbación eléctrica.",
+    acciones:
+      "Se revisaron las alarmas y el historial de eventos de CPW-03, CPW-05, CPW-06 y CPW-07. Las unidades no presentaron daños; se restablecieron las alarmas y, en coordinación con el CCM, quedaron disponibles en reserva (Stand By) para sincronizar cuando la MRU volviera a operar.",
+    partes: "",
+    pruebas:
+      "Se restablecieron las alarmas en los controladores y se verificaron los parámetros de operación de las unidades CPW-03, CPW-05, CPW-06 y CPW-07, sin encontrar anomalías. Las unidades quedaron disponibles en reserva (Stand By). El arranque y la sincronización se harán en coordinación con el operador del CCM, según la demanda y la disponibilidad de gas tratado de la MRU.",
+    mejora:
+      "Validar con el equipo de operación en campo el protocolo de salida y de entrada de la MRU.",
+    observaciones:
+      "CPW03: salida 14:55, entrada 17:07, fuera de servicio 2 h 12 min.\nCPW05: salida 14:55, entrada 16:43, fuera de servicio 1 h 48 min.\nCPW06: salida 14:55, entrada 16:52, fuera de servicio 1 h 57 min.\nCPW07: salida 14:55, entrada 16:44, fuera de servicio 1 h 49 min.\nCausa: Salida de la MRU.",
+    units: ["CPW03", "CPW05", "CPW06", "CPW07"],
+  },
+  {
+    field: "costayaco",
+    day: "2026-11-25",
+    rf: "RF09",
+    file: "FO-GE-033_RF09 - 25-11-2026 - CPW-07.xlsx",
+    proceso: "Generación de energía",
+    title:
+      'A las 11:14:14 del 25-11-2026, la CPW-07 disparó por "3000 Shd Comun IE650", y el interruptor de generador abrió. Al mo…',
+    antecedentes:
+      "El 25-11-2026 el parque operaba aislado del SIN. A las 10:14 la demanda era de 9,81 MW, con 2,8 MW de reserva y 1,9 MW de potencia rodante disponible. La CPW-07 entregaba 630 kW en reparto de carga, alimentada con gas tratado de la MRU. Del mismo suministro dependían CPW-03, CPW-05 y JIN-11, y entre las cuatro unidades sumaban 2.370 kW. Entre las 10:48 y las 10:57 la temperatura de entrada de gas a la MRU fluctuó. Hacia las 11:06 cambió de nivel y a las 11:14:00 marcaba 99,00. La temperatura de gas CYC subió de forma sostenida y llegó a 109,78. Desde las 11:08 aproximadamente, la intensidad de detonación aumentó al mismo tiempo en la mayoría de los cilindros.",
+    descripcion:
+      'A las 11:14:14 del 25-11-2026, la CPW-07 disparó por "3000 Shd Comun IE650", y el interruptor de generador abrió. Al momento del disparo la unidad entregaba 584 kW. Las condiciones eléctricas eran normales: 59,99 Hz, tensiones y corrientes balanceadas. Esto ubica el origen de la falla en el motor, con detonación generalizada como causa más probable. La unidad se restableció y volvió a sincronizar a las 11:18:10, tras 3 min 56 s fuera de línea.',
+    analisis:
+      'Causa inmediata\n\nLa CPW-07 salió de servicio porque actuó la protección por alta detonación (High Knock) del control del motor. Desde las 11:08 la intensidad de detonación subió al mismo tiempo en la mayoría de los cilindros. Antes del disparo la potencia ya había bajado de 630 a 584 kW, debido a que se estaba reduciendo carga para contener la detonación. Al no lograr mantenerla dentro del límite de la protección, a las 11:14:14 ejecutó el shutdown de seguridad "3000 Shd Comun IE650".\n\nHipótesis de causa raíz\n\nLa hipótesis es una variación de gas en la MRU. El aumento de la temperatura de proceso habría entregado al motor un gas con menor número de metano, más propenso a detonar. Esto explica que la detonación apareciera en todos los cilindros a la vez, mientras la temperatura del gas seguía subiendo. Como hipótesis alterna está una temperatura de mezcla elevada por el intercooler o el circuito de agua de baja temperatura.',
+    acciones:
+      "Se revisaron las alarmas y eventos del sistema de control y se confirmó que el disparo correspondió a la protección por alta detonación del control del motor. También se inspeccionaron los principales parámetros operativos y eléctricos del generador.",
+    partes: "",
+    pruebas:
+      "Después del rearme, la unidad arrancó a las 11:16:15 y alcanzó velocidad nominal. La sincronización se completó a las 11:18:10, y desde ahí la unidad tomó carga en reparto con velocidad estable de 1.800 rpm.",
+    mejora:
+      "Se propone vigilar la temperatura del gas a la salida de la MRU. Si sale de rango y es posible de realizar, el operador coordina su corrección con operaciones de la MRU y traslada carga a unidades con otro suministro de gas.",
+    observaciones: "Fuera de línea 3 min 56 s (11:14:14 a 11:18:10), por disparo por alta detonación",
+    units: ["CPW07"],
+  },
+  {
+    field: "costayaco",
+    day: "2026-11-27",
+    rf: "RF10",
+    file: "FO-GE-033_RF10 - 27-11-2026 - SD General.xlsx",
+    proceso: "Generación de energía",
+    title:
+      "A las 06:09 se presentó la apertura del RL, lo cual dejó el sistema en isla con un desbalance de carga y sobrefrecuencia de hasta 63,9 Hz. Sin el soporte del…",
+    antecedentes:
+      "El 27 de noviembre de 2026, el sistema de generación del campo operaba dentro de sus parámetros normales. Atendía una demanda de 11,32 MW con diez unidades en servicio, generación a gas Copower y Jinan, la turbina Taurus 60, un grupo diésel y 2,0 MW importados del SIN. Ninguna unidad registró alarmas antes del evento. La reserva rodante efectiva en isla era de unos 2,0 MW, y parte de la generación a gas dependía del gas tratado en la MRU",
+    descripcion:
+      "A las 06:09 se presentó la apertura del RL, lo cual dejó el sistema en isla con un desbalance de carga y sobrefrecuencia de hasta 63,9 Hz. Sin el soporte del SIN, la turbina de SoEnergy salió de línea, seguida por el disparo de las unidades a gas tratado MRU (CPW-07, CPW-03 y CPW-05). Esto provocó el colapso de frecuencia y la salida de las unidades a gas Moqueta y del campo Vonu.",
+    analisis:
+      "Causa inmediata:\nLa perturbación transitoria en la red externa provocó una caida de tensión y la apertura del RL, dejando el sistema en isla con sobrefrecuencia. La perturbación también sacó de línea la MRU, lo que interrumpió el gas tratado y causó la salida de CPW-07, CPW-03 y CPW-05, sumado a la salida de la turbina. El déficit de generación llevó la frecuencia a 49–53 Hz y las protecciones de baja frecuencia sacaron las demás unidades.\n\nHipótesis de causa raíz:\nSe tiene como hipótesis que la apertura del RL, originada por una perturbación en la red externa, dejó el sistema en isla con un desbalance de carga superior a su capacidad de respuesta. La salida simultánea de la MRU interrumpió el gas tratado de tres unidades, redujo aún más la generación disponible y llevó al colapso de frecuencia, ante el cual las protecciones actuaron de forma oportuna.",
+    acciones:
+      "Se revisaron los registros de eventos y alarmas de las unidades para el análisis de la falla y la elaboración del informe preliminar.",
+    partes: "",
+    pruebas:
+      "En coordinación con el operador del CCM, se realizó el arranque escalonado de los equipos de acuerdo con la demanda requerida y la capacidad disponible del sistema. Se restablecieron las alarmas en los controles de los equipos involucrados y se verificó que sus parámetros operativos se encontraran dentro de los rangos normales.",
+    mejora:
+      "Se recomienda implementar un protocolo de restablecimiento de la generación después de un SD general, que defina la secuencia de arranque de las unidades según la disponibilidad de gas",
+    observaciones:
+      "CPW-02: 48 min\nCPW-04: 1 h 13 min\nJIN-01: 1 h 31 min\nJIN-02: 1 h 41 min\nCPW-01: 3 h 01 min\nCPW-07: 4 h 51 min\nCPW-03: 5 h 08 min\nCausa: SD General campo CYC.",
+    units: ["CPW02", "CPW04", "JIN-01", "JIN-02", "CPW01", "CPW07", "CPW03"],
+  },
+  {
+    field: "costayaco",
+    day: "2026-11-29",
+    rf: "RF11",
+    file: "FO-GE-033_RF11 - 29-11-2026 - SD General.xlsx",
+    proceso: "Generación de energía",
+    title:
+      "A las 06:20 se produjo un shutdown general en el campo Costayaco, originado por la salida de la turbina de generación SoEnergy, que actuaba como referencia e…",
+    antecedentes:
+      "El 29-11-2026 el campo Costayaco operaba en isla, sin aporte del SIN, con una demanda de 9,19 MW. La generación a gas Copower aportaba 5,09 MW, la turbina de SoEnergy 3,28 MW y las unidades diésel 0,82 MW, con una reserva rodante de 2,0 MW y todos los equipos en condiciones normales de operación. A las 06:20 se produjo la salida de la turbina SoEnergy, que derivó en el shutdown general del campo y en la pérdida total de la generación.",
+    descripcion:
+      "A las 06:20 se produjo un shutdown general en el campo Costayaco, originado por la salida de la turbina de generación SoEnergy, que actuaba como referencia eléctrica del sistema. Con la pérdida de esta referencia, las demás unidades salieron de línea en cascada. Primero salió la turbina SoEnergy, luego los equipos asociados al sistema de gas tratado y, por último, los equipos asociados a los sistemas de gas de Moqueta y del campo Vonú.",
+    analisis:
+      "Causa inmediata\n\nEl origen del evento fue el disparo de la turbina SoEnergy, que operaba como unidad de referencia de frecuencia y tensión del sistema en isla. Con su salida se perdieron 3,28 MW de generación, mientras la reserva rodante disponible era de 2,0 MW. El déficit de potencia activa y reactiva produjo una caida de tensión al 79 % de la nominal, que activó el disparo externo de los interruptores de CPW04, CPW05 y CPW07. El rechazo de carga posterior llevó a CPW01, CPW02 y CPW03 a 71 Hz, con actuación de la protección G f>2, y el sistema terminó en un colapso en cascada.\n\nHipótesis de causa raíz\n\nSe plantea como hipótesis una falla interna de la turbina SoEnergy como evento inicial. La propagación hasta la pérdida total de la generación se atribuye a un despacho con una reserva rodante inferior a la potencia de la unidad mayor, lo que incumple el criterio de seguridad N-1.",
+    acciones:
+      "Se analizaron los registros de eventos, alarmas y variables eléctricas de los generadores CPW para reconstruir la secuencia de disparos y elaborar el informe preliminar de falla.",
+    partes: "",
+    pruebas:
+      "1. En coordinación con el operador del CCM, se dejaron los equipos disponibles para el arranque según la demanda requerida y la capacidad disponible del sistema.\n2. Se restablecieron las alarmas en los controladores y se verificaron los parámetros operativos de los equipos involucrados antes de su sincronización.",
+    mejora:
+      "Se recomienda implementar un protocolo de restablecimiento de la generación después de un SD general, que defina la secuencia de arranque de las unidades según la disponibilidad de gas",
+    observaciones:
+      "CPW-01: salida 06:20, entrada 07:11, fuera de servicio 51 min\nCPW-02: salida 06:20, entrada 07:05, fuera de servicio 45 min\nCPW-03: salida 06:20, entrada 11:10, fuera de servicio 4 h 50 min\nCPW-04: salida 06:20, entrada 07:23, fuera de servicio 1 h 03 min\nCPW-05: salida 06:20, entrada 11:25, fuera de servicio 5 h 05 min\nCPW-07: salida 06:20, entrada 11:00, fuera de servicio 4 h 40 min\nJINAN-1: salida 06:20, entrada 08:50, fuera de servicio 2 h 30 min\nJINAN-2: salida 06:20, entrada 08:55, fuera de servicio 2 h 35 min",
+    units: ["CPW01", "CPW02", "CPW03", "CPW04", "CPW05", "CPW07", "JIN-01", "JIN-02"],
+  },
+  {
+    field: "costayaco",
+    day: "2026-11-30",
+    rf: "RF12",
+    file: "FO-GE-033_RF12 - 30-11-2026 -CPW11-CPW12.xlsx",
+    proceso: "Generación de energía",
+    title:
+      "A las 05:11 horas, los equipos de generación CPW11 y CPW12 recibieron de forma simultánea una orden remota de parada por comunicación mientras operaban en pa…",
+    antecedentes:
+      "El 30 de noviembre de 2026 el Centro de Generación Costayaco operaba bajo parámetros normales, con una carga total de 5.530 kW y ocho máquinas de Copower en línea. CPW11 y CPW12 operaban en paralelo con 365 y 372 kW. A las 05:11 ambos equipos liberaron carga por una orden remota de parada recibida por comunicación y quedaron en vacío hasta su reconexión a las 05:14 horas.",
+    descripcion:
+      "A las 05:11 horas, los equipos de generación CPW11 y CPW12 recibieron de forma simultánea una orden remota de parada por comunicación mientras operaban en paralelo bajo condiciones normales. La orden abrió sus interruptores de generador y sacó 737 kW de la barra. Un minuto antes, ambos controladores habían registrado la pérdida momentánea del nodo CAN ID 28. Los motores permanecieron operativos en vacío y reingresaron en línea en reparto de carga a las 05:14 horas, mediante cierre del interruptor.",
+    analisis:
+      "Causa inmediata\n\nApertura de los interruptores de generador de CPW11 y CPW12 por una orden de parada remota recibida por comunicación con los equipos. Se produjo una salida total de 737 kW, y los motores permanecieron operativos en vacío.\n\nHipótesis de causa raíz\n\nComo hipótesis se tiene que el equipo maestro de comunicación que envía órdenes a los controladores DEIF perdió momentáneamente el enlace con CPW11 y CPW12 hacia las 05:10 horas. Al restablecer comunicación, habría emitido una orden de parada a ambos equipos de forma simultánea. Como factor contribuyente se considera una perturbación en la red de comunicaciones o en su alimentación común.",
+    acciones:
+      "Se revisaron las conexiones, bornes y terminales del bus de comunicación CAN en los tableros de control de CPW11 y CPW12, sin evidenciar conductores sueltos ni daños en el cableado.",
+    partes: "",
+    pruebas:
+      "A las 05:14 horas se cerraron los interruptores de generador en coordinación con el operador del CCM. Ambos equipos tomaron carga en rampa y quedaron operativos en reparto de carga, con potencia, tensión y frecuencia estables.",
+    mejora:
+      "Se recomienda hacer seguimiento semanal de los registros de alarmas y eventos de los controladores DEIF de CPW11 y CPW12.",
+    observaciones:
+      "Tiempo fuera de línea\n\nCPW11: 3 minutos 15 segundos, desde las 05:11:22 hasta las 05:14:37 horas.\nCPW12: 3 minutos 17 segundos, desde las 05:11:16 hasta las 05:14:33 horas.\n\nCausa: Apertura de los interruptores de CPW11 y CPW12 por una orden de parada remota.",
+    units: ["CPW11", "CPW12"],
+  },
+  {
     field: "pad4",
     day: "2026-11-01",
     rf: "RF01",

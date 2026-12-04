@@ -172,7 +172,7 @@ export const LEAF_PATH: Record<string, string> = {
   "inf-cpw-eficiencia": "copower/eficiencia",
   "inf-cpw-conclusiones": "copower/conclusiones",
   "inf-conf-facturacion": "facturacion",
-  "inf-conf-presentacion": "informe-mensual",
+  "inf-conf-presentacion": "presentacion",
 
   // admin
   "admin-usuarios": "usuarios",
@@ -249,12 +249,18 @@ export function findModuleForLeaf(leafId: string): NavModule | undefined {
   return PROJECT_NAV_TREE.find((m) => moduleHasLeaf(m, leafId));
 }
 
+/** Bookmarks antiguos → slug actual. */
+const LEGACY_LEAF_SLUGS: Record<string, string> = {
+  "informe-mensual": "presentacion",
+};
+
 /** Resuelve slug → leafId dentro del módulo (evita colisiones tipo `resumen`). */
 function leafIdFromSlug(mod: NavModule, slug: string): string | null {
+  const normalized = LEGACY_LEAF_SLUGS[slug] ?? slug;
   for (const [leafId, leafSlug] of Object.entries(LEAF_PATH)) {
-    if (leafSlug === slug && moduleHasLeaf(mod, leafId)) return leafId;
+    if (leafSlug === normalized && moduleHasLeaf(mod, leafId)) return leafId;
   }
-  if (moduleHasLeaf(mod, slug)) return slug;
+  if (moduleHasLeaf(mod, normalized)) return normalized;
   return null;
 }
 

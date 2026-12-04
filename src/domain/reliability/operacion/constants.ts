@@ -46,7 +46,7 @@ export const EQUIPOS: Equipo[] = [
 export const EQUIPO_BY_ID = Object.fromEntries(EQUIPOS.map((e) => [e.id, e])) as Record<string, Equipo>;
 
 export const DEFAULT_SOURCE_XLSX =
-  "data/Costayaco/operacion/reporte-diario/2026-11/Reporte Diario de Operaciones GTE.xlsx";
+  "data/Costayaco/operacion/reporte-diario/2026-11/1. REPORTE DIARIO DE OPERACIONES COSTAYACO NOVIEMBRE.[31].xlsx";
 
 /** Columnas fijas en hojas horarias (índices 0-based del Excel). */
 export const HOURLY_COLS = {

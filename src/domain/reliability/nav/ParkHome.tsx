@@ -4,6 +4,9 @@ import {
   AlertTriangle,
   Factory,
   Gauge,
+  PlayCircle,
+  Presentation,
+  Shield,
   Wrench,
 } from "lucide-react";
 import type { FieldParkId } from "./urlRouting";
@@ -21,16 +24,13 @@ import {
   reliabilitySnapshot,
 } from "../history/failureMetrics";
 import type { NovemberField } from "../history/novemberFailures";
+import { putnDailyField, putnDailyHasData, putnDailyMeta } from "../history/putnDailyGte";
 import {
-  novemberDailyField,
-  novemberDailyHasData,
-  novemberDailyMeta,
-} from "../history/novemberDailyGte";
-import {
-  novemberDailyPad4Field,
-  novemberDailyPad4HasData,
-  novemberDailyPad4Meta,
-} from "../history/novemberDailyPad4";
+  pad4DailyField,
+  pad4DailyHasData,
+  pad4DailyMeta,
+  pad4OpenMonthHint,
+} from "../history/pad4Daily";
 import { ParkPulse } from "./ParkPulse";
 
 type Props = {
@@ -100,22 +100,23 @@ type NavCard = {
 export function ParkHome({ park, month, monthLabel, onSection }: Props) {
   const profile = PARK_PROFILE[park];
   const goal = GOAL[park];
+  const pad4Month = pad4DailyHasData(month) ? month : pad4OpenMonthHint();
   const openMonth =
-    month === "Nov" ||
-    novemberDailyHasData(month) ||
-    (park === "pad4" && novemberDailyPad4HasData(month));
+    (park !== "pad4" && putnDailyHasData(month)) ||
+    (park === "pad4" && pad4DailyHasData(pad4Month));
+  const foMonth = month === "Nov";
 
-  const putnMeta = novemberDailyMeta();
-  const pad4Meta = novemberDailyPad4Meta();
+  const putnMeta = putnDailyMeta(month);
+  const pad4Meta = pad4DailyMeta(pad4Month);
   const dailyMeta = park === "pad4" ? pad4Meta : putnMeta;
   const putnField = park === "costayaco" || park === "vonu" ? park : null;
-  const putnDaily = openMonth && putnField ? novemberDailyField(putnField) : null;
-  const pad4Daily = openMonth && park === "pad4" ? novemberDailyPad4Field() : null;
+  const putnDaily = openMonth && putnField ? putnDailyField(month, putnField) : null;
+  const pad4Daily = openMonth && park === "pad4" ? pad4DailyField(pad4Month) : null;
 
   const foField = FO_FIELD[park];
   const events = useMemo(
-    () => (openMonth && foField ? quantifiedNovember([foField]) : []),
-    [openMonth, foField],
+    () => (foMonth && foField ? quantifiedNovember([foField]) : []),
+    [foMonth, foField],
   );
   const snap = useMemo(() => reliabilitySnapshot(events), [events]);
   const closed = lastClosedLabel(park);
@@ -133,12 +134,14 @@ export function ParkHome({ park, month, monthLabel, onSection }: Props) {
         ? Number((pad4Daily.conf * 100).toFixed(2))
         : null;
   const liveMwh = putnDaily?.mwh ?? pad4Daily?.mwh ?? null;
-  const foCount = openMonth
+  const foCount = foMonth
     ? foField
       ? snap.events
       : (putnDaily?.fallas ?? pad4Daily?.fallas ?? null)
-    : null;
-  const fueraLabel = openMonth ? compactHours(snap.downtimeHours) : "—";
+    : openMonth
+      ? (putnDaily?.fallas ?? pad4Daily?.fallas ?? 0)
+      : null;
+  const fueraLabel = foMonth ? compactHours(snap.downtimeHours) : openMonth ? "—" : "—";
   const extLabel = openMonth
     ? foField
       ? compactHours(snap.externalHours)
@@ -197,6 +200,14 @@ export function ParkHome({ park, month, monthLabel, onSection }: Props) {
         icon: Wrench,
       });
     }
+    if (available.has("pruebas") && park === "costayaco") {
+      cards.push({
+        id: "pruebas",
+        label: "Pruebas",
+        hint: "Windrock · cromatografía · máx. carga",
+        icon: PlayCircle,
+      });
+    }
     if (available.has("maquinas")) {
       cards.push({
         id: "maquinas",
@@ -224,12 +235,39 @@ export function ParkHome({ park, month, monthLabel, onSection }: Props) {
         icon: AlertTriangle,
       });
     }
+    if (available.has("pruebas") && park === "pad4") {
+      cards.push({
+        id: "pruebas",
+        label: "Pruebas",
+        hint: "Historial · G-801 nov",
+        icon: PlayCircle,
+      });
+    }
+    if (available.has("protecciones") && park === "pad4") {
+      cards.push({
+        id: "protecciones",
+        label: "Protecciones",
+        hint: "DEIF · curva Q 27-nov",
+        icon: Shield,
+      });
+    }
     if (available.has("valvulas")) {
       cards.push({
         id: "valvulas",
         label: "Válvulas",
         hint: "Estado y mediciones",
         icon: Wrench,
+      });
+    }
+    if (available.has("presentacion")) {
+      cards.push({
+        id: "presentacion",
+        label: "Presentación",
+        hint:
+          park === "pad4"
+            ? "HTML de Acordionero/informes del mes"
+            : "HTML de Costayaco/informes del mes",
+        icon: Presentation,
       });
     }
     return cards;
@@ -240,25 +278,32 @@ export function ParkHome({ park, month, monthLabel, onSection }: Props) {
       ? liveDisp == null
         ? `Meta ${goal}%`
         : liveDisp >= goal
-          ? `Cumple meta ${goal}%`
-          : `Bajo meta ${goal}%`
+          ? `Disponibilidad ${pct(liveDisp)} · meta ${goal}%`
+          : `Disponibilidad ${pct(liveDisp)} · falta ${(goal - liveDisp).toFixed(2)} pp`
       : "Lectura N+1";
+
+  const badgeLabel =
+    goal != null && liveDisp != null
+      ? liveDisp >= goal
+        ? `Cumple · ${goal}%`
+        : `Bajo meta · ${pct(liveDisp)}`
+      : tone === "ok"
+        ? "Sin FO imputable"
+        : "Con FO a revisar";
 
   return (
     <section className={`park-home park-home--${tone}`} aria-label={`Inicio de ${profile.label}`}>
       <header className="park-home-hero">
         <div className="park-home-hero-copy">
           <p className="park-home-kicker">{corteLabel}</p>
-          <h2>¿Cómo va el campo?</h2>
+          <h2>Estado del mes</h2>
           <p>
-            {openMonth ? `Avance ${corteDay} de 30 días` : `Cierre de ${monthLabel}`}
+            {openMonth ? `Día ${corteDay} de 30` : `Cierre · ${monthLabel}`}
             {" · "}
             {goalHint}
           </p>
         </div>
-        <span className={`park-home-badge park-home-badge--${tone}`}>
-          {tone === "ok" ? "En meta" : "Revisar"}
-        </span>
+        <span className={`park-home-badge park-home-badge--${tone}`}>{badgeLabel}</span>
       </header>
 
       <div className="park-home-score" aria-label="Indicadores principales">
@@ -266,14 +311,14 @@ export function ParkHome({ park, month, monthLabel, onSection }: Props) {
           <p className="park-home-score-label">Disponibilidad</p>
           <p className="park-home-score-value">{pct(liveDisp)}</p>
           <p className="park-home-score-note">
-            Tiempo listo para generar
+            Listo para generar
             {goal != null ? ` · meta ${goal}%` : ""}
           </p>
         </article>
         <article className="park-home-score-card">
           <p className="park-home-score-label">Confiabilidad</p>
           <p className="park-home-score-value">{pct(liveConf)}</p>
-          <p className="park-home-score-note">Estabilidad sin fallas imputables</p>
+          <p className="park-home-score-note">Sin fallas imputables al contratista</p>
         </article>
       </div>
 
@@ -281,17 +326,17 @@ export function ParkHome({ park, month, monthLabel, onSection }: Props) {
         <div className="park-home-kpi">
           <dt>Fallas</dt>
           <dd>{foCount ?? "—"}</dd>
-          <small>eventos FO del mes</small>
+          <small>FO del mes</small>
         </div>
         <div className="park-home-kpi">
           <dt>Horas fuera</dt>
           <dd>{fueraLabel}</dd>
-          <small>máquina detenida</small>
+          <small>parada de máquina</small>
         </div>
         <div className="park-home-kpi">
           <dt>Horas externas</dt>
           <dd>{extLabel}</dd>
-          <small>causa cliente / red</small>
+          <small>cliente / red</small>
         </div>
         <div className="park-home-kpi">
           <dt>Energía</dt>
@@ -300,7 +345,7 @@ export function ParkHome({ park, month, monthLabel, onSection }: Props) {
               ? "—"
               : liveMwh.toLocaleString("es-CO", { maximumFractionDigits: 0 })}
           </dd>
-          <small>MWh generados</small>
+          <small>MWh del mes</small>
         </div>
       </dl>
 

@@ -10,11 +10,7 @@ import {
   type HistoryCoverage,
   type HistoryKpi,
 } from "./reliabilityHistory";
-import {
-  novemberDailyField,
-  novemberDailyHasData,
-  novemberDailyMeta,
-} from "./novemberDailyGte";
+import { putnDailyField, putnDailyHasData, putnDailyMeta } from "./putnDailyGte";
 
 export type IndependentField = "costayaco" | "vonu" | "pad4";
 
@@ -78,7 +74,8 @@ function modelRow(field: "costayaco" | "vonu", key: string, label: string): Fiel
   const gte = getFieldOperational("gran_tierra", key, field);
   const ops = cpw.available ? cpw : gte;
   if (!ops.available || (ops.disp == null && ops.generationKwh == null)) return null;
-  const fromGteDaily = !cpw.available && gte.available && key === "Nov";
+  const fromGteDaily =
+    !cpw.available && gte.available && putnDailyHasData(key);
   return {
     key,
     label,
@@ -90,7 +87,7 @@ function modelRow(field: "costayaco" | "vonu", key: string, label: string): Fiel
       failures: ops.fallas,
     },
     note: fromGteDaily
-      ? `Corte ${novemberDailyMeta().corteLabel} · reporte diario GTE. Sin cierre contractual.`
+      ? `Corte ${putnDailyMeta(key).corteLabel} · reporte diario GTE. Sin cierre contractual.`
       : "Cifra de este campo en el modelo COPOWER.",
   };
 }
@@ -152,9 +149,11 @@ function rowsFor(field: IndependentField): FieldRow[] {
     return {
       key: month.key,
       label: month.label,
-      coverage: month.key === "Nov" ? "abierto" : month.coverage,
+      coverage: putnDailyHasData(month.key) ? "abierto" : month.coverage,
       kpi: emptyKpi(),
-      note: month.key === "Nov" ? month.note : "Este mes no trae una cifra propia del campo.",
+      note: putnDailyHasData(month.key)
+        ? month.note
+        : "Este mes no trae una cifra propia del campo.",
     };
   });
 }
@@ -165,6 +164,9 @@ export function CampoFicha({ field, month, monthLabel, onOpen, embedded = false 
   const current = rows.find((row) => row.key === month) ?? rows[rows.length - 1];
   const [open, setOpen] = useState(false);
   const november = month === "Nov";
+  const openDaily =
+    putnDailyHasData(month) && (field === "costayaco" || field === "vonu");
+  const liveDaily = openDaily ? putnDailyField(month, field) : null;
   const goal = field === "costayaco" ? 98 : field === "vonu" ? 90 : undefined;
   const series = rows.map((row) => ({
     mes: row.label.slice(0, 3),
@@ -205,23 +207,23 @@ export function CampoFicha({ field, month, monthLabel, onOpen, embedded = false 
               <dd>Sin cierre</dd>
             </div>
           </>
-        ) : november && novemberDailyHasData(month) && (field === "costayaco" || field === "vonu") ? (
+        ) : liveDaily ? (
           <>
             <div>
               <dt>Disponibilidad</dt>
-              <dd>{pct(novemberDailyField(field).disp)}</dd>
+              <dd>{pct(liveDaily.disp)}</dd>
             </div>
             <div>
               <dt>Confiabilidad</dt>
-              <dd>{pct(novemberDailyField(field).conf)}</dd>
+              <dd>{pct(liveDaily.conf)}</dd>
             </div>
             <div>
               <dt>Generación</dt>
-              <dd>{mwh(novemberDailyField(field).mwh)}</dd>
+              <dd>{mwh(liveDaily.mwh)}</dd>
             </div>
             <div>
               <dt>Fallas</dt>
-              <dd>{novemberDailyField(field).fallas}</dd>
+              <dd>{liveDaily.fallas}</dd>
             </div>
           </>
         ) : november ? (

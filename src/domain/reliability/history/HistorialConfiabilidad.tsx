@@ -22,7 +22,11 @@ const count = (value: number | null | undefined) => (value == null ? "—" : Str
 export function HistorialConfiabilidad({ month, onOpen }: Props) {
   const current = PUTN_HISTORY.find((row) => row.key === month) ?? PUTN_HISTORY[PUTN_HISTORY.length - 1];
   const [open, setOpen] = useState(false);
-  const november = month === "Nov" || current.key === "Nov";
+  const november =
+    month === "Nov" ||
+    month === "Dic" ||
+    current.key === "Nov" ||
+    current.key === "Dic";
   const series = PUTN_HISTORY.map((row) => ({
     mes: row.label.slice(0, 3),
     valor: row.copower.availability == null ? null : row.copower.availability * 100,

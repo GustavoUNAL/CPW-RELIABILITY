@@ -1,0 +1,257 @@
+[
+  {
+    "id": "2026-09-CPW-01",
+    "month": "2026-09",
+    "unit": "CPW-01",
+    "date": "2026-09-21",
+    "field": "COSTAYACO",
+    "gas": "MRU",
+    "start": "07:44",
+    "end": "08:44",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "JOSE LUIS ALVAREZ",
+      "JAVIER MONTES LOSADA"
+    ],
+    "summary": "Durante la prueba de maxima carga entre las 07:44 hrs y 08:44 hrs, el equipo CPW01 presentó un comportamiento dinámico estable, manteniendo la potencia activa aproximadamente entre 680 y 810 kW, con variaciones propias de la regulación de carga.Los parámetros de tensión se mantuvieron estables, aproximadamente en 4177–4162 V  y una intensidad de corriente de 115A–116A  sin evidenciar desviaciones significativas. En general, el equipo presentó una respuesta satisfactoria y estable, sin oscilaciones sostenidas ni condiciones anormales en los principales parámetros eléctricos monitoreados."
+  },
+  {
+    "id": "2026-09-CPW-02",
+    "month": "2026-09",
+    "unit": "CPW-02",
+    "date": "2026-09-21",
+    "field": "COSTAYACO",
+    "gas": "MRU",
+    "start": "09:13",
+    "end": "10:13",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "JOSE LUIS ALVAREZ",
+      "JAVIER MONTES LOSADA"
+    ],
+    "summary": "Durante la prueba de maxima carga entre las 09:13 hrs y 10:13 hrs, el equipo CPW02 presentó un comportamiento dinámico estable, manteniendo la potencia activa aproximadamente entre 650 y 820 kW, con variaciones propias de la regulación y respuesta ante cambios de carga, Los parámetros de tensión se mantuvieron alrededor de 4168V–4150 y una intensidad de corriente de 108A–117A con comportamiento uniforme durante el periodo evaluado. En general, el equipo respondió satisfactoriamente, manteniendo condiciones operativas estables y sin oscilaciones prolongadas en los principales parámetros eléctricos monitoreados."
+  },
+  {
+    "id": "2026-09-CPW-03",
+    "month": "2026-09",
+    "unit": "CPW-03",
+    "date": "2026-09-21",
+    "field": "COSTAYACO",
+    "gas": "MRU",
+    "start": "10:37",
+    "end": "11:37",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "JOSE LUIS ALVAREZ",
+      "JAVIER MONTES LOSADA"
+    ],
+    "summary": "Durante la prueba de maxima carga entre las 10:37 hrs y 11:37 hrs, el equipo CPW03 presentó un comportamiento dinámico estable, manteniendo la potencia activa aproximadamente entre 680 y 810 kW, con variaciones propias de la regulación de carga.Los parámetros de tensión se mantuvieron estables, aproximadamente en 4169–4167 V  y una intensidad de corriente de 116A–116A  sin evidenciar desviaciones significativas. En general, el equipo presentó una respuesta satisfactoria y estable, sin oscilaciones sostenidas ni condiciones anormales en los principales parámetros eléctricos monitoreados."
+  },
+  {
+    "id": "2026-09-CPW-04",
+    "month": "2026-09",
+    "unit": "CPW-04",
+    "date": "2026-09-25",
+    "field": "COSTAYACO",
+    "gas": "MQT",
+    "start": "09:36",
+    "end": "10:36",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "CRISTIAN PALACIOS",
+      "OSCAR CHAVES"
+    ],
+    "summary": "Durante la prueba, el equipo presentó un comportamiento dinámico estable, manteniendo una potencia activa aproximada entre 1000 y 1040 kW, con variaciones normales asociadas a la operación y a los cambios de carga.Los demás parámetros monitoreados, incluyendo tensión, frecuencia y factor de potencia, se mantuvieron dentro de rangos operativos aceptables, sin observarse oscilaciones sostenidas ni condiciones de inestabilidad. En general, el equipo respondió satisfactoriamente durante el periodo evaluado, conservando condiciones normales de operación y estabilidad en sus parámetros eléctricos principales."
+  },
+  {
+    "id": "2026-09-CPW06",
+    "month": "2026-09",
+    "unit": "CPW06",
+    "date": "2026-09-22",
+    "field": "COSTAYACO",
+    "gas": "MQT",
+    "start": "14:08",
+    "end": "15:08",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "JOSE LUIS ALVAREZ",
+      "JAVIER MONTES"
+    ],
+    "summary": ""
+  },
+  {
+    "id": "2026-09-CPW-07",
+    "month": "2026-09",
+    "unit": "CPW-07",
+    "date": "2026-09-23",
+    "field": "COSTAYACO",
+    "gas": "MRU",
+    "start": "09:24",
+    "end": "10:24",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "CRISTIAN PALACIOS",
+      "OSCAR CHAVES"
+    ],
+    "summary": "Durante la prueba de maxima carga entre las 09:24 hrs y 10:24 hrs, el equipo CPW07 presentó un comportamiento dinámico estable, manteniendo la potencia activa aproximadamente entre 680 y 810 kW, con variaciones propias de la regulación de carga.Los parámetros de tensión se mantuvieron estables, aproximadamente en 4177–4162 V  y una intensidad de corriente de 115A–116A  sin evidenciar desviaciones significativas. En general, el equipo presentó una respuesta satisfactoria y estable, sin oscilaciones sostenidas ni condiciones anormales en los principales parámetros eléctricos monitoreados."
+  },
+  {
+    "id": "2026-09-JINAN-10(CPW10)",
+    "month": "2026-09",
+    "unit": "JINAN-10  (CPW10)",
+    "date": "2026-09-22",
+    "field": "COSTAYACO",
+    "gas": "MRU",
+    "start": "06:53",
+    "end": "07:53",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "JOSE LUIS ALVAREZ",
+      "JAVIER MONTES LOSADA"
+    ],
+    "summary": ""
+  },
+  {
+    "id": "2026-09-JINAN-11(CPW11)",
+    "month": "2026-09",
+    "unit": "JINAN-11  (CPW11)",
+    "date": "2026-09-22",
+    "field": "COSTAYACO",
+    "gas": "COSTAYACO",
+    "start": "09:57",
+    "end": "10:57",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "JOSE LUIS ALVAREZ",
+      "JAVIER MONTES LOSADA"
+    ],
+    "summary": ""
+  },
+  {
+    "id": "2026-09-JINAN-12(CPW12)",
+    "month": "2026-09",
+    "unit": "JINAN-12  (CPW12)",
+    "date": "2026-09-22",
+    "field": "COSTAYACO",
+    "gas": "COSTAYACO",
+    "start": "11:12",
+    "end": "12:12",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "JOSE LUIS ALVAREZ",
+      "JAVIER MONTES LOSADA"
+    ],
+    "summary": ""
+  },
+  {
+    "id": "2026-10-CPW-01",
+    "month": "2026-10",
+    "unit": "CPW-01",
+    "date": "2026-10-29",
+    "field": "COSTAYACO",
+    "gas": "MQT",
+    "start": "10:15",
+    "end": "11:15",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "JOSE LUIS ALVAREZ",
+      "JAVIER MONTES LOSADA"
+    ],
+    "summary": "Durante la prueba de máxima carga, realizada entre las 10:15 y las 11:15 horas, equipo CPW-01 presentó un comportamiento dinámico estable, operando con gas proveniente de MQT. La potencia activa se mantuvo en un rango aproximado de 760 a 800 kW, evidenciando variaciones asociadas a la regulación y distribución de carga del equipo. Los parámetros eléctricos monitoreados se mantuvieron relativamente estables, con tensiones entre 4.162 y 4.221 V y corrientes entre 116 y 117 A, sin registrar desviaciones significativas durante el periodo de prueba.\nAl inicio de la prueba, el equipo CPW-01 registró una potencia activa de 784 kW, con una frecuencia de 60,01 Hz y una velocidad de giro de 1.796 rpm. La tensión del generador se mantuvo en un rango de 4.211 a 4.221 V, con corrientes por fase entre 113 y 117 A y un factor de potencia de 0,94. En cuanto a las condiciones de suministro de combustible, el equipo operó con gas MQT a una presión de 176 psi y una temperatura de 97 °F. Los parámetros del sistema de control de mezcla y las variables de presión y temperatura del gas se encontraban registrados en el sistema de monitoreo. Asimismo, las temperaturas de los cilindros presentaron valores entre 560 y 588 °C, Respecto a los sistemas auxiliares, se registraron una temperatura de aceite de 71,76 °C y una presión de 4,12 bar, mientras que el sistema de enfriamiento presentó una temperatura de entrada de 68,11 °C y de salida de 77,05 °C. al finalizar la prueba de máxima carga, a las 11:15 horas, el grupo electrógeno CPW-01 registró una potencia activa de 783 kW, manteniendo una frecuencia de 60,00–60,01 Hz y una velocidad de giro de 1.796 rpm. Las tensiones eléctricas se situaron entre 4.187 y 4.211 V, con corrientes por fase de 113 a 117 A y un factor de potencia de 0,94. Durante…"
+  },
+  {
+    "id": "2026-10-CPW-02",
+    "month": "2026-10",
+    "unit": "CPW-02",
+    "date": "2026-10-29",
+    "field": "COSTAYACO",
+    "gas": "MQT",
+    "start": "13:30",
+    "end": "14:30",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "JOSE LUIS ALVAREZ",
+      "JAVIER MONTES LOSADA"
+    ],
+    "summary": "Durante la prueba de máxima carga, realizada en torno a las 13:30 horas del 29 de octubre de 2026, Horometro del equipo 15782 hrs, el equipo CPW02 presentó un comportamiento dinámico estable, operando con gas proveniente de MQT. Al momento del registro, el equipo CPW02 registró una potencia activa de 783 kW, con una frecuencia de 59,96 Hz y una velocidad de giro de 1.792 rpm. La tensión del generador se mantuvo en un rango de 4.215 a 4.226 V, con corrientes por fase entre 113 y 116 A y un factor de potencia de 0,93. En cuanto a las condiciones de suministro de combustible, el equipo operó con gas MQT a una presión de 171 psi y una temperatura de 107 °F. Los parámetros del sistema de control de mezcla y las variables de presión y temperatura del gas se encontraban registrados en el sistema de monitoreo. Asimismo, las temperaturas de los cilindros presentaron valores entre 544 y 580 °C. Respecto a los sistemas auxiliares, se registraron una temperatura de aceite de 74,84 °C y una presión de 4,18 bar, mientras que el sistema de enfriamiento presentó una temperatura de entrada de 67,71 °C y de salida de 78,56 °C.\nAl cierre de la prueba a las 14:30 horas, el equipo CPW02 registró una potencia activa de 780 kW, con una frecuencia de 60,01 Hz y una velocidad de giro de 1.800 rpm. La tensión del generador se mantuvo en un rango de 4.215 a 4.226 V, con corrientes por fase entre 112 y 115 A y un factor de potencia de 0,94. En cuanto a las condiciones de suministro de combustible, el equipo operó con gas MQT a una presión de 168 psi y una temperatura de 109 °F. Los parámetros del sistema de control de mezcla y las variables de presión y temperatura del gas se encontraban registrados en el sistema de monitoreo. Asimismo, las temperaturas de los cilindros presentaron valores entre…"
+  },
+  {
+    "id": "2026-10-CPW-03",
+    "month": "2026-10",
+    "unit": "CPW-03",
+    "date": "2026-10-29",
+    "field": "COSTAYACO",
+    "gas": "MQT",
+    "start": "16:00",
+    "end": "17:00",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "JOSE LUIS ALVAREZ",
+      "JAVIER MONTES LOSADA"
+    ],
+    "summary": "Durante la prueba de operación, realizada en torno a las 16:00 horas del 29 de octubre de 2026, el equipoCPW003 presentó un comportamiento dinámico estable, operando con gas proveniente de MQT. La potencia activa se mantuvo en un valor de 784 kW (con una potencia reactiva de 281 kVAR y un factor de potencia de 0,95, operando con estabilidad en su carga. Los parámetros eléctricos monitoreados mostraron tensiones de línea a línea estables en el rango de 4.267 a 4.278 V y corrientes por fase entre 111 y 115 A, registrando una frecuencia de 60,01 Hz y una velocidad de giro del motor de 1.796 rpm. Al momento del registro, el equipo contaba con 14.382 horas de motor. En cuanto a las condiciones de suministro de combustible, el equipo operó con gas MQT a una presión de 165 psi y una temperatura de 108 °F, presión de gas entrada al equipo de 2,74 bar. Los parámetros del sistema de control de mezcla registraron una apertura en la throttle del 82,27%, bypass 1 del 32,73%, mixer del 19,72% y válvula de 3 vías del 94%. Asimismo, las temperaturas de los 20 cilindros oscilaron entre los 546 °C y 575 °C. Respecto a los sistemas auxiliares, se registraron una temperatura de aceite de 75,08 °C y una presión de 4,23 bar, mientras que el sistema de enfriamiento HT presentó una temperatura de entrada (T. HT. ENT.) de 67,99 °C y de salida (T. HT. SAL.) de 80,06 °C.\nAl finalizar la prueba de máxima carga, realizada en torno a las 17:03 horas del 29 de octubre de 2026, el equipo CPW003 registró una potencia activa de 782 kW, con una potencia reactiva de 287 kVAR y un factor de potencia de 0,94, operando con estabilidad en su carga y un total acumulado de 14.383 horas de motor. Los parámetros eléctricos mostraron tensiones de línea a línea estables en el rango de 4.278 a 4.287 V y corrientes…"
+  },
+  {
+    "id": "2026-10-CPW-04",
+    "month": "2026-10",
+    "unit": "CPW-04",
+    "date": "2026-10-30",
+    "field": "COSTAYACO",
+    "gas": "MQT",
+    "start": "09:45",
+    "end": "10:45",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "JOSE LUIS ALVAREZ",
+      "JAVIER MONTES LOSADA"
+    ],
+    "summary": "Durante la prueba de operación, realizada en torno a las 09:45 horas del 30 de octubre de 2026, el equipo CPW004 presentó un comportamiento dinámico estable, operando con gas proveniente de MQT. La potencia activa se mantuvo en un valor de 784 kW (con una potencia reactiva de 370 kVAR y un factor de potencia de 0,94, operando con estabilidad en su carga. Los parámetros eléctricos monitoreados mostraron tensiones de línea a línea estables en el rango de 467 a 468 V y corrientes por fase entre 1370 y 1400 A, registrando una frecuencia de 60,01 Hz y una velocidad de giro del motor de 1.796 rpm. Al momento del registro, el equipo contaba con 5840 horas de motor. En cuanto a las condiciones de suministro de combustible, el equipo operó con gas MQT a una presión de 148 psi y una temperatura de 90 °F, presión entyrada de gas al equipo 2,82 bar. Los parámetros del sistema de control de mezcla registraron una apertura de la  throttle del 89.75%, bypass 1 del 33.25%, bypass 2 del 32.75% y válvula de 3 vías del 100%. Asimismo, las temperaturas de los 20 cilindros oscilaron entre los 510 °C y 520 °C. Respecto a los sistemas auxiliares, se registraron una temperatura de aceite de 79.85 °C y una presión de 4,23 bar, mientras que el sistema de enfriamiento HT presentó una temperatura de entrada (T. HT. ENT.) de 64.85 °C y de salida (T. HT. SAL.) de 87.85 °C.\nAl finalizar la prueba de máxima carga, realizada en torno a las 10:45  horas del 30 de octubre de 2026, el equipo CPW004 registró una potencia activa de 1017 kW, con una potencia reactiva de 363 kVAR y un factor de potencia de 0,94, operando con estabilidad en su carga y un total acumulado de 5841 horas de motor. Los parámetros eléctricos mostraron tensiones de línea a línea estables en el rango de 468 a 469 V y corrientes por…"
+  },
+  {
+    "id": "2026-10-JINAN-02",
+    "month": "2026-10",
+    "unit": "JINAN-02",
+    "date": "2026-10-30",
+    "field": "VONU",
+    "gas": "VONU",
+    "start": "06:34",
+    "end": "07:34",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "JOSE LUIS ALVAREZ",
+      "JAVIER MONTES LOSADA"
+    ],
+    "summary": "06:34 horas del 30 de octubre de 2026,  Se inicia pruebas de Máxima carga equipo JINAN02campo VONU, donde presentó un comportamiento dinámico estable. La potencia activa se mantuvo en un valor de 453 kW, con una potencia reactiva de 138 kVAR y un factor de potencia de  0,96, operando con estabilidad en su carga. Los parámetros eléctricos monitoreados mostraron tensiones de línea a línea estables en el rango de 477 a 479 V y corrientes por fase entre 562 y 579 A, registrando una frecuencia de 59,98 Hz y una velocidad de giro del motor de 1.199 rpm. Al momento del registro, el equipo contaba con 8.391 horas de motor, con una apertura de gobernador (GOV) del 56,1% y del AVR del 50,5%. En cuanto a las presiones de gas y auxiliares, se registró una presión de gas de entrada de 0,8 bar, una presión de aceite de turbo de 6,1 bar, y presiones en filtros de aceite (pre y post) de 7,4 bar y 7,3 bar respectivamente. Asimismo, las temperaturas del sistema de enfriamiento y lubricación presentaron una temperatura de aceite de 64,6 °C, temperatura de refrigerante de 33,8 °C, y una temperatura de salida del intercambiador (T. HT. SAL.) de 72,1 °C. Las temperaturas de los 12 cilindros oscilaron entre los 590,9 °C y 617,9 °C, mientras que el monitoreo de detonaciones por cilindro se mantuvo dentro de los límites operativos normales (máximo pico registrado en cilindro 2 con 7,1 Hz).\nAl finalizar las pruebas de máxima carga a las 07:34 horas del 30 de octubre de 2026, el equipo VONU Jinan 02, presentó un comportamiento dinámico estable, registrando un total acumulado de 8.392 horas de motor. La potencia activa se mantuvo en un valor de 452 kW, con una potencia reactiva de 153 kVAR y un factor de potencia de 0,95, operando con estabilidad en su carga."
+  },
+  {
+    "id": "2026-10-JINAN-01",
+    "month": "2026-10",
+    "unit": "JINAN-01",
+    "date": "2026-10-31",
+    "field": "VONU",
+    "gas": "VONU",
+    "start": "15:24",
+    "end": "16:24",
+    "kwStart": "",
+    "kwEnd": "",
+    "operators": [
+      "JOSE LUIS ALVAREZ",
+      "JAVIER MONTES LOSADA"
+    ],
+    "summary": "Se inicia pruebas de Máxima carga equipo JINAN01 campo VONU a las 15:24 horas del 31 de octubre de 2026, donde presentó un comportamiento dinámico estable. La potencia activa se mantuvo en un valor de 450 kW, con una potencia reactiva de 142 kVAR y un factor de potencia de 0,95, operando con estabilidad en su carga. Los parámetros eléctricos monitoreados mostraron tensiones de línea a línea estables en el rango de 472 a 474 V y corrientes por fase entre 565 y 583 A, registrando una frecuencia de 59,98 Hz y una velocidad de giro del motor de 1.200 rpm. Al momento del registro, el equipo contaba con 8.494 horas de motor, con una apertura de gobernador (GOV) del 48,6% y del AVR del 50,2%. En cuanto a las presiones de gas y auxiliares, se registró una presión de gas de entrada de 1,9 bar, una presión de aceite de turbo de 6 bar, y presiones en filtros de aceite (pre y post) de 7,5 bar y 7,3 bar respectivamente. Asimismo, las temperaturas del sistema de enfriamiento y lubricación presentaron una temperatura de aceite de 65,4 °C, temperatura de refrigerante de 40,1 °C, y una temperatura de salida del intercambiador (T. HT. SAL.) de 72,2 °C. Las temperaturas de los 12 cilindros oscilaron entre los 551 °C en Cilindro 5 y 642,9 °C Cilindro 8, mientras que el monitoreo de detonaciones por cilindro se mantuvo dentro de los límites operativos normales máximo pico registrado en cilindro 2 con 5,5 Hz.\nAl finalizar las pruebas de máxima carga a las 16:25 horas del 31 de octubre de 2026, el equipo VONU Jinan 01, presentó un comportamiento dinámico estable, registrando un total acumulado de 8.495 horas de motor. La potencia activa se mantuvo en un valor de 453 kW, con una potencia reactiva de 144 kVAR y un factor de potencia de 0,95, operando con estabilidad en su carga."
+  }
+]

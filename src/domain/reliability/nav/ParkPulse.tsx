@@ -17,16 +17,19 @@ import {
 import type { NovemberField } from "../history/novemberFailures";
 import { IndicatorChart, NovemberChart } from "../history/IndicatorChart";
 import {
-  novemberDailyField,
-  novemberDailyHasData,
-  novemberDailyMeta,
-  novemberDailyObsRecent,
-} from "../history/novemberDailyGte";
+  putnDailyField,
+  putnDailyHasData,
+  putnDailyMeta,
+  putnDailyObsRecent,
+} from "../history/putnDailyGte";
+import { decemberDailyField } from "../history/decemberDailyGte";
+import { novemberDailyField } from "../history/novemberDailyGte";
 import {
-  novemberDailyPad4Field,
-  novemberDailyPad4HasData,
-  novemberDailyPad4Meta,
-} from "../history/novemberDailyPad4";
+  pad4DailyField,
+  pad4DailyHasData,
+  pad4DailyMeta,
+  pad4OpenMonthHint,
+} from "../history/pad4Daily";
 
 type Props = {
   park: FieldParkId;
@@ -91,15 +94,10 @@ function lastClosedPad4() {
 
 function availabilitySeries(park: FieldParkId) {
   if (park === "pad4") {
-    const live = novemberDailyPad4Field();
     return ACRD_HISTORY.map((row) => ({
       mes: row.label.slice(0, 3),
       valor:
-        row.key === "Nov" && live.disp != null
-          ? Number((live.disp * 100).toFixed(2))
-          : row.kpi?.availability == null
-            ? null
-            : row.kpi.availability * 100,
+        row.kpi?.availability == null ? null : row.kpi.availability * 100,
     }));
   }
   const base = PUTN_HISTORY.map((row) => {
@@ -115,12 +113,18 @@ function availabilitySeries(park: FieldParkId) {
     };
   });
   if (park === "costayaco" || park === "vonu") {
-    const live = novemberDailyField(park);
-    return base.map((row) =>
-      row.mes === "Nov" && live.disp != null
-        ? { ...row, valor: Number((live.disp * 100).toFixed(2)) }
+    const nov = novemberDailyField(park);
+    const dic = decemberDailyField(park);
+    const withNov = base.map((row) =>
+      row.mes === "Nov" && nov.disp != null
+        ? { ...row, valor: Number((nov.disp * 100).toFixed(2)) }
         : row,
     );
+    if (dic.disp == null) return withNov;
+    return [
+      ...withNov,
+      { mes: "Dic", valor: Number((dic.disp * 100).toFixed(2)) },
+    ];
   }
   return base;
 }
@@ -155,22 +159,23 @@ function FoHoursChart({
 export function ParkPulse({ park, month, monthLabel, onOpenFallas }: Props) {
   const profile = PARK_PROFILE[park];
   const goal = GOAL[park];
+  const pad4Month = pad4DailyHasData(month) ? month : pad4OpenMonthHint();
   const openMonth =
-    month === "Nov" ||
-    novemberDailyHasData(month) ||
-    (park === "pad4" && novemberDailyPad4HasData(month));
-  const putnMeta = novemberDailyMeta();
-  const pad4Meta = novemberDailyPad4Meta();
+    (park !== "pad4" && putnDailyHasData(month)) ||
+    (park === "pad4" && pad4DailyHasData(pad4Month));
+  const foMonth = month === "Nov";
+  const putnMeta = putnDailyMeta(month);
+  const pad4Meta = pad4DailyMeta(pad4Month);
   const putnField = park === "costayaco" || park === "vonu" ? park : null;
-  const putnDaily = openMonth && putnField ? novemberDailyField(putnField) : null;
-  const pad4Daily = openMonth && park === "pad4" ? novemberDailyPad4Field() : null;
-  const dailyObs = putnField ? novemberDailyObsRecent(putnField, 10) : [];
+  const putnDaily = openMonth && putnField ? putnDailyField(month, putnField) : null;
+  const pad4Daily = openMonth && park === "pad4" ? pad4DailyField(pad4Month) : null;
+  const dailyObs = putnField ? putnDailyObsRecent(month, putnField, 10) : [];
   const dailyMeta = park === "pad4" ? pad4Meta : putnMeta;
 
   const foField = FO_FIELD[park];
   const events = useMemo(
-    () => (openMonth && foField ? quantifiedNovember([foField]) : []),
-    [openMonth, foField],
+    () => (foMonth && foField ? quantifiedNovember([foField]) : []),
+    [foMonth, foField],
   );
   const snap = useMemo(() => reliabilitySnapshot(events), [events]);
   const byDay = useMemo(() => failureCalendarDays(events), [events]);
@@ -194,18 +199,21 @@ export function ParkPulse({ park, month, monthLabel, onOpenFallas }: Props) {
         ? Number((pad4Daily.conf * 100).toFixed(2))
         : null;
   const liveMwh = putnDaily?.mwh ?? pad4Daily?.mwh ?? null;
-  const foCount = openMonth ? (foField ? snap.events : putnDaily?.fallas ?? pad4Daily?.fallas ?? null) : null;
-  const fueraLabel = openMonth ? compactHours(snap.downtimeHours) : "—";
-  const extLabel =
-    openMonth && foField
-      ? compactHours(snap.externalHours)
-      : putnDaily
-        ? compactHours(putnDaily.hExt)
-        : pad4Daily
-          ? compactHours(pad4Daily.hCli)
-          : openMonth
-            ? compactHours(snap.externalHours)
-            : "—";
+  const foCount = foMonth
+    ? foField
+      ? snap.events
+      : (putnDaily?.fallas ?? pad4Daily?.fallas ?? null)
+    : openMonth
+      ? (putnDaily?.fallas ?? pad4Daily?.fallas ?? 0)
+      : null;
+  const fueraLabel = foMonth ? compactHours(snap.downtimeHours) : openMonth ? "—" : "—";
+  const extLabel = foMonth
+    ? compactHours(snap.externalHours)
+    : putnDaily
+      ? compactHours(putnDaily.hExt)
+      : pad4Daily
+        ? compactHours(pad4Daily.hCli)
+        : "—";
 
   const foDayBars = useMemo(() => {
     return [...byDay.entries()]

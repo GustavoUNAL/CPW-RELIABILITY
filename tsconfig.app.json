@@ -18,5 +18,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/App-Gustavo’s Mac mini.tsx", "src/**/*Mac mini*"]
 }

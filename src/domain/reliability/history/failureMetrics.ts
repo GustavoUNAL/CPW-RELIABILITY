@@ -92,14 +92,18 @@ function extractCauses(analisis: string): { immediate: string; root: string } {
 
 function parseHourToken(raw: string): number | null {
   const t = raw.trim().toLowerCase().replace(",", ".");
-  const hm = t.match(/^(\d+)\s*h(?:oras?)?\s*(\d+)\s*min/);
-  if (hm) return Number(hm[1]) + Number(hm[2]) / 60;
+  const hms = t.match(/^(\d+)\s*h(?:oras?)?\s*(\d+)\s*min(?:utos?)?(?:\s*(\d+)\s*s(?:eg(?:undos?)?)?)?/);
+  if (hms) {
+    return Number(hms[1]) + Number(hms[2]) / 60 + (hms[3] ? Number(hms[3]) / 3600 : 0);
+  }
+  const minSec = t.match(/^(\d+)\s*min(?:utos?)?(?:\s*(?:y\s*)?(\d+)\s*s(?:eg(?:undos?)?)?)?/);
+  if (minSec) return Number(minSec[1]) / 60 + (minSec[2] ? Number(minSec[2]) / 3600 : 0);
   const hOnly = t.match(/^(\d+(?:\.\d+)?)\s*h(?:rs?|oras?)?$/);
   if (hOnly) return Number(hOnly[1]);
-  const minOnly = t.match(/^(\d+)\s*min/);
-  if (minOnly) return Number(minOnly[1]) / 60;
-  const clock = t.match(/^(\d+):(\d+)$/);
-  if (clock) return Number(clock[1]) + Number(clock[2]) / 60;
+  const clock = t.match(/^(\d+):(\d+)(?::(\d+))?$/);
+  if (clock) {
+    return Number(clock[1]) + Number(clock[2]) / 60 + (clock[3] ? Number(clock[3]) / 3600 : 0);
+  }
   const plain = Number(t);
   return Number.isFinite(plain) ? plain : null;
 }
@@ -117,7 +121,7 @@ function extractUnitHours(observaciones: string, units: string[]): UnitDowntime[
   };
 
   const durationToken =
-    "(\\d+\\s*h(?:oras?)?(?:\\s*\\d+\\s*min)?|\\d+\\s*min|[0-9]+(?:[.,][0-9]+)?\\s*(?:hrs?|h))";
+    "(\\d+\\s*h(?:oras?)?(?:\\s*\\d+\\s*min(?:utos?)?)?(?:\\s*\\d+\\s*s(?:eg(?:undos?)?)?)?|\\d+\\s*min(?:utos?)?(?:\\s*(?:y\\s*)?\\d+\\s*s(?:eg(?:undos?)?)?)?|[0-9]+(?:[.,][0-9]+)?\\s*(?:hrs?|h))";
   const unitToken = "((?:CPW|G|JINAN?|JIN|J320)[-\\s]?\\d+[A-Z]?)";
   const unitAtom = "(?:CPW|G|JINAN?|JIN|J320)[-\\s]?\\d+[A-Z]?";
   const unitList = `((?:${unitAtom})(?:\\s*,\\s*(?:${unitAtom})|\\s+y\\s+(?:${unitAtom}))*)`;
@@ -152,7 +156,17 @@ function extractUnitHours(observaciones: string, units: string[]): UnitDowntime[
     }
   }
 
-  // "CPW06: 0 h 33 min"
+  // "CPW-01: salida 06:20, entrada 07:11, fuera de servicio 51 min"
+  for (const match of observaciones.matchAll(
+    new RegExp(
+      `\\b${unitToken}\\b[^\\n]{0,80}?fuera\\s+de\\s+servicio\\s+${durationToken}`,
+      "gi",
+    ),
+  )) {
+    push(match[1], match[2]);
+  }
+
+  // "CPW11: 3 minutos 15 segundos" / "CPW06: 0 h 33 min"
   for (const match of observaciones.matchAll(
     new RegExp(`\\b${unitToken}\\b\\s*[:\\-]\\s*${durationToken}`, "gi"),
   )) {
@@ -198,14 +212,6 @@ function normalizeUnit(unit: string): string {
   return u;
 }
 
-function mergeUnitHours(rows: UnitDowntime[]): UnitDowntime[] {
-  const map = new Map<string, number>();
-  for (const row of rows) {
-    map.set(row.unit, Number(((map.get(row.unit) ?? 0) + row.hours).toFixed(2)));
-  }
-  return [...map.entries()].map(([unit, hours]) => ({ unit, hours }));
-}
-
 function classifyBlame(text: string): FailureBlame {
   const t = text.toLowerCase();
   const externa =
@@ -213,7 +219,7 @@ function classifyBlame(text: string): FailureBlame {
       t,
     );
   const copower =
-    /tornillo|actuador|servomotor|v[aá]lvula de 3 v[ií]as|circuito de control|24 vdc|refrigeraci[oó]n lt|mat\b|mantenimiento|fatiga/.test(
+    /tornillo|actuador|servomotor|v[aá]lvula de 3 v[ií]as|circuito de control|24 vdc|refrigeraci[oó]n lt|mat\b|mantenimiento|fatiga|orden remota|parada remota|bus de comunicaci[oó]n|can id|controladores? deif/.test(
       t,
     );
   if (externa && copower) return "mixta";
@@ -236,7 +242,7 @@ function classifyOrigin(
 
   // Falla propia del activo / control COPOWER (antes que menciones de gas MRU en antecedentes).
   if (
-    /tornillo|actuador|servomotor|v[aá]lvula de 3 v[ií]as|circuito de control|24 vdc|celda a\+|refrigeraci[oó]n lt|circuito lt|temperatura de la mezcla|\bmat\b|fatiga/.test(
+    /tornillo|actuador|servomotor|v[aá]lvula de 3 v[ií]as|circuito de control|24 vdc|celda a\+|refrigeraci[oó]n lt|circuito lt|temperatura de la mezcla|\bmat\b|fatiga|orden remota|parada remota|bus de comunicaci[oó]n|can id|controladores? deif|nodo can/.test(
       trigger,
     )
   ) {

@@ -24,6 +24,7 @@ export const PLATFORM_MONTH_ORDER = [
   "Sep",
   "Oct",
   "Nov",
+  "Dic",
 ] as const;
 
 const PLATFORM_MONTH_LABELS: Record<(typeof PLATFORM_MONTH_ORDER)[number], string> = {
@@ -38,6 +39,7 @@ const PLATFORM_MONTH_LABELS: Record<(typeof PLATFORM_MONTH_ORDER)[number], strin
   Sep: "Septiembre",
   Oct: "Octubre",
   Nov: "Noviembre",
+  Dic: "Diciembre",
 };
 
 export type ViewContext = {
@@ -52,7 +54,7 @@ export type ViewContext = {
   periodLabel?: string;
 };
 
-const INFORMES_EXTRA_MONTHS = ["Sep", "Oct", "Nov"] as const;
+const INFORMES_EXTRA_MONTHS = ["Sep", "Oct", "Nov", "Dic"] as const;
 const EXTRA_MONTH_LABELS: Record<string, string> = {
   Ago: "Agosto",
   Sep: "Septiembre",
@@ -516,15 +518,15 @@ export function monthOptionLabel(month: string, ctx: ViewContext): string {
 
 export function defaultMonth(ctx: ViewContext): string {
   if (ctx.monthOrder.includes("YTD2026")) return "YTD2026";
-  for (const key of ["Nov", "Oct", "Sep", "Ago", "Jul", "Jun"]) {
+  for (const key of ["Dic", "Nov", "Oct", "Sep", "Ago", "Jul", "Jun"]) {
     if (ctx.monthOrder.includes(key)) return key;
   }
-  return ctx.monthOrder[ctx.monthOrder.length - 1] ?? "Nov";
+  return ctx.monthOrder[ctx.monthOrder.length - 1] ?? "Dic";
 }
 
-/** Septiembre y octubre tienen cierre publicado. Noviembre sigue abierto. */
+/** Meses recientes con cierre o corte abierto en la app. */
 export function isRecentMonth(month: string): boolean {
-  return month === "Sep" || month === "Oct" || month === "Nov";
+  return month === "Sep" || month === "Oct" || month === "Nov" || month === "Dic";
 }
 
 export type GenerationSection = "dashboard" | "diaria" | "mensual" | "equipos" | "utilizacion" | "horas";

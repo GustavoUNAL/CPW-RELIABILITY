@@ -26,6 +26,8 @@ const MIME = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
+  ".gif": "image/gif",
+  ".pdf": "application/pdf",
   ".ico": "image/x-icon",
   ".woff": "font/woff",
   ".woff2": "font/woff2",
@@ -308,6 +310,113 @@ function safeJoin(root, reqPath) {
   return full;
 }
 
+const PRESENTATION_ROOTS = {
+  costayaco: path.join(ROOT, "data", "Costayaco", "informes"),
+  acordionero: path.join(ROOT, "data", "Acordionero", "informes"),
+};
+
+function pickInformeFromDir(dir) {
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
+    return { htmlFile: null, pdfFile: null, files: [] };
+  }
+  const files = fs.readdirSync(dir).filter((f) => !f.startsWith("."));
+  const htmls = files.filter(
+    (f) =>
+      /\.html?$/i.test(f) &&
+      !/^presentacion-indicadores\.html$/i.test(f) &&
+      !/no-usar|archivo-|borrador/i.test(f),
+  );
+  const gte = htmls.find((f) => /GTE\.html?$/i.test(f)) || null;
+  const deck = htmls.find((f) => /-deck\.html?$/i.test(f)) || null;
+  let htmlFile = gte || deck || null;
+  if (!htmlFile) {
+    let bestSize = -1;
+    for (const f of htmls) {
+      if (!/indicadores/i.test(f)) continue;
+      const size = fs.statSync(path.join(dir, f)).size;
+      if (size > bestSize) {
+        bestSize = size;
+        htmlFile = f;
+      }
+    }
+  }
+  if (!htmlFile && htmls.length) {
+    htmlFile = htmls
+      .map((f) => ({ f, size: fs.statSync(path.join(dir, f)).size }))
+      .sort((a, b) => b.size - a.size)[0]?.f || null;
+  }
+  const pdfs = files.filter((f) => /\.pdf$/i.test(f));
+  const scorePdf = (f) => {
+    const lower = f.toLowerCase();
+    if (/gte/.test(lower)) return 3;
+    if (/^indicadores/.test(lower)) return 2;
+    if (/indicadores/.test(lower)) return 1;
+    return 0;
+  };
+  let pdfFile = null;
+  let bestScore = -1;
+  let bestPdf = -1;
+  for (const f of pdfs) {
+    const score = scorePdf(f);
+    if (score === 0) continue;
+    const size = fs.statSync(path.join(dir, f)).size;
+    if (score > bestScore || (score === bestScore && size > bestPdf)) {
+      bestScore = score;
+      bestPdf = size;
+      pdfFile = f;
+    }
+  }
+  return { htmlFile, pdfFile, files };
+}
+
+function servePresentation(req, res) {
+  const raw = req.url || "";
+  const q = raw.includes("?") ? raw.slice(raw.indexOf("?") + 1) : "";
+  const wantDownload = /(^|&)download=1(&|$)/.test(q);
+  const urlPath = raw.split("?")[0];
+  if (!urlPath.startsWith("/presentaciones/")) return false;
+  const parts = urlPath
+    .slice("/presentaciones/".length)
+    .split("/")
+    .map((p) => decodeURIComponent(p))
+    .filter(Boolean);
+  if (parts.length < 2) return false;
+  const [field, isoMonth, ...rest] = parts;
+  const root = PRESENTATION_ROOTS[field];
+  if (!root || !/^\d{4}-\d{2}$/.test(isoMonth)) return false;
+  const monthDir = path.join(root, isoMonth);
+
+  if (rest.length === 0 || (rest.length === 1 && rest[0] === "index.json")) {
+    const picked = pickInformeFromDir(monthDir);
+    res.writeHead(200, {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-cache",
+    });
+    res.end(JSON.stringify({ field, isoMonth, ...picked }));
+    return true;
+  }
+
+  if (parts.length < 3) return false;
+  const filePath = safeJoin(path.join(root, isoMonth), `/${rest.join("/")}`);
+  if (!filePath || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Presentación no encontrada");
+    return true;
+  }
+  const ext = path.extname(filePath).toLowerCase();
+  const base = path.basename(filePath).replace(/"/g, "");
+  const headers = {
+    "Content-Type": MIME[ext] || "application/octet-stream",
+    "Cache-Control": "public, max-age=120",
+  };
+  if (wantDownload) {
+    headers["Content-Disposition"] = `attachment; filename="${base}"`;
+  }
+  res.writeHead(200, headers);
+  fs.createReadStream(filePath).pipe(res);
+  return true;
+}
+
 function serveStatic(req, res) {
   const urlPath = req.url === "/" ? "/index.html" : req.url.split("?")[0];
   let filePath = safeJoin(DIST, urlPath);
@@ -383,6 +492,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === "GET" || req.method === "HEAD") {
+    if (servePresentation(req, res)) return;
     serveStatic(req, res);
     return;
   }

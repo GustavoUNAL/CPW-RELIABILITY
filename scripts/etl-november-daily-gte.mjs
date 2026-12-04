@@ -15,7 +15,7 @@ import XLSX from "xlsx";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DEFAULT_XLSX = path.join(
   ROOT,
-  "data/Costayaco/operacion/reporte-diario/2026-11/Reporte Diario de Operaciones GTE.xlsx",
+  "data/Costayaco/operacion/reporte-diario/2026-11/1. REPORTE DIARIO DE OPERACIONES COSTAYACO NOVIEMBRE.[65].xlsx",
 );
 const OUT = path.join(ROOT, "src/domain/reliability/history/data/novemberDailyGte.json");
 

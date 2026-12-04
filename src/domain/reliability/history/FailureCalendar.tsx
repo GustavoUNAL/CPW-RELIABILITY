@@ -137,7 +137,7 @@ export function FailureCalendar({
   allowFieldSwitch = false,
 }: Props) {
   const monthIndex = MONTH_INDEX[month] ?? 10;
-  const hasFoData = month === "Nov";
+  const hasFoData = month === "Nov"; // FO-GE-033 diciembre aún no cargados
   const fieldsKey = fields.join(",");
   const [fieldFilter, setFieldFilter] = useState<"all" | NovemberField>(
     fields.length === 1 ? fields[0] : "all",
