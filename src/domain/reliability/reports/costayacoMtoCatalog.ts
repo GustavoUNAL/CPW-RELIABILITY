@@ -72,10 +72,10 @@ export const COSTAYACO_MTO_PACKAGES: MtoPackage[] = [
     detail: "sabana-nov-live",
     files: [
       {
-        name: "SABANA MMTOS GEN PUTUMAYO 1 (1).xlsx",
+        name: "SABANA MMTOS GEN PUTUMAYO 1 - final.xlsx",
         kind: "xlsx",
         href: `${PUB}/sabana-2026-11.xlsx`,
-        dataPath: `${SAB}/2026-11/SABANA MMTOS GEN PUTUMAYO 1 (1).xlsx`,
+        dataPath: `${SAB}/2026-11/SABANA MMTOS GEN PUTUMAYO 1 - final.xlsx`,
       },
     ],
   },

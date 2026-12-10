@@ -15,7 +15,7 @@ import XLSX from "xlsx";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DEFAULT_XLSX = path.join(
   ROOT,
-  "data/Costayaco/operacion/reporte-diario/2026-11/1. REPORTE DIARIO DE OPERACIONES COSTAYACO NOVIEMBRE.[65].xlsx",
+  "data/Costayaco/concertacion/2026-11/3. CONSOLIDADO NOVIEMBRE.xlsx",
 );
 const OUT = path.join(ROOT, "src/domain/reliability/history/data/novemberDailyGte.json");
 
@@ -118,7 +118,8 @@ function fieldSnap(records, campo, corte, dates) {
       capEntKw: u.capEntKw,
       fuel: u.fuel,
       horometroFinal: u.horometroFinal,
-      disp: u.hTot > 0 ? Number(((u.hOp + u.hSb) / u.hTot).toFixed(6)) : null,
+      // A%: preventivo + correctivo restan; paradas externas no penalizan.
+      disp: u.hTot > 0 ? Number(((u.hTot - u.hMtoP - u.hMtoC) / u.hTot).toFixed(6)) : null,
       conf: u.hTot > 0 ? Number(((u.hTot - u.hMtoC) / u.hTot).toFixed(6)) : null,
     }))
     .sort((a, b) => b.kwh - a.kwh);
@@ -142,7 +143,7 @@ function fieldSnap(records, campo, corte, dates) {
         hSb: dSb,
         hExt: dExt,
         obs: dObs,
-        disp: dTot > 0 ? Number(((dOp + dSb) / dTot).toFixed(6)) : null,
+        disp: dTot > 0 ? Number(((dOp + dSb) / dTot).toFixed(6)) : null, // diario: Op+Sb / Tot
       };
     });
 
@@ -174,7 +175,7 @@ function fieldSnap(records, campo, corte, dates) {
     fallas,
     consumoPrimario: Number(consumoPrimario.toFixed(1)),
     obsCount,
-    disp: hTot > 0 ? Number(((hOp + hSb) / hTot).toFixed(6)) : null,
+    disp: hTot > 0 ? Number(((hTot - hMtoP - hMtoC) / hTot).toFixed(6)) : null,
     conf: hTot > 0 ? Number(((hTot - hMtoC) / hTot).toFixed(6)) : null,
     unitsDetail,
     daily,
@@ -189,7 +190,10 @@ if (!fs.existsSync(SRC)) {
 
 const wb = XLSX.readFile(SRC, { cellDates: true });
 const sheetName =
-  wb.SheetNames.find((n) => /reporte\s*diario/i.test(n)) ?? wb.SheetNames[0];
+  wb.SheetNames.find((n) => /reporte\s*diario/i.test(n)) ??
+  wb.SheetNames.find((n) => /consolidado\s*horas/i.test(n)) ??
+  wb.SheetNames.find((n) => /putumayo|generaci|costayaco/i.test(n) && !/^CONSOLIDADO NOV$/i.test(n)) ??
+  wb.SheetNames[0];
 const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: null });
 
 const records = [];

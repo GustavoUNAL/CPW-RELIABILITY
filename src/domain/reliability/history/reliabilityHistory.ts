@@ -217,13 +217,13 @@ export const PUTN_HISTORY: PutnMonth[] = [
     return {
       key: "Nov",
       label: "Noviembre",
-      coverage: "abierto" as const,
-      copower: kpi(cyc.disp ?? 0, cyc.conf ?? 0, cyc.mwh, foCount),
+      coverage: "fuente" as const,
+      copower: kpi(cyc.disp ?? 0, cyc.conf ?? 0, cyc.mwh, cyc.fallas),
       gte: null,
       gteExcelAvailability: null,
       vonuAvailability: vonu.disp,
       vonuReliability: vonu.conf,
-      note: `Corte al ${day} nov con reporte diario GTE (${meta.recordCount} filas): Costayaco Disp ${fmt(cyc.disp)} / Conf ${fmt(cyc.conf)} / ${cyc.mwh.toLocaleString("es-CO", { maximumFractionDigits: 0 })} MWh · ${cyc.obsCount} observaciones. Vonú Disp ${fmt(vonu.disp)} / Conf ${fmt(vonu.conf)} / ${vonu.mwh.toLocaleString("es-CO", { maximumFractionDigits: 0 })} MWh. FO-GE-033 Costayaco: ${foCount} registros (RF01–RF12). Sin cierre contractual; sábana diaria hasta el ${day}.`,
+      note: `Cierre 01–${day} nov · consolidado concertación (${meta.recordCount} filas): Costayaco Disp ${fmt(cyc.disp)} / Conf ${fmt(cyc.conf)} / ${cyc.mwh.toLocaleString("es-CO", { maximumFractionDigits: 0 })} MWh · ${cyc.fallas} fallas a correctivo. Vonú Disp ${fmt(vonu.disp)} / Conf ${fmt(vonu.conf)} / ${vonu.mwh.toLocaleString("es-CO", { maximumFractionDigits: 0 })} MWh. Inventario FO-GE-033 Costayaco: ${foCount} registros.`,
       source: meta.sourceFile,
     };
   })(),

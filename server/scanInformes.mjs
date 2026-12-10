@@ -42,9 +42,15 @@ export function pickBestHtml(dir) {
   const scored = names.map((name) => {
     const full = path.join(dir, name);
     const size = fileSize(full);
+    // Preferir *-GTE.html de cierre; el resumen COPOWER-desde-GTE queda por debajo.
+    const copowerResumen = /COPOWER-desde-GTE/i.test(name) ? -1 : 0;
     const gte = /gte/i.test(name) ? 2 : 0;
     const indicadores = /indicadores/i.test(name) ? 1 : 0;
-    return { name, size, rank: gte * 1e12 + indicadores * 1e11 + size };
+    return {
+      name,
+      size,
+      rank: copowerResumen * 1e13 + gte * 1e12 + indicadores * 1e11 + size,
+    };
   });
   scored.sort((a, b) => b.rank - a.rank);
   return scored[0]?.name ?? null;

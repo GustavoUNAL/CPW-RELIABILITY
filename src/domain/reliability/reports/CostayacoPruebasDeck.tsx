@@ -7,11 +7,12 @@ import {
   formatCycDate,
   loadCycPruebas,
   saveCycPruebas,
+  type CycPruebaMonth,
   type CycPruebaUnit,
   type CycPruebasDoc,
 } from "./costayacoPruebasData";
 
-type MonthKey = "2026-09" | "2026-10";
+type MonthKey = CycPruebaMonth;
 
 function EditableText({
   editing,
@@ -220,6 +221,18 @@ export function CostayacoPruebasDeck({ initialMonth = "2026-10", embedded = fals
             }}
           >
             Oct 2026 · {view.units.filter((u) => u.month === "2026-10").length}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={month === "2026-11"}
+            className={month === "2026-11" ? "active" : undefined}
+            onClick={() => {
+              setMonth("2026-11");
+              setUnitId("");
+            }}
+          >
+            Nov 2026 · {view.units.filter((u) => u.month === "2026-11").length}
           </button>
         </div>
       ) : null}

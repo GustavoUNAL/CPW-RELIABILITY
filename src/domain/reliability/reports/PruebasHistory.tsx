@@ -146,7 +146,7 @@ export function PruebasHistory({ field }: Props) {
                 {active.detail === "cyc-batch" ? (
                   <CostayacoPruebasDeck
                     embedded
-                    initialMonth={active.month as "2026-09" | "2026-10"}
+                    initialMonth={active.month as "2026-09" | "2026-10" | "2026-11"}
                   />
                 ) : null}
                 {active.detail === "files" ? (

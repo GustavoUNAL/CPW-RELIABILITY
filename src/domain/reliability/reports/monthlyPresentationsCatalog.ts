@@ -126,7 +126,9 @@ export const COSTAYACO_MONTHLY_PRESENTATIONS: MonthlyPresentationPack[] = [
     label: "Noviembre",
     field: "costayaco",
     htmlFile: "indicadores-noviembre-2026-GTE.html",
-    status: "preliminar",
+    pdfFile: "indicadores-noviembre-2026-GTE.pdf",
+    status: "cierre",
+    note: "Mismo deck del PDF de cierre; valores alineados al análisis GTE (Data Soporte + dashboard).",
   }),
   pack({
     monthKey: "Dic",

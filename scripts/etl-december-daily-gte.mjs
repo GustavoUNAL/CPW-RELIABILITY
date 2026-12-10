@@ -13,12 +13,33 @@ import path from "node:path";
 import XLSX from "xlsx";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const DEFAULT_XLSX = path.join(
-  ROOT,
-  "data/Costayaco/operacion/reporte-diario/2026-12/1. REPORTE DIARIO DE OPERACIONES COSTAYACO DICIEMBRE.xlsx",
-);
+const DEC_DIR = path.join(ROOT, "data/Costayaco/operacion/reporte-diario/2026-12");
 const OUT = path.join(ROOT, "src/domain/reliability/history/data/decemberDailyGte.json");
 
+function latestDecemberReporte() {
+  if (!fs.existsSync(DEC_DIR)) return null;
+  const files = fs
+    .readdirSync(DEC_DIR)
+    .filter((f) => {
+      if (!f.endsWith(".xlsx") || f.startsWith("~$")) return false;
+      // Lubricación / refrigeración no es el reporte diario de operaciones.
+      if (/LUBRICACI[OÓ]N|REFRIGERACI[OÓ]N/i.test(f)) return false;
+      return (
+        /REPORTE\s*DIARIO.*OPERACIONES/i.test(f) ||
+        /REPORTE\s*DIARIO.*COSTAYACO.*DICIEMBRE/i.test(f)
+      );
+    })
+    .map((f) => {
+      const full = path.join(DEC_DIR, f);
+      return { full, mtime: fs.statSync(full).mtimeMs };
+    })
+    .sort((a, b) => b.mtime - a.mtime);
+  return files[0]?.full ?? null;
+}
+
+const DEFAULT_XLSX =
+  latestDecemberReporte() ??
+  path.join(DEC_DIR, "1. REPORTE DIARIO DE OPERACIONES COSTAYACO DICIEMBRE.xlsx");
 const SRC = path.resolve(process.argv[2] ? path.resolve(process.argv[2]) : DEFAULT_XLSX);
 
 function iso(v) {

@@ -350,6 +350,35 @@ export const PRUEBAS_PACKAGES: PruebaPackage[] = [
     ],
   },
   {
+    id: "cyc-2026-11",
+    field: "costayaco",
+    month: "2026-11",
+    date: "2026-11-28",
+    title: "Máxima carga · noviembre 2026",
+    subtitle: "Formato FO · 8 Costayaco + Jinan-01 Vonú",
+    units: [
+      "JINAN-10",
+      "JINAN-11",
+      "JINAN-12",
+      "JINAN-01",
+      "CPW-01",
+      "CPW-02",
+      "CPW-04",
+      "CPW-03",
+      "CPW-05",
+    ],
+    detail: "cyc-batch",
+    files: [
+      {
+        name: "Formato pruebas de máxima carga NOVIEMBRE 2026.xlsx",
+        kind: "xlsx",
+        href: "/costayaco/pruebas/Formato-pruebas-maxima-carga-2026-11.xlsx",
+        dataPath:
+          "Costayaco/operacion/pruebas/2026-11/maxima carga/Formato pruebas de máxima carga NOVIEMBRE 2026.xlsx",
+      },
+    ],
+  },
+  {
     id: "cyc-2026-10",
     field: "costayaco",
     month: "2026-10",

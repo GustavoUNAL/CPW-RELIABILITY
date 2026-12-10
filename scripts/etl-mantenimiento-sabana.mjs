@@ -37,9 +37,24 @@ const noviembreCandidate = path.join(
   "2026-11",
   "SABANA MMTOS GEN PUTUMAYO 1 (1).xlsx",
 );
+const dicDir = path.join(sabanaDir, "2026-12");
+const diciembreCandidate = fs.existsSync(dicDir)
+  ? (() => {
+      const name = fs
+        .readdirSync(dicDir)
+        .find(
+          (f) =>
+            /SABANA.*MANTENIMIENTO.*DICIEMBRE/i.test(f) &&
+            f.endsWith(".xlsx") &&
+            !f.startsWith("~$"),
+        );
+      return name ? path.join(dicDir, name) : null;
+    })()
+  : null;
 const JULIO_PATH = fs.existsSync(julioCandidate) ? julioCandidate : null;
 const AGOSTO_PATH = fs.existsSync(agostoCandidate) ? agostoCandidate : null;
 const NOVIEMBRE_PATH = fs.existsSync(noviembreCandidate) ? noviembreCandidate : null;
+const DICIEMBRE_PATH = diciembreCandidate && fs.existsSync(diciembreCandidate) ? diciembreCandidate : null;
 const OUT = path.join(ROOT, "src/domain/reliability/reports/maintenancePlansData.ts");
 
 const MONTH_MAP = {
@@ -332,6 +347,26 @@ if (NOVIEMBRE_PATH) {
   executions = [...executions.filter(keepNov), ...novExec];
   console.log(
     `overlay noviembre ${path.relative(ROOT, NOVIEMBRE_PATH)} · ${novExec.length} ejecuciones · ${novSlots.length} slots`,
+  );
+}
+
+if (DICIEMBRE_PATH) {
+  const diciembre = loadSheetRows(DICIEMBRE_PATH);
+  const dicUnits = unitsFromRows(diciembre.rows);
+  const overlay = extractCalendar(diciembre.rows, dicUnits.length ? dicUnits : units);
+  const dicDays = overlay.days.filter((row) => row.monthKey === "Dic" || (row.date ?? "").startsWith("2026-12"));
+  const dicSlots = overlay.calendarSlots.filter(
+    (row) => row.monthKey === "Dic" || (row.date ?? "").startsWith("2026-12"),
+  );
+  const dicExec = overlay.executions.filter(
+    (row) => row.monthKey === "Dic" || (row.date ?? "").startsWith("2026-12"),
+  );
+  const keepDic = (row) => row.monthKey !== "Dic" && !(row.date ?? "").startsWith("2026-12");
+  days = [...days.filter(keepDic), ...dicDays];
+  calendarSlots = [...calendarSlots.filter(keepDic), ...dicSlots];
+  executions = [...executions.filter(keepDic), ...dicExec];
+  console.log(
+    `overlay diciembre ${path.relative(ROOT, DICIEMBRE_PATH)} · ${dicExec.length} ejecuciones · ${dicSlots.length} slots`,
   );
 }
 

@@ -1,8 +1,10 @@
-/** Semilla editable · pruebas de máxima carga Costayaco (sep–oct 2026). */
+/** Semilla editable · pruebas de máxima carga Costayaco (sep–nov 2026). */
+
+export type CycPruebaMonth = "2026-09" | "2026-10" | "2026-11";
 
 export type CycPruebaUnit = {
   id: string;
-  month: "2026-09" | "2026-10";
+  month: CycPruebaMonth;
   unit: string;
   date: string;
   field: string;
@@ -21,18 +23,19 @@ export type CycPruebasDoc = {
   units: CycPruebaUnit[];
 };
 
-export const CYC_PRUEBAS_FILES = {
+export const CYC_PRUEBAS_FILES: Record<CycPruebaMonth, string> = {
   "2026-09": "/costayaco/pruebas/Formato-pruebas-maxima-carga-2026-09.xlsx",
   "2026-10": "/costayaco/pruebas/Formato-pruebas-maxima-carga-2026-10.xlsx",
-} as const;
+  "2026-11": "/costayaco/pruebas/Formato-pruebas-maxima-carga-2026-11.xlsx",
+};
 
-export const CYC_PRUEBAS_STORAGE_KEY = "cyc-pruebas-max-carga-2026-09-10-v1";
+export const CYC_PRUEBAS_STORAGE_KEY = "cyc-pruebas-max-carga-2026-09-11-v2";
 
 export const CYC_PRUEBAS_DEFAULT: CycPruebasDoc = {
   kicker: "Costayaco · Operación · pruebas de máxima carga",
-  title: "Pruebas de máxima carga · sep–oct 2026",
+  title: "Pruebas de máxima carga · sep–nov 2026",
   summary:
-    "Formatos FO de máxima carga por máquina. Septiembre: 9 equipos en Costayaco. Octubre: 4 en Costayaco + 2 Jinan en Vonú (mismo paquete operativo).",
+    "Formatos FO de máxima carga por máquina. Septiembre: 9 en Costayaco. Octubre: 4 Costayaco + 2 Jinan Vonú. Noviembre: 8 Costayaco + 1 Jinan Vonú (cierre 28-nov / 30-nov / 01-dic).",
   units: [
     {
       id: "2026-09-CPW-01",
@@ -243,6 +246,132 @@ export const CYC_PRUEBAS_DEFAULT: CycPruebasDoc = {
       operators: "José Luis Álvarez · Javier Montes Losada",
       summary:
         "8.494 h. 450 kW · 142 kVAR · FP 0,95 · 59,98 Hz · 1.200 rpm. GOV 48,6 % · AVR 50,2 %. Gas 1,9 bar. Cilindros 551–643 °C (Cyl 8 alto). Detonación máx. Cyl 2 · 5,5 Hz. Cierre 453 kW / 8.495 h.",
+    },
+    {
+      id: "2026-11-JINAN-10",
+      month: "2026-11",
+      unit: "JINAN-10 (CPW-10)",
+      date: "2026-11-28",
+      field: "Costayaco",
+      gas: "MRU",
+      start: "15:30",
+      end: "16:30",
+      loadHint: "450 kW",
+      operators: "Cristian Palacios · Adrian Ortega",
+      summary:
+        "28-nov. Estabilidad en generación, tensión y potencia. Tensión ~459–463 V · corriente 605–609 A. Sin pérdida de sincronismo. Carga entregada 450 kW (esp. 450).",
+    },
+    {
+      id: "2026-11-JINAN-11",
+      month: "2026-11",
+      unit: "JINAN-11 (CPW-11)",
+      date: "2026-11-28",
+      field: "Costayaco",
+      gas: "Costayaco",
+      start: "09:57",
+      end: "10:57",
+      loadHint: "450 kW",
+      operators: "Cristian Palacios · Adrian Ortega",
+      summary:
+        "28-nov. CPW-11 estable. Tensión ~459–460 V · corriente 604–611 A. Sin interrupciones. Carga entregada 450 kW (esp. 450).",
+    },
+    {
+      id: "2026-11-JINAN-12",
+      month: "2026-11",
+      unit: "JINAN-12 (CPW-12)",
+      date: "2026-11-28",
+      field: "Costayaco",
+      gas: "Costayaco",
+      start: "19:17",
+      end: "20:17",
+      loadHint: "458 → 453 kW",
+      operators: "José Luis Álvarez · Javier Montes Losada",
+      summary:
+        "28-nov. Inicio 458 kW · 1 kVAR · FP 1 · 458–459 V · 568–569 A · 60,04 Hz · 1.196 rpm · 1.976 h. Cierre 453 kW · 59 kVAR · FP 1. Carga entregada 457 kW (esp. 450).",
+    },
+    {
+      id: "2026-11-JINAN-01",
+      month: "2026-11",
+      unit: "JINAN-01",
+      date: "2026-11-28",
+      field: "Vonú",
+      gas: "Mezcla CYC-19 / Vonú",
+      start: "09:45",
+      end: "10:45",
+      loadHint: "454–467 kW",
+      operators: "Cristian Palacios · Adrian Ortega",
+      summary:
+        "28-nov · Vonú. 454–467 kW · 478–479 V · 60,02–60,07 Hz · 1.200–1.201 rpm. Carga entregada 461 kW (esp. 450). Condición climática normal.",
+    },
+    {
+      id: "2026-11-CPW-01",
+      month: "2026-11",
+      unit: "CPW-01",
+      date: "2026-11-30",
+      field: "Costayaco",
+      gas: "MQT",
+      start: "13:58",
+      end: "14:58",
+      loadHint: "784 kW · esp. 780",
+      operators: "Cristian Palacios · Andrian Ortega",
+      summary:
+        "30-nov · gas MQT 157 psi. Carga entregada 784 kW (esp. 780). Ventana 13:58–14:58. Comportamiento dinámico estable según FO noviembre.",
+    },
+    {
+      id: "2026-11-CPW-02",
+      month: "2026-11",
+      unit: "CPW-02",
+      date: "2026-11-30",
+      field: "Costayaco",
+      gas: "MQT",
+      start: "15:06",
+      end: "16:06",
+      loadHint: "785 kW · esp. 780",
+      operators: "Cristian Palacios · Adrian Ortega",
+      summary:
+        "30-nov · gas MQT 155→152 psi. Carga entregada 785 kW (esp. 780). Ventana 15:06–16:06. Estable en máxima carga.",
+    },
+    {
+      id: "2026-11-CPW-04",
+      month: "2026-11",
+      unit: "CPW-04",
+      date: "2026-11-30",
+      field: "Costayaco",
+      gas: "MQT",
+      start: "16:36",
+      end: "17:36",
+      loadHint: "1.115 kW · esp. 1.040",
+      operators: "Cristian Palacios · Oscar Chaves",
+      summary:
+        "30-nov · gas MQT. Potencia ~1.000–1.040 kW en narrativa; carga entregada FO 1.115 kW (esp. 1.040). Tensión, frecuencia y FP en rangos aceptables.",
+    },
+    {
+      id: "2026-11-CPW-03",
+      month: "2026-11",
+      unit: "CPW-03",
+      date: "2026-12-01",
+      field: "Costayaco",
+      gas: "MRU",
+      start: "10:53",
+      end: "11:53",
+      loadHint: "774 kW · esp. 780",
+      operators: "Cristian Palacios · Adrian Ortega",
+      summary:
+        "01-dic · gas MRU 51 psi. Carga entregada 774 kW (esp. 780). Ventana 10:53–11:53. Cierre de campaña noviembre.",
+    },
+    {
+      id: "2026-11-CPW-05",
+      month: "2026-11",
+      unit: "CPW-05",
+      date: "2026-12-01",
+      field: "Costayaco",
+      gas: "MRU",
+      start: "10:56",
+      end: "11:56",
+      loadHint: "1.115 kW · esp. 1.040",
+      operators: "Cristian Palacios · Adrian Ortega",
+      summary:
+        "01-dic · gas MRU 51 psi. Potencia ~1.000–1.040 kW; carga entregada FO 1.115 kW (esp. 1.040). Sin oscilaciones sostenidas.",
     },
   ],
 };

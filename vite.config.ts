@@ -90,8 +90,10 @@ function pickInformeFromDir(dir: string): {
       !/^presentacion-indicadores\.html$/i.test(f) &&
       !/no-usar|archivo-|borrador/i.test(f),
   );
-  // Preferir cierre GTE canónico; si no, deck preliminar; si no, el indicadores más grande.
-  const gte = htmls.find((f) => /GTE\.html?$/i.test(f));
+  // Preferir cierre *-GTE.html (no el resumen COPOWER-desde); si no, deck; si no, el más grande.
+  const gte = htmls.find(
+    (f) => /GTE\.html?$/i.test(f) && !/COPOWER-desde-GTE\.html?$/i.test(f),
+  );
   const deck = htmls.find((f) => /-deck\.html?$/i.test(f));
   let htmlFile: string | null = gte ?? deck ?? null;
   if (!htmlFile) {

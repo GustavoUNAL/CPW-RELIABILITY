@@ -102,11 +102,11 @@ export type MaintenancePlansPack = {
 };
 
 export const MAINTENANCE_PLANS: MaintenancePlansPack = {
-  "sourceFile": "data/Costayaco/Julio/SABANA MMTOS GEN PUTUMAYO Julio 2026 Mes de Julio.xlsx",
+  "sourceFile": "data/Costayaco/Mantenimiento/sabana/2026-07/SABANA MMTOS GEN PUTUMAYO Julio 2026 Mes de Julio.xlsx",
   "sheet": "GENERACIÓN PUTUMAYO",
-  "extractedAt": "2026-08-28",
+  "extractedAt": "2026-12-10",
   "title": "Sábana de mantenimientos · Generación Putumayo",
-  "notes": "Agosto 2026 desde data/Costayaco/Agosto/mantenimiento. Julio desde sábana oficial del mes. Ene–Jun y Sep–Dic desde sábana anual.",
+  "notes": "Agosto 2026 desde data/Costayaco/Mantenimiento/sabana/2026-08. Julio desde sábana oficial del mes. Ene–Jun y Sep–Dic desde sábana anual.",
   "fleet": [
     {
       "equipment": "CPW02",
@@ -501,33 +501,33 @@ export const MAINTENANCE_PLANS: MaintenancePlansPack = {
       "totalHoursMto": 258,
       "totalManHours": 500
     },
-        {
+    {
       "monthKey": "Nov",
       "monthLabel": "Noviembre",
       "plannedHoursMto": 288,
       "plannedManHours": 576,
       "executedHoursMto": 0,
       "executedManHours": 0,
-      "programmedCount": 21,
-      "executedCount": 4,
-      "pendingCount": 17,
-      "kind": "mixto",
+      "programmedCount": 0,
+      "executedCount": 0,
+      "pendingCount": 0,
+      "kind": "planificado",
       "totalHoursMto": 288,
       "totalManHours": 576
     },
     {
       "monthKey": "Dic",
       "monthLabel": "Diciembre",
-      "plannedHoursMto": 232,
-      "plannedManHours": 456,
+      "plannedHoursMto": 242,
+      "plannedManHours": 472,
       "executedHoursMto": 0,
       "executedManHours": 0,
-      "programmedCount": 14,
+      "programmedCount": 0,
       "executedCount": 0,
-      "pendingCount": 14,
+      "pendingCount": 0,
       "kind": "planificado",
-      "totalHoursMto": 232,
-      "totalManHours": 456
+      "totalHoursMto": 242,
+      "totalManHours": 472
     }
   ],
   "excelPanelSummary": [
@@ -612,95 +612,102 @@ export const MAINTENANCE_PLANS: MaintenancePlansPack = {
   ],
   "statusCounts": {
     "ejecutado": 87,
-    "pendiente": 106,
-    "no_aplica": 141,
-    "otro": 8,
-    "sin_dato": 12
+    "pendiente": 76,
+    "no_aplica": 111,
+    "otro": 13,
+    "sin_dato": 48
   },
   "equipmentStats": [
     {
       "equipment": "JINAN 01",
       "model": "600GFT",
-      "interventions": 27,
-      "hoursMto": 262,
-      "manHours": 476
-    },
-    {
-      "equipment": "G 101 V",
-      "model": "KTA 19",
-      "interventions": 24,
-      "hoursMto": 240,
-      "manHours": 480
-    },
-    {
-      "equipment": "G102 J",
-      "model": "KTA 38",
-      "interventions": 24,
-      "hoursMto": 240,
-      "manHours": 480
-    },
-    {
-      "equipment": "G102K",
-      "model": "KTA 38",
-      "interventions": 24,
-      "hoursMto": 240,
-      "manHours": 480
+      "interventions": 29,
+      "hoursMto": 292,
+      "manHours": 536
     },
     {
       "equipment": "JINAN 02",
       "model": "600GFT",
-      "interventions": 24,
-      "hoursMto": 238,
-      "manHours": 476
+      "interventions": 26,
+      "hoursMto": 264,
+      "manHours": 536
     },
     {
-      "equipment": "JINAN 03/JN 10",
-      "model": "600GFT",
-      "interventions": 21,
-      "hoursMto": 210,
-      "manHours": 420
+      "equipment": "G 101 V",
+      "model": "KTA 19",
+      "interventions": 20,
+      "hoursMto": 200,
+      "manHours": 400
+    },
+    {
+      "equipment": "G102 J",
+      "model": "KTA 38",
+      "interventions": 20,
+      "hoursMto": 200,
+      "manHours": 400
+    },
+    {
+      "equipment": "G102K",
+      "model": "KTA 38",
+      "interventions": 20,
+      "hoursMto": 200,
+      "manHours": 400
     },
     {
       "equipment": "CPW 10",
       "model": "600GFT",
+      "interventions": 19,
+      "hoursMto": 178,
+      "manHours": 356
+    },
+    {
+      "equipment": "JINAN 03/JN 10",
+      "model": "600GFT",
       "interventions": 18,
+      "hoursMto": 180,
+      "manHours": 360
+    },
+    {
+      "equipment": "CPW11",
+      "model": "600GFT",
+      "interventions": 14,
+      "hoursMto": 168,
+      "manHours": 304
+    },
+    {
+      "equipment": "CPW12",
+      "model": "600GFT",
+      "interventions": 13,
       "hoursMto": 154,
-      "manHours": 308
+      "manHours": 276
     },
     {
       "equipment": "CPW02",
       "model": "J320",
       "interventions": 12,
-      "hoursMto": 146,
-      "manHours": 276
+      "hoursMto": 148,
+      "manHours": 280
     },
     {
       "equipment": "CPW01",
       "model": "J320",
       "interventions": 11,
-      "hoursMto": 138,
-      "manHours": 276
-    },
-    {
-      "equipment": "CPW12",
-      "model": "600GFT",
-      "interventions": 11,
-      "hoursMto": 130,
-      "manHours": 228
+      "hoursMto": 144,
+      "manHours": 288
     },
     {
       "equipment": "CPW03",
       "model": "J320",
-      "interventions": 10,
-      "hoursMto": 128,
-      "manHours": 256
+      "interventions": 11,
+      "hoursMto": 142,
+      "manHours": 284
     },
     {
-      "equipment": "CPW11",
-      "model": "600GFT",
-      "interventions": 10,
-      "hoursMto": 120,
-      "manHours": 208
+      "equipment": "CPW05",
+      "model": "J420",
+      "interventions": 9,
+      "hoursMto": 94,
+      "manHours": 188
     },
     {
       "equipment": "G 102 A",
@@ -724,25 +731,25 @@ export const MAINTENANCE_PLANS: MaintenancePlansPack = {
       "manHours": 180
     },
     {
-      "equipment": "CPW05",
+      "equipment": "CPW06",
       "model": "J420",
       "interventions": 7,
-      "hoursMto": 68,
-      "manHours": 136
+      "hoursMto": 80,
+      "manHours": 160
     },
     {
       "equipment": "CPW04",
       "model": "J420",
       "interventions": 6,
-      "hoursMto": 60,
-      "manHours": 120
+      "hoursMto": 62,
+      "manHours": 124
     },
     {
-      "equipment": "CPW06",
-      "model": "J420",
+      "equipment": "CPW07",
+      "model": "J320",
       "interventions": 6,
-      "hoursMto": 68,
-      "manHours": 136
+      "hoursMto": 72,
+      "manHours": 140
     },
     {
       "equipment": "CYC",
@@ -764,13 +771,6 @@ export const MAINTENANCE_PLANS: MaintenancePlansPack = {
       "interventions": 6,
       "hoursMto": 24,
       "manHours": 48
-    },
-    {
-      "equipment": "CPW07",
-      "model": "J320",
-      "interventions": 5,
-      "hoursMto": 60,
-      "manHours": 116
     },
     {
       "equipment": "SWG",
@@ -2476,433 +2476,6 @@ export const MAINTENANCE_PLANS: MaintenancePlansPack = {
       "slotCount": 0
     },
     {
-      "date": "2026-11-01",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-11-02",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-11-03",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-11-04",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-11-05",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-11-06",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-11-07",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 24,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-11-08",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-11-09",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-11-10",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-11-11",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-11-12",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-11-13",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-11-14",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 20,
-      "slotCount": 3
-    },
-    {
-      "date": "2026-11-15",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-11-16",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 0,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-11-17",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-11-18",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-11-19",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-11-20",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-11-21",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 36,
-      "slotCount": 2
-    },
-    {
-      "date": "2026-11-22",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-11-23",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-11-24",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-11-25",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-11-26",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-11-27",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-11-28",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-11-29",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 20,
-      "slotCount": 3
-    },
-    {
-      "date": "2026-11-30",
-      "weekday": "",
-      "monthKey": "Nov",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-01",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-02",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-03",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 40,
-      "slotCount": 3
-    },
-    {
-      "date": "2026-12-04",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-12-05",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-12-06",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-07",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 24,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-12-08",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-09",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-10",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-11",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-12",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-12-13",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-12-14",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 20,
-      "slotCount": 3
-    },
-    {
-      "date": "2026-12-15",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-16",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-17",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-18",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 44,
-      "slotCount": 2
-    },
-    {
-      "date": "2026-12-19",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 20,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-12-20",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 20,
-      "slotCount": 2
-    },
-    {
-      "date": "2026-12-21",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-22",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 2
-    },
-    {
-      "date": "2026-12-23",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-12-24",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-25",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-26",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-27",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 32,
-      "slotCount": 2
-    },
-    {
-      "date": "2026-12-28",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 16,
-      "slotCount": 1
-    },
-    {
-      "date": "2026-12-29",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 16,
-      "slotCount": 3
-    },
-    {
-      "date": "2026-12-30",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
-      "date": "2026-12-31",
-      "weekday": "",
-      "monthKey": "Dic",
-      "totalManHours": 0,
-      "slotCount": 0
-    },
-    {
       "date": "2026-07-01",
       "weekday": "",
       "monthKey": "Jul",
@@ -3335,6 +2908,433 @@ export const MAINTENANCE_PLANS: MaintenancePlansPack = {
       "monthKey": "Ago",
       "totalManHours": 20,
       "slotCount": 1
+    },
+    {
+      "date": "2026-11-01",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-11-02",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-11-03",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-11-04",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 20,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-05",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-06",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-07",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 24,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-08",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 24,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-09",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 24,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-10",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-11-11",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-12",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 24,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-13",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-14",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 24,
+      "slotCount": 2
+    },
+    {
+      "date": "2026-11-15",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-11-16",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 24,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-17",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-11-18",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 24,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-19",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-11-20",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-11-21",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 20,
+      "slotCount": 2
+    },
+    {
+      "date": "2026-11-22",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 24,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-23",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-24",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 24,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-25",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-26",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 44,
+      "slotCount": 2
+    },
+    {
+      "date": "2026-11-27",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-28",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-29",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-11-30",
+      "weekday": "",
+      "monthKey": "Nov",
+      "totalManHours": 24,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-01",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 24,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-02",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-03",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 24,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-04",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-12-05",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 24,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-06",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-07",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-12-08",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 20,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-09",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 24,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-10",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-11",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 24,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-12",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-12-13",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-12-14",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 24,
+      "slotCount": 2
+    },
+    {
+      "date": "2026-12-15",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-12-16",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-12-17",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 20,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-18",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 48,
+      "slotCount": 2
+    },
+    {
+      "date": "2026-12-19",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-20",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-21",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-22",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 20,
+      "slotCount": 3
+    },
+    {
+      "date": "2026-12-23",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-24",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 20,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-25",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-12-26",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-12-27",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 1
+    },
+    {
+      "date": "2026-12-28",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-12-29",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-12-30",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 0
+    },
+    {
+      "date": "2026-12-31",
+      "weekday": "",
+      "monthKey": "Dic",
+      "totalManHours": 0,
+      "slotCount": 0
     }
   ],
   "calendarSlots": [
@@ -5279,476 +5279,6 @@ export const MAINTENANCE_PLANS: MaintenancePlansPack = {
       "isRun": false
     },
     {
-      "date": "2026-11-03",
-      "monthKey": "Nov",
-      "equipment": "G 101 V",
-      "model": "KTA 19",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-04",
-      "monthKey": "Nov",
-      "equipment": "G102 J",
-      "model": "KTA 38",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-05",
-      "monthKey": "Nov",
-      "equipment": "G102K",
-      "model": "KTA 38",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-07",
-      "monthKey": "Nov",
-      "equipment": "CPW07",
-      "model": "J320",
-      "mark": "12",
-      "hoursMto": 12,
-      "manHours": 24,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-12",
-      "monthKey": "Nov",
-      "equipment": "JINAN 01",
-      "model": "600GFT",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-13",
-      "monthKey": "Nov",
-      "equipment": "JINAN 02",
-      "model": "600GFT",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-14",
-      "monthKey": "Nov",
-      "equipment": "CPW 10",
-      "model": "600GFT",
-      "mark": "8",
-      "hoursMto": 8,
-      "manHours": 16,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-14",
-      "monthKey": "Nov",
-      "equipment": "CPW12",
-      "model": "600GFT",
-      "mark": "12",
-      "hoursMto": 12,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-14",
-      "monthKey": "Nov",
-      "equipment": "JINAN 03/JN 10",
-      "model": "600GFT",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-15",
-      "monthKey": "Nov",
-      "equipment": "CPW03",
-      "model": "J320",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-16",
-      "monthKey": "Nov",
-      "equipment": "CPW11",
-      "model": "600GFT",
-      "mark": "12",
-      "hoursMto": 12,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-17",
-      "monthKey": "Nov",
-      "equipment": "CPW01",
-      "model": "J320",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-18",
-      "monthKey": "Nov",
-      "equipment": "G 101 V",
-      "model": "KTA 19",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-19",
-      "monthKey": "Nov",
-      "equipment": "G102 J",
-      "model": "KTA 38",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-20",
-      "monthKey": "Nov",
-      "equipment": "G102K",
-      "model": "KTA 38",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-21",
-      "monthKey": "Nov",
-      "equipment": "CPW04",
-      "model": "J420",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-21",
-      "monthKey": "Nov",
-      "equipment": "CPW05",
-      "model": "J420",
-      "mark": "8",
-      "hoursMto": 8,
-      "manHours": 16,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-27",
-      "monthKey": "Nov",
-      "equipment": "JINAN 01",
-      "model": "600GFT",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-28",
-      "monthKey": "Nov",
-      "equipment": "JINAN 02",
-      "model": "600GFT",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-29",
-      "monthKey": "Nov",
-      "equipment": "CPW 10",
-      "model": "600GFT",
-      "mark": "8",
-      "hoursMto": 8,
-      "manHours": 16,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-29",
-      "monthKey": "Nov",
-      "equipment": "CPW12",
-      "model": "600GFT",
-      "mark": "12",
-      "hoursMto": 12,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-11-29",
-      "monthKey": "Nov",
-      "equipment": "JINAN 03/JN 10",
-      "model": "600GFT",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-03",
-      "monthKey": "Dic",
-      "equipment": "CPW02",
-      "model": "J320",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-03",
-      "monthKey": "Dic",
-      "equipment": "CPW11",
-      "model": "600GFT",
-      "mark": "12",
-      "hoursMto": 12,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-03",
-      "monthKey": "Dic",
-      "equipment": "G 101 V",
-      "model": "KTA 19",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-04",
-      "monthKey": "Dic",
-      "equipment": "G102 J",
-      "model": "KTA 38",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-05",
-      "monthKey": "Dic",
-      "equipment": "G102K",
-      "model": "KTA 38",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-07",
-      "monthKey": "Dic",
-      "equipment": "CPW06",
-      "model": "J420",
-      "mark": "12",
-      "hoursMto": 12,
-      "manHours": 24,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-12",
-      "monthKey": "Dic",
-      "equipment": "JINAN 01",
-      "model": "600GFT",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-13",
-      "monthKey": "Dic",
-      "equipment": "JINAN 02",
-      "model": "600GFT",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-14",
-      "monthKey": "Dic",
-      "equipment": "CPW 10",
-      "model": "600GFT",
-      "mark": "8",
-      "hoursMto": 8,
-      "manHours": 16,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-14",
-      "monthKey": "Dic",
-      "equipment": "CPW12",
-      "model": "600GFT",
-      "mark": "12",
-      "hoursMto": 12,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-14",
-      "monthKey": "Dic",
-      "equipment": "JINAN 03/JN 10",
-      "model": "600GFT",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-18",
-      "monthKey": "Dic",
-      "equipment": "CPW07",
-      "model": "J320",
-      "mark": "12",
-      "hoursMto": 12,
-      "manHours": 24,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-18",
-      "monthKey": "Dic",
-      "equipment": "G 101 V",
-      "model": "KTA 19",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-19",
-      "monthKey": "Dic",
-      "equipment": "G102 J",
-      "model": "KTA 38",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-20",
-      "monthKey": "Dic",
-      "equipment": "CPW11",
-      "model": "600GFT",
-      "mark": "12",
-      "hoursMto": 12,
-      "manHours": 24,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-20",
-      "monthKey": "Dic",
-      "equipment": "G102K",
-      "model": "KTA 38",
-      "mark": "10",
-      "hoursMto": 10,
-      "manHours": 20,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-22",
-      "monthKey": "Dic",
-      "equipment": "MQT",
-      "model": "FILTRO COALESCENTE MQT",
-      "mark": "4",
-      "hoursMto": 4,
-      "manHours": 8,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-22",
-      "monthKey": "Dic",
-      "equipment": "MRU",
-      "model": "FILTRO COALESCENTE MRU",
-      "mark": "4",
-      "hoursMto": 4,
-      "manHours": 8,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-23",
-      "monthKey": "Dic",
-      "equipment": "CYC",
-      "model": "FILTRO COALESCENTE COSTAYACO SIN TRATAR",
-      "mark": "4",
-      "hoursMto": 4,
-      "manHours": 8,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-27",
-      "monthKey": "Dic",
-      "equipment": "CPW03",
-      "model": "J320",
-      "mark": "8",
-      "hoursMto": 8,
-      "manHours": 16,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-27",
-      "monthKey": "Dic",
-      "equipment": "JINAN 01",
-      "model": "600GFT",
-      "mark": "8",
-      "hoursMto": 8,
-      "manHours": 16,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-28",
-      "monthKey": "Dic",
-      "equipment": "JINAN 02",
-      "model": "600GFT",
-      "mark": "8",
-      "hoursMto": 8,
-      "manHours": 16,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-29",
-      "monthKey": "Dic",
-      "equipment": "CPW01",
-      "model": "J320",
-      "mark": "8",
-      "hoursMto": 8,
-      "manHours": 16,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-29",
-      "monthKey": "Dic",
-      "equipment": "CPW 10",
-      "model": "600GFT",
-      "mark": "8",
-      "hoursMto": 8,
-      "manHours": 16,
-      "isRun": false
-    },
-    {
-      "date": "2026-12-29",
-      "monthKey": "Dic",
-      "equipment": "CPW12",
-      "model": "600GFT",
-      "mark": "12",
-      "hoursMto": 12,
-      "manHours": 24,
-      "isRun": false
-    },
-    {
       "date": "2026-07-01",
       "monthKey": "Jul",
       "equipment": "CPW02",
@@ -6267,6 +5797,486 @@ export const MAINTENANCE_PLANS: MaintenancePlansPack = {
       "mark": "10.00",
       "hoursMto": 10,
       "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-04",
+      "monthKey": "Nov",
+      "equipment": "CPW03",
+      "model": "J320 - CPW03",
+      "mark": "10.00",
+      "hoursMto": 10,
+      "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-05",
+      "monthKey": "Nov",
+      "equipment": "CPW12",
+      "model": "600GFT - CPW 12",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-06",
+      "monthKey": "Nov",
+      "equipment": "CPW11",
+      "model": "600GFT - CPW 11",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-07",
+      "monthKey": "Nov",
+      "equipment": "CPW07",
+      "model": "J320 - CPW07",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-08",
+      "monthKey": "Nov",
+      "equipment": "JINAN 02",
+      "model": "600GFT - JINAN 02",
+      "mark": "10.00",
+      "hoursMto": 10,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-09",
+      "monthKey": "Nov",
+      "equipment": "CPW01",
+      "model": "J320 - CPW01",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-11",
+      "monthKey": "Nov",
+      "equipment": "CPW11",
+      "model": "600GFT - CPW 11",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-12",
+      "monthKey": "Nov",
+      "equipment": "JINAN 02",
+      "model": "600GFT - JINAN 02",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-13",
+      "monthKey": "Nov",
+      "equipment": "CPW 10",
+      "model": "600GFT - CPW 10",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-14",
+      "monthKey": "Nov",
+      "equipment": "CPW05",
+      "model": "J420 - CPW05",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-14",
+      "monthKey": "Nov",
+      "equipment": "CPW12",
+      "model": "600GFT - CPW 12",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-16",
+      "monthKey": "Nov",
+      "equipment": "JINAN 01",
+      "model": "600GFT - JINAN 01",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-18",
+      "monthKey": "Nov",
+      "equipment": "CPW06",
+      "model": "J420 - CPW06",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-21",
+      "monthKey": "Nov",
+      "equipment": "CPW05",
+      "model": "J420 - CPW05",
+      "mark": "10.00",
+      "hoursMto": 10,
+      "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-21",
+      "monthKey": "Nov",
+      "equipment": "CPW12",
+      "model": "600GFT - CPW 12",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-22",
+      "monthKey": "Nov",
+      "equipment": "JINAN 02",
+      "model": "600GFT - JINAN 02",
+      "mark": "10.00",
+      "hoursMto": 10,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-23",
+      "monthKey": "Nov",
+      "equipment": "CPW11",
+      "model": "600GFT - CPW 11",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-24",
+      "monthKey": "Nov",
+      "equipment": "CPW05",
+      "model": "J420 - CPW05",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-25",
+      "monthKey": "Nov",
+      "equipment": "CPW 10",
+      "model": "600GFT - CPW 10",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-26",
+      "monthKey": "Nov",
+      "equipment": "JINAN 01",
+      "model": "600GFT - JINAN 01",
+      "mark": "10.00",
+      "hoursMto": 10,
+      "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-26",
+      "monthKey": "Nov",
+      "equipment": "JINAN 02",
+      "model": "600GFT - JINAN 02",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-27",
+      "monthKey": "Nov",
+      "equipment": "CPW11",
+      "model": "600GFT - CPW 11",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-28",
+      "monthKey": "Nov",
+      "equipment": "CPW12",
+      "model": "600GFT - CPW 12",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-29",
+      "monthKey": "Nov",
+      "equipment": "CPW 10",
+      "model": "600GFT - CPW 10",
+      "mark": "10.00",
+      "hoursMto": 10,
+      "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-11-30",
+      "monthKey": "Nov",
+      "equipment": "JINAN 01",
+      "model": "600GFT - JINAN 01",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-01",
+      "monthKey": "Dic",
+      "equipment": "CPW07",
+      "model": "J320 - CPW07",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-02",
+      "monthKey": "Dic",
+      "equipment": "CPW11",
+      "model": "600GFT - CPW 11",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-03",
+      "monthKey": "Dic",
+      "equipment": "CPW04",
+      "model": "J420 - CPW04",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-05",
+      "monthKey": "Dic",
+      "equipment": "CPW06",
+      "model": "J420 - CPW06",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-06",
+      "monthKey": "Dic",
+      "equipment": "CPW12",
+      "model": "600GFT - CPW 12",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-08",
+      "monthKey": "Dic",
+      "equipment": "JINAN 02",
+      "model": "600GFT - JINAN 02",
+      "mark": "10.00",
+      "hoursMto": 10,
+      "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-09",
+      "monthKey": "Dic",
+      "equipment": "CPW02",
+      "model": "J320 - CPW02",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-10",
+      "monthKey": "Dic",
+      "equipment": "CPW11",
+      "model": "600GFT - CPW 11",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-11",
+      "monthKey": "Dic",
+      "equipment": "JINAN 01",
+      "model": "600GFT - JINAN 01",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-14",
+      "monthKey": "Dic",
+      "equipment": "CPW 10",
+      "model": "600GFT - CPW 10",
+      "mark": "10.00",
+      "hoursMto": 10,
+      "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-14",
+      "monthKey": "Dic",
+      "equipment": "JINAN 01",
+      "model": "600GFT - JINAN 01",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-17",
+      "monthKey": "Dic",
+      "equipment": "CPW03",
+      "model": "J320 - CPW03",
+      "mark": "10.00",
+      "hoursMto": 10,
+      "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-18",
+      "monthKey": "Dic",
+      "equipment": "CPW03",
+      "model": "J320 - CPW03",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-18",
+      "monthKey": "Dic",
+      "equipment": "CPW07",
+      "model": "J320 - CPW07",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-19",
+      "monthKey": "Dic",
+      "equipment": "CPW 10",
+      "model": "600GFT - CPW 10",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-20",
+      "monthKey": "Dic",
+      "equipment": "CYC",
+      "model": "FILTRO COALESCENTE COSTAYACO SIN TRATAR",
+      "mark": "4.00",
+      "hoursMto": 4,
+      "manHours": 8,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-21",
+      "monthKey": "Dic",
+      "equipment": "CPW12",
+      "model": "600GFT - CPW 12",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-22",
+      "monthKey": "Dic",
+      "equipment": "JINAN 02",
+      "model": "600GFT - JINAN 02",
+      "mark": "10.00",
+      "hoursMto": 10,
+      "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-22",
+      "monthKey": "Dic",
+      "equipment": "MQT",
+      "model": "FILTRO COALESCENTE MQT",
+      "mark": "4.00",
+      "hoursMto": 4,
+      "manHours": 8,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-22",
+      "monthKey": "Dic",
+      "equipment": "MRU",
+      "model": "FILTRO COALESCENTE MRU",
+      "mark": "4.00",
+      "hoursMto": 4,
+      "manHours": 8,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-23",
+      "monthKey": "Dic",
+      "equipment": "CPW01",
+      "model": "J320 - CPW01",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-24",
+      "monthKey": "Dic",
+      "equipment": "JINAN 01",
+      "model": "600GFT - JINAN 01",
+      "mark": "10.00",
+      "hoursMto": 10,
+      "manHours": 20,
+      "isRun": false
+    },
+    {
+      "date": "2026-12-27",
+      "monthKey": "Dic",
+      "equipment": "CPW11",
+      "model": "600GFT - CPW 11",
+      "mark": "12.00",
+      "hoursMto": 12,
+      "manHours": 24,
       "isRun": false
     }
   ],
@@ -9418,799 +9428,6 @@ export const MAINTENANCE_PLANS: MaintenancePlansPack = {
       "plannedManHours": 0
     },
     {
-      "date": "2026-11-01",
-      "monthKey": "Nov",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-02",
-      "monthKey": "Nov",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-03",
-      "monthKey": "Nov",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-04",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW03",
-      "executed": true,
-      "status": "ejecutado",
-      "statusLabel": "Ejecutado",
-      "executionDate": "2026-11-05",
-      "notes": "Se ejecuta el 5-11-2026 M1",
-      "plannedManHours": 20.0
-    },
-    {
-      "date": "2026-11-05",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW12",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": "No cumple con las horas de operación para programar amntenimiento",
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-06",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW11",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": "No cumple con las horas de operación para programar amntenimiento",
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-07",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW07",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 24.0
-    },
-    {
-      "date": "2026-11-08",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "JINAN 02",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": "Se programa CPW05 para este día ya que la CPW07 no cumple con horas operacionales  para mantenimiento",
-      "plannedManHours": 24.0
-    },
-    {
-      "date": "2026-11-09",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW01",
-      "executed": true,
-      "status": "ejecutado",
-      "statusLabel": "Ejecutado",
-      "executionDate": "2026-11-09",
-      "notes": "Se realiza mantenimiento M1",
-      "plannedManHours": 24.0
-    },
-    {
-      "date": "2026-11-10",
-      "monthKey": "Nov",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-11",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW11",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": "Se reprgrama JINAN11 poque a la fecha no cumple con las horas de operación para el mantenimineto",
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-12",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "JINAN 02",
-      "executed": true,
-      "status": "ejecutado",
-      "statusLabel": "Ejecutado",
-      "executionDate": "2026-11-12",
-      "notes": "Se realiza mantenimiento preventivo Jinan 02",
-      "plannedManHours": 24.0
-    },
-    {
-      "date": "2026-11-13",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW 10, CPW12",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-14",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW05",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": "Reprogramado",
-      "notes": "Se reprogrma actividad para el esábbado 14",
-      "plannedManHours": 24.0
-    },
-    {
-      "date": "2026-11-15",
-      "monthKey": "Nov",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-16",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "JINAN 01",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": "Se programa JINAN 01 porque cumple con las horas operacionales",
-      "plannedManHours": 24.0
-    },
-    {
-      "date": "2026-11-17",
-      "monthKey": "Nov",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-18",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW06",
-      "executed": true,
-      "status": "ejecutado",
-      "statusLabel": "Ejecutado",
-      "executionDate": "2026-11-18",
-      "notes": "Se programa CPW06 por horas de operación cumplidas M6",
-      "plannedManHours": 24.0
-    },
-    {
-      "date": "2026-11-19",
-      "monthKey": "Nov",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-20",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW12",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": "No se realiza porque no cumple con las horas operacionales  para mantenimiento",
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-21",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW05",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": "No se realiza porque no cumple con las horas operacionales  para mantenimiento",
-      "plannedManHours": 20.0
-    },
-    {
-      "date": "2026-11-22",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "JINAN 02",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": "No se realiza porque no cumple con las horas operacionales  para mantenimiento",
-      "plannedManHours": 24.0
-    },
-    {
-      "date": "2026-11-23",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW11",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": "No se realiza porque no cumple con las horas operacionales  para mantenimiento",
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-24",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW05",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": "Se programa porque se proyecta wque cumple con horas operacionales",
-      "plannedManHours": 24.0
-    },
-    {
-      "date": "2026-11-25",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW 10",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": "Se programa porque se proyecta wque cumple con horas operacionales",
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-26",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "JINAN 01, JINAN 02",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": "Se programa JINAN 02 porque se proyecta que para la fecha cumple com las horas operacionales",
-      "plannedManHours": 44.0
-    },
-    {
-      "date": "2026-11-27",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW11, CPW12",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": "Se prigrama CPW11 porque se proyecta que para la fecha cumple con las horas operacionales",
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-28",
-      "monthKey": "Nov",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": "Se prigrama CPW12 porque se proyecta que para la fecha cumple con las horas operacionales",
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-29",
-      "monthKey": "Nov",
-      "programmed": false,
-      "programmedLabel": "#REF!",
-      "equipment": "—",
-      "executed": false,
-      "status": "sin_dato",
-      "statusLabel": "#REF!",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0.0
-    },
-    {
-      "date": "2026-11-30",
-      "monthKey": "Nov",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "JINAN 01",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 24.0
-    },
-{
-      "date": "2026-12-01",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-02",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-03",
-      "monthKey": "Dic",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW02, CPW11, G 101 V",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 40
-    },
-    {
-      "date": "2026-12-04",
-      "monthKey": "Dic",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "G102 J",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 20
-    },
-    {
-      "date": "2026-12-05",
-      "monthKey": "Dic",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "G102K",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 20
-    },
-    {
-      "date": "2026-12-06",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-07",
-      "monthKey": "Dic",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW06",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 24
-    },
-    {
-      "date": "2026-12-08",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-09",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-10",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-11",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-12",
-      "monthKey": "Dic",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "JINAN 01",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 20
-    },
-    {
-      "date": "2026-12-13",
-      "monthKey": "Dic",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "JINAN 02",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 20
-    },
-    {
-      "date": "2026-12-14",
-      "monthKey": "Dic",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW 10, CPW12, JINAN 03/JN 10",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 20
-    },
-    {
-      "date": "2026-12-15",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-16",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-17",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-18",
-      "monthKey": "Dic",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW07, G 101 V",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 44
-    },
-    {
-      "date": "2026-12-19",
-      "monthKey": "Dic",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "G102 J",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 20
-    },
-    {
-      "date": "2026-12-20",
-      "monthKey": "Dic",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW11, G102K",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 20
-    },
-    {
-      "date": "2026-12-21",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-22",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "MQT, MRU",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-23",
-      "monthKey": "Dic",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CYC",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-24",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-25",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-26",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-27",
-      "monthKey": "Dic",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW03, JINAN 01",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 32
-    },
-    {
-      "date": "2026-12-28",
-      "monthKey": "Dic",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "JINAN 02",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 16
-    },
-    {
-      "date": "2026-12-29",
-      "monthKey": "Dic",
-      "programmed": true,
-      "programmedLabel": "Sí",
-      "equipment": "CPW01, CPW 10, CPW12",
-      "executed": false,
-      "status": "pendiente",
-      "statusLabel": "Programado pendiente",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 16
-    },
-    {
-      "date": "2026-12-30",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
-      "date": "2026-12-31",
-      "monthKey": "Dic",
-      "programmed": false,
-      "programmedLabel": "No",
-      "equipment": "—",
-      "executed": false,
-      "status": "no_aplica",
-      "statusLabel": "No aplica",
-      "executionDate": null,
-      "notes": null,
-      "plannedManHours": 0
-    },
-    {
       "date": "2026-07-01",
       "monthKey": "Jul",
       "programmed": true,
@@ -10872,6 +10089,539 @@ export const MAINTENANCE_PLANS: MaintenancePlansPack = {
       "executionDate": null,
       "notes": null,
       "plannedManHours": 20
+    },
+    {
+      "date": "2026-11-02",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "—",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": null,
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-11-04",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW03",
+      "equipment": "Sí",
+      "executed": false,
+      "status": "otro",
+      "statusLabel": "05/11/2026",
+      "executionDate": "Se ejecuta el 5-11-2026 M1",
+      "notes": null,
+      "plannedManHours": 20
+    },
+    {
+      "date": "2026-11-05",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW12",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "No cumple con las horas de operación para programar amntenimiento",
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-11-06",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW11",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "No cumple con las horas de operación para programar amntenimiento",
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-11-07",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW07",
+      "equipment": "CPW07",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": null,
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-11-08",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "JINAN 02",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "Se programa CPW05 para este día ya que la CPW07 no cumple con horas operacionales para mantenimiento",
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-11-09",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW01",
+      "equipment": "Sí",
+      "executed": false,
+      "status": "otro",
+      "statusLabel": "09/11/2026",
+      "executionDate": "Se realiza mantenimiento M1",
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-11-11",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW11",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "Se reprgrama JINAN11 poque a la fecha no cumple con las horas de operación para el mantenimineto",
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-11-12",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "JINAN 02",
+      "equipment": "Sí",
+      "executed": false,
+      "status": "otro",
+      "statusLabel": "12/11/2026",
+      "executionDate": "Se realiza mantenimiento preventivo Jinan 02",
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-11-13",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW 10, CPW12",
+      "equipment": "CPW 10",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": null,
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-11-14",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW05",
+      "equipment": "No",
+      "executed": false,
+      "status": "otro",
+      "statusLabel": "Reprogramado",
+      "executionDate": "Se reprogrma actividad para el esábbado 14",
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-11-16",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "JINAN 01",
+      "equipment": "JINAN 01",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "Se programa JINAN 01 porque cumple con las horas operacionales",
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-11-18",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW06",
+      "equipment": "Sí",
+      "executed": false,
+      "status": "otro",
+      "statusLabel": "18/11/2026",
+      "executionDate": "Se programa CPW06 por horas de operación cumplidas M6",
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-11-20",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW12",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "No se realiza porque no cumple con las horas operacionales para mantenimiento",
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-11-21",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW05",
+      "equipment": "CPW05, CPW12",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "No se realiza porque no cumple con las horas operacionales para mantenimiento",
+      "notes": null,
+      "plannedManHours": 20
+    },
+    {
+      "date": "2026-11-22",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "JINAN 02",
+      "equipment": "JINAN 02",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "No se realiza porque no cumple con las horas operacionales para mantenimiento",
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-11-23",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW11",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "No se realiza porque no cumple con las horas operacionales para mantenimiento",
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-11-24",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW05",
+      "equipment": "CPW05",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "Se programa porque se proyecta wque cumple con horas operacionales",
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-11-25",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW 10",
+      "equipment": "CPW 10",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "Se programa porque se proyecta wque cumple con horas operacionales",
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-11-26",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "JINAN 01, JINAN 02",
+      "equipment": "JINAN 01, JINAN 02",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "Se programa JINAN 02 porque se proyecta que para la fecha cumple com las horas operacionales",
+      "notes": null,
+      "plannedManHours": 44
+    },
+    {
+      "date": "2026-11-27",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "CPW11, CPW12",
+      "equipment": "CPW11",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "Se prigrama CPW11 porque se proyecta que para la fecha cumple con las horas operacionales",
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-11-30",
+      "monthKey": "Nov",
+      "programmed": false,
+      "programmedLabel": "JINAN 01",
+      "equipment": "JINAN 01",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": null,
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-12-01",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CPW07",
+      "equipment": "Sí",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": null,
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-12-02",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CPW11",
+      "equipment": "Sí",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": null,
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-12-03",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CPW04",
+      "equipment": "Sí",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": null,
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-12-05",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CPW06",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "Se solicitó a GTE ca,biar fecha para el jueves 10 de diciembre por la llegada del intercooler",
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-12-06",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CPW12",
+      "equipment": "Sí",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": null,
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-12-08",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "JINAN 02",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "Por horas operacionales se corre el antenimineto para el día 11 de diciembre",
+      "notes": null,
+      "plannedManHours": 20
+    },
+    {
+      "date": "2026-12-09",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CPW02",
+      "equipment": "Sí",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "Se programa mantenimiento para este día",
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-12-10",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CPW11",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": null,
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-12-11",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "JINAN 01",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "Por horas operacionales, el mantenimineto de la JINAN 01 no se realizará este día. Se programa para este día el mantenimineto del equipo JINAN 02 por horas operacionales.",
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-12-14",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CPW 10, JINAN 01",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "Se reprograma CPW10 para el 19 de Diciembre por no cumplir horas operacionales. Se programa para este día el equipo JINAN 01",
+      "notes": null,
+      "plannedManHours": 24
+    },
+    {
+      "date": "2026-12-17",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CPW03",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "El CPW03 se reprograma por no cumplir horas operacionales",
+      "notes": null,
+      "plannedManHours": 20
+    },
+    {
+      "date": "2026-12-18",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CPW03, CPW07",
+      "equipment": "CPW03, CPW07",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "Se programa CPW03 para este día por horas operacionales. CPW07 no se realiza este día por no cumplir horas operacionales.",
+      "notes": null,
+      "plannedManHours": 48
+    },
+    {
+      "date": "2026-12-19",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CPW 10",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "No se realizará el mantenimiento por no cumplir horas operacionales",
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-12-20",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CYC",
+      "equipment": "No",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": "No se realizará el mantenimiento por no cumplir horas operacionales",
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-12-21",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CPW12",
+      "equipment": "CPW12",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": null,
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-12-22",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "JINAN 02",
+      "equipment": "JINAN 02, MQT, MRU",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": null,
+      "notes": null,
+      "plannedManHours": 20
+    },
+    {
+      "date": "2026-12-23",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CPW01",
+      "equipment": "CPW01",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": null,
+      "notes": null,
+      "plannedManHours": 0
+    },
+    {
+      "date": "2026-12-24",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "JINAN 01",
+      "equipment": "JINAN 01",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": null,
+      "notes": null,
+      "plannedManHours": 20
+    },
+    {
+      "date": "2026-12-27",
+      "monthKey": "Dic",
+      "programmed": false,
+      "programmedLabel": "CPW11",
+      "equipment": "CPW11",
+      "executed": false,
+      "status": "sin_dato",
+      "statusLabel": "—",
+      "executionDate": null,
+      "notes": null,
+      "plannedManHours": 0
     },
     {
       "date": "2026-08-01",
