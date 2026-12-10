@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Indicadores COPOWER PUTN · Diciembre 2026 (preliminar)</title>
+<style>
+:root {
+  --navy: #0B1F33;
+  --teal: #0E7C66;
+  --teal-soft: #D7EFE9;
+  --bg: #F4F7F5;
+  --text: #1A2430;
+  --muted: #5B6B7A;
+  --card: #FFFFFF;
+  --line: #D5DEE6;
+  --warn: #B45309;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--text);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+body { overflow: hidden; }
+.deck { height: 100vh; width: 100vw; position: relative; }
+.slide {
+  display: none; height: 100%; width: 100%; padding: 2.2rem 3rem 3.2rem;
+  flex-direction: column; position: absolute; inset: 0;
+}
+.slide.active { display: flex; }
+.topbar {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 2px solid var(--teal); padding-bottom: .55rem; margin-bottom: 1.2rem;
+}
+.brand { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); font-weight: 700; }
+.meta { font-size: .78rem; color: var(--muted); }
+h1 { font-size: 2.1rem; color: var(--navy); margin: 0 0 .4rem; line-height: 1.15; }
+h2 { font-size: 1.55rem; color: var(--navy); margin: 0 0 .85rem; }
+h3 { font-size: 1.05rem; color: var(--navy); margin: 0 0 .45rem; }
+.lede { color: var(--muted); max-width: 52rem; line-height: 1.45; margin: 0 0 1.2rem; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; margin: 1rem 0 1.4rem; }
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 1rem 1.1rem; box-shadow: 0 1px 0 rgba(11,31,51,.04);
+}
+.kpi .label { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.kpi .value { font-size: 1.75rem; font-weight: 700; color: var(--navy); margin-top: .25rem; }
+.kpi .hint { font-size: .75rem; color: var(--muted); margin-top: .2rem; }
+.kpi.warn .value { color: var(--warn); }
+.note {
+  background: #FFF8EB; border-left: 4px solid var(--warn); padding: .75rem 1rem;
+  border-radius: 0 8px 8px 0; color: #7A4B12; font-size: .92rem; margin: .6rem 0 1rem;
+}
+.oknote {
+  background: var(--teal-soft); border-left: 4px solid var(--teal); padding: .75rem 1rem;
+  border-radius: 0 8px 8px 0; color: #0B4F42; font-size: .92rem; margin: .6rem 0 1rem;
+}
+.cover {
+  background: linear-gradient(145deg, #0B1F33 0%, #123A4A 48%, #0E7C66 140%);
+  color: #fff; justify-content: center;
+}
+.cover .brand, .cover .meta, .cover h1, .cover .lede { color: #fff; }
+.cover .lede { color: rgba(255,255,255,.82); }
+.cover .pill {
+  display: inline-block; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+  padding: .35rem .8rem; border-radius: 999px; font-size: .8rem; margin-bottom: 1rem;
+}
+.grid2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.2rem; flex: 1; min-height: 0; }
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.15rem;
+  overflow: auto; min-height: 0;
+}
+table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+th, td { text-align: left; padding: .42rem .45rem; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
+tr.warn td { color: var(--warn); font-weight: 600; }
+.bar {
+  display: inline-block; height: .55rem; border-radius: 999px; background: #409eff;
+  vertical-align: middle; max-width: 100%;
+}
+.nav {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 2.6rem;
+  background: rgba(11,31,51,.92); color: #fff; display: flex; align-items: center;
+  justify-content: space-between; padding: 0 1.2rem; font-size: .82rem; z-index: 20;
+}
+.nav button {
+  background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff;
+  border-radius: 6px; padding: .25rem .7rem; cursor: pointer;
+}
+.nav button:hover { background: rgba(255,255,255,.1); }
+.list { margin: 0; padding-left: 1.1rem; line-height: 1.55; }
+.list li { margin-bottom: .35rem; }
+.tag { display:inline-block; background: var(--teal-soft); color: var(--teal); font-size:.72rem; font-weight:700;
+  padding:.15rem .45rem; border-radius:4px; margin-right:.25rem; }
+.hours { display:grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: .75rem; }
+.hours .kpi .value { font-size: 1.35rem; }
+@media (max-width: 900px) {
+  .kpis, .hours { grid-template-columns: 1fr 1fr; }
+  .grid2 { grid-template-columns: 1fr; }
+  .slide { padding: 1.2rem 1.2rem 3.2rem; }
+}
+</style>
+</head>
+<body>
+<div class="deck">
+  <section class="slide cover active">
+    <div class="pill">Preliminar · datos al 09-dic-2026</div>
+    <div class="brand">COPOWER · Confiabilidad</div>
+    <h1>Indicadores COPOWER PUTN · Diciembre 2026</h1>
+    <p class="lede">Costayaco y Vonú · reporte diario GTE · 9 de 31 días · sin cierre contractual.</p>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><div class="brand">PUTN</div><div class="meta">Resumen · 09-dic-2026</div></div>
+    <h2>Corte preliminar</h2>
+    <div class="note">Mes abierto · 9/31 días en sábana GTE. Meta Costayaco 98 % (falta 0,36 pp). Meta Vonú 90 %.</div>
+    <div class="kpis">
+      <div class="kpi warn"><div class="label">Disp. Costayaco</div><div class="value">97,64 %</div><div class="hint">meta ≥ 98 %</div></div>
+      <div class="kpi"><div class="label">Conf. Costayaco</div><div class="value">100,00 %</div><div class="hint">0 FO en sábana</div></div>
+      <div class="kpi"><div class="label">Energía CYC</div><div class="value">988</div><div class="hint">MWh · 10 máq.</div></div>
+      <div class="kpi"><div class="label">Vonú Disp.</div><div class="value">100,00 %</div><div class="hint">126 MWh · meta ≥ 90 %</div></div>
+    </div>
+    <div class="oknote">Sin FO-GE-033 cargados en diciembre. Confiabilidad Costayaco y Vonú en 100 % sobre el corte.</div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><div class="brand">Costayaco</div><div class="meta">Flota · 9 d</div></div>
+    <h2>Máquinas Costayaco</h2>
+    <div class="panel" style="flex:1">
+      <table>
+        <thead><tr><th>TAG</th><th>Unidad</th><th>MWh</th><th>Disp.</th><th>Conf.</th><th>OP</th><th>SB</th><th>MTO P</th></tr></thead>
+        <tbody><tr><td>CPW-01</td><td>J320</td><td>132,0</td><td>100,00 %</td><td>100,00 %</td><td>214</td><td>2</td><td>0</td></tr><tr class="warn"><td>CPW-02</td><td>J320</td><td>129,0</td><td>95,37 %</td><td>100,00 %</td><td>205</td><td>1</td><td>10</td></tr><tr><td>CPW-03</td><td>J320</td><td>112,3</td><td>100,00 %</td><td>100,00 %</td><td>182</td><td>34</td><td>0</td></tr><tr class="warn"><td>CPW-04</td><td>J420</td><td>151,2</td><td>93,98 %</td><td>100,00 %</td><td>192</td><td>11</td><td>13</td></tr><tr><td>CPW-05</td><td>J420</td><td>136,7</td><td>100,00 %</td><td>100,00 %</td><td>173</td><td>43</td><td>0</td></tr><tr><td>CPW-06</td><td>J420</td><td>125,0</td><td>100,00 %</td><td>100,00 %</td><td>181</td><td>35</td><td>0</td></tr><tr class="warn"><td>CPW-07</td><td>J320</td><td>104,1</td><td>94,91 %</td><td>100,00 %</td><td>176</td><td>29</td><td>11</td></tr><tr><td>CPW-10</td><td>JINAN</td><td>30,1</td><td>100,00 %</td><td>100,00 %</td><td>86</td><td>130</td><td>0</td></tr><tr class="warn"><td>CPW-11</td><td>JINAN</td><td>42,8</td><td>96,76 %</td><td>100,00 %</td><td>121</td><td>88</td><td>7</td></tr><tr class="warn"><td>CPW-12</td><td>JINAN</td><td>25,1</td><td>95,37 %</td><td>100,00 %</td><td>77</td><td>129</td><td>10</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><div class="brand">Vonú</div><div class="meta">Flota · meta 90 %</div></div>
+    <h2>Máquinas Vonú</h2>
+    <div class="kpis" style="grid-template-columns: repeat(3, minmax(0,1fr));">
+      <div class="kpi"><div class="label">Disponibilidad</div><div class="value">100,00 %</div></div>
+      <div class="kpi"><div class="label">Confiabilidad</div><div class="value">100,00 %</div></div>
+      <div class="kpi"><div class="label">Energía</div><div class="value">126,5</div><div class="hint">MWh</div></div>
+    </div>
+    <div class="panel" style="flex:1">
+      <table>
+        <thead><tr><th>TAG</th><th>Unidad</th><th>MWh</th><th>Disp.</th><th>Conf.</th><th>OP</th><th>SB</th></tr></thead>
+        <tbody><tr><td>JIN-01</td><td>JINAN</td><td>66,7</td><td>100,00 %</td><td>100,00 %</td><td>214</td><td>2</td></tr><tr><td>JIN-02</td><td>JINAN</td><td>59,8</td><td>100,00 %</td><td>100,00 %</td><td>215</td><td>1</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><div class="brand">Costayaco</div><div class="meta">Día a día</div></div>
+    <h2>Evolución diaria</h2>
+    <p class="lede">Disponibilidad y energía PutNorte · 01–9 dic. Filas en ámbar: día bajo meta 98 %.</p>
+    <div class="panel" style="flex:1">
+      <table>
+        <thead><tr><th>Día</th><th>MWh</th><th>Disp.</th><th>FO</th><th>Energía</th></tr></thead>
+        <tbody><tr class="warn"><td>1</td><td>96,8</td><td>95,42 %</td><td>0</td><td><span class="bar" style="width:76%"></span></td></tr><tr class="warn"><td>2</td><td>104,7</td><td>97,08 %</td><td>0</td><td><span class="bar" style="width:82%"></span></td></tr><tr class="warn"><td>3</td><td>84,5</td><td>94,58 %</td><td>0</td><td><span class="bar" style="width:66%"></span></td></tr><tr><td>4</td><td>119,6</td><td>100,00 %</td><td>0</td><td><span class="bar" style="width:94%"></span></td></tr><tr><td>5</td><td>120,9</td><td>100,00 %</td><td>0</td><td><span class="bar" style="width:95%"></span></td></tr><tr class="warn"><td>6</td><td>127,7</td><td>95,83 %</td><td>0</td><td><span class="bar" style="width:100%"></span></td></tr><tr><td>7</td><td>126,5</td><td>100,00 %</td><td>0</td><td><span class="bar" style="width:99%"></span></td></tr><tr class="warn"><td>8</td><td>122,6</td><td>95,83 %</td><td>0</td><td><span class="bar" style="width:96%"></span></td></tr><tr><td>9</td><td>85,1</td><td>100,00 %</td><td>0</td><td><span class="bar" style="width:67%"></span></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><div class="brand">Costayaco</div><div class="meta">Horas</div></div>
+    <h2>Balance de horas · Costayaco</h2>
+    <div class="hours kpis">
+      <div class="kpi"><div class="label">Operación</div><div class="value">1.607</div><div class="hint">h</div></div>
+      <div class="kpi"><div class="label">Stand-by</div><div class="value">502</div><div class="hint">h</div></div>
+      <div class="kpi"><div class="label">MTO prev.</div><div class="value">51</div><div class="hint">h</div></div>
+      <div class="kpi"><div class="label">MTO corr.</div><div class="value">0</div><div class="hint">h</div></div>
+      <div class="kpi"><div class="label">Externas</div><div class="value">0</div><div class="hint">h</div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Lectura</h3>
+        <ul class="list">
+          <li>Disponibilidad acumulada 97,64 % sobre 2.160 h de flota.</li>
+          <li>Correctivo en sábana: 0 h · fallas contadas: 0.</li>
+          <li>43 observaciones en el reporte diario del corte.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Vonú · horas</h3>
+        <ul class="list">
+          <li>OP 429 h · SB 3 h.</li>
+          <li>MTO P/C 0 / 0 h.</li>
+          <li>Disp. 100,00 % · Conf. 100,00 %.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="topbar"><div class="brand">PUTN</div><div class="meta">Cierre preliminar</div></div>
+    <h2>Notas y fuente</h2>
+    <div class="panel" style="flex:1">
+      <ul class="list">
+        <li><span class="tag">Estado</span> Preliminar operativo · sin cierre contractual ni concertación de diciembre.</li>
+        <li><span class="tag">Corte</span> Datos al 09-dic-2026 · 9 jornadas · 108 filas GTE.</li>
+        <li><span class="tag">Fuente</span> data/Costayaco/operacion/reporte-diario/2026-12/Reporte Diario de Operaciones GTE.xlsx</li>
+        <li><span class="tag">Pack</span> decemberDailyGte.json · generado 2026-12-10T08:39:17.584Z</li>
+        <li><span class="tag">Pendiente</span> Pad 4 diciembre, FO-GE-033, HSE y pruebas de máxima carga del mes.</li>
+        <li><span class="tag">Meta</span> Costayaco ≥ 98 % · Vonú ≥ 90 %.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<div class="nav">
+  <div>
+    <button type="button" id="prev">← Anterior</button>
+    <button type="button" id="next" style="margin-left:.4rem">Siguiente →</button>
+  </div>
+  <div id="counter">1 / 1</div>
+  <div>PUTN · Dic 2026 preliminar</div>
+</div>
+
+<script>
+(function(){
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  const counter = document.getElementById('counter');
+  function show(n){
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    if (counter) counter.textContent = (i+1) + ' / ' + slides.length;
+  }
+  document.getElementById('prev').addEventListener('click', () => show(i-1));
+  document.getElementById('next').addEventListener('click', () => show(i+1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i+1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i-1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length-1);
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

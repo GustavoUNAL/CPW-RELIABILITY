@@ -5,105 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Indicadores COPOWER PUTN · Diciembre 2026 · índice</title>
 <style>
-:root {
-  --navy: #0B1F33;
-  --teal: #0E7C66;
-  --teal-soft: #D7EFE9;
-  --bg: #F4F7F5;
-  --text: #1A2430;
-  --muted: #5B6B7A;
-  --card: #FFFFFF;
-  --line: #D5DEE6;
-  --warn: #B45309;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); color: var(--text);
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
-body { overflow: hidden; }
-.deck { height: 100vh; width: 100vw; position: relative; }
-.slide {
-  display: none; height: 100%; width: 100%; padding: 2.2rem 3rem 3.2rem;
-  flex-direction: column; position: absolute; inset: 0;
-}
-.slide.active { display: flex; }
-.topbar {
-  display: flex; justify-content: space-between; align-items: baseline;
-  border-bottom: 2px solid var(--teal); padding-bottom: .55rem; margin-bottom: 1.2rem;
-}
-.brand { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); font-weight: 700; }
-.meta { font-size: .78rem; color: var(--muted); }
-h1 { font-size: 2.1rem; color: var(--navy); margin: 0 0 .4rem; line-height: 1.15; }
-h2 { font-size: 1.55rem; color: var(--navy); margin: 0 0 .85rem; }
-h3 { font-size: 1.05rem; color: var(--navy); margin: 0 0 .45rem; }
-.lede { color: var(--muted); max-width: 52rem; line-height: 1.45; margin: 0 0 1.2rem; }
-.kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; margin: 1rem 0 1.4rem; }
-.kpi {
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-  padding: 1rem 1.1rem; box-shadow: 0 1px 0 rgba(11,31,51,.04);
-}
-.kpi .label { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-.kpi .value { font-size: 1.75rem; font-weight: 700; color: var(--navy); margin-top: .25rem; }
-.kpi .hint { font-size: .75rem; color: var(--muted); margin-top: .2rem; }
-.note {
-  background: #FFF8EB; border-left: 4px solid var(--warn); padding: .75rem 1rem;
-  border-radius: 0 8px 8px 0; color: #7A4B12; font-size: .92rem; margin: .6rem 0 1rem;
-}
-.cover {
-  background: linear-gradient(145deg, #0B1F33 0%, #123A4A 48%, #0E7C66 140%);
-  color: #fff; justify-content: center;
-}
-.cover .brand, .cover .meta, .cover h1, .cover .lede { color: #fff; }
-.cover .lede { color: rgba(255,255,255,.82); }
-.cover .pill {
-  display: inline-block; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
-  padding: .35rem .8rem; border-radius: 999px; font-size: .8rem; margin-bottom: 1rem;
-}
-.grid2 { display: grid; grid-template-columns: 1.1fr .9fr; gap: 1.2rem; flex: 1; min-height: 0; }
-.panel {
-  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.15rem;
-  overflow: auto;
-}
-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); }
-th { color: var(--muted); font-weight: 600; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
-.nav {
-  position: fixed; bottom: 0; left: 0; right: 0; height: 2.6rem;
-  background: rgba(11,31,51,.92); color: #fff; display: flex; align-items: center;
-  justify-content: space-between; padding: 0 1.2rem; font-size: .82rem; z-index: 20;
-}
-.nav button {
-  background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff;
-  border-radius: 6px; padding: .25rem .7rem; cursor: pointer;
-}
-.nav button:hover { background: rgba(255,255,255,.1); }
-.pdf-frame {
-  flex: 1; width: 100%; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-height: 0;
-}
-.links a { color: var(--teal); font-weight: 600; text-decoration: none; }
-.links a:hover { text-decoration: underline; }
-.list { margin: 0; padding-left: 1.1rem; line-height: 1.55; }
-.list li { margin-bottom: .35rem; }
-.tag { display:inline-block; background: var(--teal-soft); color: var(--teal); font-size:.72rem; font-weight:700;
-  padding:.15rem .45rem; border-radius:4px; margin-right:.25rem; }
-@media (max-width: 900px) {
-  .kpis { grid-template-columns: 1fr 1fr; }
-  .grid2 { grid-template-columns: 1fr; }
-  .slide { padding: 1.2rem 1.2rem 3.2rem; }
-}
-
-body { overflow: auto; }
-.wrap { max-width: 720px; margin: 3rem auto; padding: 0 1.2rem 3rem; }
-.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:1.5rem 1.6rem; }
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:#1e293b}
+.wrap{max-width:720px;margin:3rem auto;padding:0 1.2rem 3rem}
+.brand{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#0a6b73;font-weight:700}
+h1{font-size:1.7rem;margin:.4rem 0 .3rem;color:#172D49}
+.lede{color:#64748b;line-height:1.45}
+.card{background:#fff;border:1px solid #e6ebf1;border-radius:12px;padding:1.5rem 1.6rem}
+a{color:#1E3A5F;font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
+.list{margin:0;padding-left:1.1rem;line-height:1.55}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="brand">Costayaco / PUTN</div>
-  <h1 style="font-size:1.7rem;margin:.4rem 0 0.3rem">Indicadores COPOWER PUTN · Diciembre 2026</h1>
-  <p class="lede">Índice ligero del mes · Diciembre 2026. Los decks HTML existentes se preservan sin reescritura.</p>
-  <div class="card links">
-    <h3>Enlaces</h3>
-    <ul class="list"><li><a href="./indicadores-diciembre-2026.html">Presentación HTML principal (./indicadores-diciembre-2026.html)</a></li></ul>
+  <h1>Indicadores COPOWER PUTN · Diciembre 2026</h1>
+  <p class="lede">Preliminar · datos al 09-dic-2026 · 9/31 días · formato GTE.</p>
+  <div class="card">
+    <h3 style="margin-top:0">Enlaces</h3>
+    <ul class="list">
+      <li><a href="./indicadores-diciembre-2026-GTE.html">HTML GTE preliminar</a></li>
+      <li><a href="./indicadores-diciembre-2026-GTE.pdf">PDF GTE preliminar</a></li>
+    </ul>
   </div>
 </div>
 </body>

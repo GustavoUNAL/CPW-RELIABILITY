@@ -16539,6 +16539,50 @@ body:has(.informes-report-only) {
   background: #f7f9fb;
 }
 
+/* Presentación del parque: HTML embebido + descarga (como en meses con cierre). */
+.park-block--informe-html {
+  margin-top: 0;
+}
+
+.park-informe-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.park-informe-dl {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.85rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 9px;
+  background: #1e3a5f;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 8px 22px color-mix(in srgb, #0b1f38 30%, transparent);
+}
+
+.park-informe-dl:hover {
+  background: #172d49;
+  color: #fff;
+}
+
+.park-informe-frame {
+  display: block;
+  width: 100%;
+  min-height: calc(100vh - 7.5rem);
+  height: calc(100vh - 7.5rem);
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+}
+
 @media (max-width: 900px) {
   .pres-month {
     padding: 0.25rem 0.35rem 0.85rem;
@@ -21982,7 +22026,7 @@ body:has(.informes-report-only) {
   gap: 0.75rem 1rem;
 }
 
-.home-chart-title-row > div:first-child {
+.home-chart-copy {
   min-width: min(100%, 16rem);
   max-width: 40rem;
 }
@@ -21995,11 +22039,15 @@ body:has(.informes-report-only) {
   line-height: 1.25;
 }
 
-.home-chart-head p {
+.home-chart-sub {
   margin: 0;
   color: var(--text-muted);
   font-size: 0.88rem;
   line-height: 1.4;
+}
+
+.home-chart-sub--short {
+  display: none;
 }
 
 .home-chart-fields {
@@ -24322,17 +24370,47 @@ body:has(.informes-report-only) {
     grid-template-columns: 1fr;
   }
 
+  .home-board {
+    width: 100%;
+    max-width: none;
+    padding-bottom: 0.35rem;
+  }
+
   .home-parks {
     display: grid;
-    gap: 0.5rem;
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
   }
 
   .home-park {
-    padding: 0.75rem 0.8rem;
+    padding: 0.7rem 0.1rem;
+    min-height: 3.25rem;
+    align-items: flex-start;
   }
 
   .home-park .park-path {
     display: none;
+  }
+
+  .home-park-copy strong {
+    font-size: 1.02rem;
+  }
+
+  .home-park-disp {
+    font-size: 1.2rem;
+  }
+
+  .home-park-note {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .home-hero {
+    margin-bottom: 0.85rem;
   }
 
   .home-hero h1 {
@@ -24344,32 +24422,58 @@ body:has(.informes-report-only) {
   }
 
   .home-chart {
-    margin-top: 1rem;
-    padding: 0.85rem 0.1rem 0.15rem;
+    margin-top: 0.85rem;
+    padding: 0.75rem 0 0.35rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .home-chart-title-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+  }
+
+  .home-chart-copy {
+    max-width: none;
+    min-width: 0;
   }
 
   .home-chart-head h2 {
     font-size: 1.02rem;
   }
 
-  .home-chart-head p {
-    font-size: 0.78rem;
+  .home-chart-sub--full {
+    display: none;
+  }
+
+  .home-chart-sub--short {
+    display: block;
+    font-size: 0.74rem;
   }
 
   .home-chart-fields {
+    order: -1;
     width: 100%;
-    justify-content: stretch;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.2rem;
+    padding: 0.18rem;
+    box-sizing: border-box;
   }
 
   .home-chart-fields button {
-    flex: 1 1 0;
+    width: 100%;
+    min-height: 2.35rem;
     text-align: center;
-    padding: 0.45rem 0.55rem;
+    padding: 0.45rem 0.35rem;
     font-size: 0.78rem;
   }
 
   .home-chart-body {
     height: 236px;
+    margin-top: 0.15rem;
   }
 
   html {
@@ -27854,15 +27958,27 @@ body:has(.informes-report-only) {
 
   .home-parks {
     grid-template-columns: 1fr;
-    gap: 0.75rem;
+    gap: 0.15rem;
   }
 
   .home-park {
-    padding: 0.85rem 0.15rem;
+    padding: 0.7rem 0.1rem;
     border: 0;
     border-radius: 0;
     border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
     background: transparent;
+  }
+
+  .home-chart {
+    margin-top: 0.85rem;
+    padding: 0.75rem 0 0.35rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .home-chart-body {
+    height: 236px;
   }
 
   .deif-kpi-row,

@@ -3,6 +3,7 @@ import { Download } from "lucide-react";
 import {
   monthIso,
   presentationDownloadHref,
+  presentationForMonth,
   type PresentationField,
 } from "./monthlyPresentationsCatalog";
 
@@ -46,6 +47,19 @@ export function ParkInformesHtml({ month, monthLabel, field }: Props) {
 
     let cancelled = false;
     setState({ status: "loading" });
+    const catalog = presentationForMonth(month, field);
+
+    const fromCatalog = (): LoadState => {
+      if (!catalog?.htmlHref) return { status: "empty" };
+      const file = catalog.htmlHref.split("/").pop() ?? "presentacion.html";
+      return {
+        status: "ready",
+        href: catalog.htmlHref,
+        title: decodeURIComponent(file),
+        pdfHref: catalog.pdfHref ? presentationDownloadHref(catalog.pdfHref) : null,
+        pdfFileName: catalog.pdfFileName ?? null,
+      };
+    };
 
     const indexUrl = `/presentaciones/${field}/${iso}/index.json`;
     fetch(indexUrl)
@@ -56,13 +70,13 @@ export function ParkInformesHtml({ month, monthLabel, field }: Props) {
       .then((data) => {
         if (cancelled) return;
         if (!data.htmlFile) {
-          setState({ status: "empty" });
+          setState(fromCatalog());
           return;
         }
-        const pdfFile = data.pdfFile ?? null;
+        const pdfFile = data.pdfFile ?? catalog?.pdfFileName ?? null;
         const pdfPath = pdfFile
           ? `/presentaciones/${field}/${iso}/${encodeURIComponent(pdfFile)}`
-          : null;
+          : catalog?.pdfHref ?? null;
         setState({
           status: "ready",
           href: `/presentaciones/${field}/${iso}/${encodeURIComponent(data.htmlFile)}`,
@@ -71,12 +85,17 @@ export function ParkInformesHtml({ month, monthLabel, field }: Props) {
           pdfFileName: pdfFile,
         });
       })
-      .catch((err: unknown) => {
+      .catch(() => {
         if (cancelled) return;
-        setState({
-          status: "error",
-          message: err instanceof Error ? err.message : "No se pudo leer informes",
-        });
+        const fallback = fromCatalog();
+        setState(
+          fallback.status === "empty"
+            ? {
+                status: "error",
+                message: "No se pudo leer la carpeta de informes del mes",
+              }
+            : fallback,
+        );
       });
 
     return () => {
@@ -113,11 +132,7 @@ export function ParkInformesHtml({ month, monthLabel, field }: Props) {
           <Download size={15} strokeWidth={2.25} aria-hidden />
           Descargar PDF
         </a>
-      ) : (
-        <span className="park-informe-dl park-informe-dl--off" title="Sin PDF en la carpeta del mes">
-          Sin PDF
-        </span>
-      )}
+      ) : null}
       <iframe
         key={state.href}
         className="park-informe-frame"

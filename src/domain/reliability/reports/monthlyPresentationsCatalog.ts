@@ -135,10 +135,10 @@ export const COSTAYACO_MONTHLY_PRESENTATIONS: MonthlyPresentationPack[] = [
     isoMonth: "2026-12",
     label: "Diciembre",
     field: "costayaco",
-    // El *-GTE.html de dic aún replica el cierre de octubre; el deck vive con el corte diario.
-    htmlFile: "indicadores-diciembre-2026-deck.html",
+    htmlFile: "indicadores-diciembre-2026-GTE.html",
+    pdfFile: "indicadores-diciembre-2026-GTE.pdf",
     status: "preliminar",
-    note: "Preliminar · corte 1 dic 2026 (reporte diario GTE). Sin días 2–4 en el Excel fuente.",
+    note: "Preliminar · datos al 09-dic 2026 (reporte diario GTE, 9/31 días). Sin cierre contractual.",
   }),
 ];
 

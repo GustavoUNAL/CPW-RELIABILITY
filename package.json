@@ -16,6 +16,7 @@
     "etl:gte-julio": "node scripts/etl-gte-julio.mjs",
     "etl:nov-diario-gte": "node scripts/etl-november-daily-gte.mjs",
     "etl:dic-diario-gte": "node scripts/etl-december-daily-gte.mjs",
+    "build:dic-indicadores": "node scripts/build-indicadores-diciembre-2026.mjs",
     "etl:nov-diario-pad4": "node scripts/etl-november-daily-pad4.mjs",
     "etl:dic-diario-pad4": "node scripts/etl-december-daily-pad4.mjs",
     "etl:copower-julio": "node scripts/etl-copower-julio-concertacion.mjs",

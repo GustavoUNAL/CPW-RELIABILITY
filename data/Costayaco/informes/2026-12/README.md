@@ -1,7 +1,7 @@
 # Indicadores Costayaco · Diciembre 2026 (preliminar)
 
-- Deck vivo: `indicadores-diciembre-2026-deck.html` (corte 1 dic · ETL `decemberDailyGte.json`).
-- Índice: `presentacion-indicadores.html`.
-- `indicadores-diciembre-2026-GTE.archivo-octubre-no-usar.html` = copia vieja con cifras de octubre (excluida del picker).
-- Fuente Excel: `data/Costayaco/operacion/reporte-diario/2026-12/1. REPORTE DIARIO DE OPERACIONES COSTAYACO DICIEMBRE.xlsx` (solo día 1; no hay días 2–4 en disco).
-- Sin PDF. Sin pack Pad 4 diciembre. Sin FO-GE-033 en diciembre.
+- HTML: `indicadores-diciembre-2026-GTE.html` (11 láminas, formato noviembre).
+- PDF: `indicadores-diciembre-2026-GTE.pdf`.
+- Corte: 09-dic-2026 · ETL `decemberDailyGte.json`.
+- Regenerar: `npm run build:dic-indicadores`.
+- Fuente Excel: `data/Costayaco/operacion/reporte-diario/2026-12/Reporte Diario de Operaciones GTE.xlsx`.

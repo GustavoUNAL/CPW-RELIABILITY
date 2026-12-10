@@ -241,11 +241,15 @@ export function HomeBoard({ monthLabel, activePark, onOpenPark }: Props) {
       >
         <header className="home-chart-head">
           <div className="home-chart-title-row">
-            <div>
+            <div className="home-chart-copy">
               <h2>{chartCfg.label} · día a día</h2>
-              <p>
+              <p className="home-chart-sub home-chart-sub--full">
                 Energía (MWh) y disponibilidad vs meta {chartCfg.metaPct} % ·
                 datos al {chartSeries.dataDay}
+                {chartSeries.monthNote ? ` · ${chartSeries.monthNote}` : ""}
+              </p>
+              <p className="home-chart-sub home-chart-sub--short">
+                MWh + disp. · meta {chartCfg.metaPct}% · al {chartSeries.dataDay}
                 {chartSeries.monthNote ? ` · ${chartSeries.monthNote}` : ""}
               </p>
             </div>
@@ -271,15 +275,18 @@ export function HomeBoard({ monthLabel, activePark, onOpenPark }: Props) {
         </header>
         {chartData.length > 0 ? (
           <div className="home-chart-body" style={{ height: chartHeight }}>
-            <ResponsiveContainer width="100%" height={chartHeight}>
+            <ResponsiveContainer
+              key={`rc-${chartField}-${chartHeight}`}
+              width="100%"
+              height={chartHeight}
+            >
               <ComposedChart
-                key={chartField}
                 data={chartData}
                 margin={{
-                  top: compactChart ? 8 : 12,
-                  right: compactChart ? 8 : 12,
+                  top: compactChart ? 4 : 12,
+                  right: compactChart ? 4 : 12,
                   left: 0,
-                  bottom: 4,
+                  bottom: compactChart ? 0 : 4,
                 }}
               >
                 <defs>
@@ -291,32 +298,37 @@ export function HomeBoard({ monthLabel, activePark, onOpenPark }: Props) {
                 <CartesianGrid stroke="var(--border)" vertical={false} strokeDasharray="3 3" />
                 <XAxis
                   dataKey="dia"
-                  tick={{ fontSize: 12, fill: "var(--text-muted)" }}
+                  tick={{ fontSize: compactChart ? 10 : 12, fill: "var(--text-muted)" }}
                   axisLine={false}
                   tickLine={false}
-                  label={{
-                    value: "Día",
-                    position: "insideBottomRight",
-                    offset: -2,
-                    style: { fill: "var(--text-muted)", fontSize: 11 },
-                  }}
+                  interval={0}
+                  label={
+                    compactChart
+                      ? undefined
+                      : {
+                          value: "Día",
+                          position: "insideBottomRight",
+                          offset: -2,
+                          style: { fill: "var(--text-muted)", fontSize: 11 },
+                        }
+                  }
                 />
                 <YAxis
                   yAxisId="mwh"
-                  tick={{ fontSize: 11, fill: "var(--text-muted)" }}
+                  tick={{ fontSize: compactChart ? 10 : 11, fill: "var(--text-muted)" }}
                   axisLine={false}
                   tickLine={false}
-                  width={42}
+                  width={compactChart ? 32 : 42}
                   tickFormatter={(v) => String(Math.round(Number(v)))}
                 />
                 <YAxis
                   yAxisId="disp"
                   orientation="right"
                   domain={chartCfg.dispDomain}
-                  tick={{ fontSize: 11, fill: "var(--text-muted)" }}
+                  tick={{ fontSize: compactChart ? 10 : 11, fill: "var(--text-muted)" }}
                   axisLine={false}
                   tickLine={false}
-                  width={40}
+                  width={compactChart ? 34 : 40}
                   tickFormatter={(v) => `${Math.round(Number(v))}%`}
                 />
                 <Tooltip
@@ -324,7 +336,7 @@ export function HomeBoard({ monthLabel, activePark, onOpenPark }: Props) {
                     borderRadius: 10,
                     border: "1px solid var(--border)",
                     background: "var(--panel, #fff)",
-                    fontSize: 12,
+                    fontSize: compactChart ? 11 : 12,
                   }}
                   labelFormatter={(_, payload) => {
                     const row = payload?.[0]?.payload as HomeDayPoint | undefined;
@@ -350,7 +362,11 @@ export function HomeBoard({ monthLabel, activePark, onOpenPark }: Props) {
                   verticalAlign={compactChart ? "bottom" : "top"}
                   align={compactChart ? "center" : "right"}
                   iconType="circle"
-                  wrapperStyle={{ fontSize: compactChart ? 11 : 12, paddingBottom: 4 }}
+                  wrapperStyle={{
+                    fontSize: compactChart ? 11 : 12,
+                    paddingBottom: compactChart ? 0 : 4,
+                    paddingTop: compactChart ? 4 : 0,
+                  }}
                   formatter={(value) =>
                     value === "disp" ? "Disponibilidad" : value === "mwh" ? "Energía" : value
                   }
