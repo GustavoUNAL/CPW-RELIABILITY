@@ -7,12 +7,6 @@ type Props = {
   onSuccess: (user: SessionUser) => void;
 };
 
-const AUDIENCES = [
-  { who: "Gerencia", what: "Si el mes cumplió la meta y cuánta energía se entregó." },
-  { who: "Coordinación", what: "Qué campo y qué máquina hay que mirar este cierre." },
-  { who: "Operación", what: "Qué significa disponibilidad, falla y stand-by." },
-];
-
 export function LoginScreen({ onSuccess }: Props) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -53,15 +47,6 @@ export function LoginScreen({ onSuccess }: Props) {
             Lectura del cierre para gerencia, coordinación de campo y operación.
           </p>
         </header>
-
-        <ul className="login-audiences">
-          {AUDIENCES.map((item) => (
-            <li key={item.who}>
-              <strong>{item.who}</strong>
-              <span>{item.what}</span>
-            </li>
-          ))}
-        </ul>
 
         <form className="login-form" onSubmit={onSubmit} noValidate>
           <label className="login-field">

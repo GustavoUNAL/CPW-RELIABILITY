@@ -11464,33 +11464,6 @@ tr.row-focal td {
   transform: scale(0.98);
 }
 
-.login-audiences {
-  list-style: none;
-  margin: 0 0 1rem;
-  padding: 0;
-  display: grid;
-  gap: 0.55rem;
-}
-
-.login-audiences li {
-  display: grid;
-  gap: 0.12rem;
-  padding: 0.55rem 0.7rem;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: color-mix(in oklab, var(--panel) 70%, transparent);
-}
-
-.login-audiences strong {
-  font-size: 0.82rem;
-}
-
-.login-audiences span {
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  line-height: 1.35;
-}
-
 .login-demo-hint,
 .login-or {
   margin: 0.55rem 0 0;
