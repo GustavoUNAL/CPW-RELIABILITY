@@ -5,6 +5,8 @@ export type AppUser = {
   name: string;
   email: string;
   role: UserRole;
+  /** Cargo o función (solo UI / directorio). */
+  title?: string;
   /** SHA-256 hex of `cpw-rel:${email}:${password}` — never store plaintext. */
   passwordHash: string;
 };
@@ -21,13 +23,13 @@ export type SessionUser = {
  * false = entra directo, sin pantalla de login (pruebas locales).
  * true  = pide usuario y contraseña (activar al desplegar).
  */
-export const AUTH_ENABLED = false;
+export const AUTH_ENABLED = true;
 
-/** Sesión usada mientras AUTH_ENABLED es false. Admin para ver toda la plataforma. */
+/** Sesión usada mientras AUTH_ENABLED es false. */
 export const LOCAL_PREVIEW_USER: SessionUser = {
   id: "usr-gustavo",
   name: "Gustavo Arteaga",
-  email: "gustavo@copower.com",
+  email: "innovacion.confiabilidad@copower.com.co",
   role: "admin",
 };
 
@@ -42,57 +44,38 @@ export const ROLE_LABELS: Record<UserRole, string> = {
 /**
  * Usuarios semilla de la plataforma.
  * Contraseñas solo como hash; verificación en cliente (SPA offline).
+ *
+ * Credenciales (entregar por canal seguro; no versionar en claro fuera de ops):
+ * - Gustavo Arteaga · admin · innovacion.confiabilidad@copower.com.co
+ * - William Triana · ingeniero de confiabilidad · ingeniero.confiabilidad@copower.com.co
+ * - Hector Amaya · líder de operación · lideroperaciones@copower.com.co
  */
 export const APP_USERS: readonly AppUser[] = [
   {
     id: "usr-gustavo",
     name: "Gustavo Arteaga",
-    email: "gustavo@copower.com",
+    email: "innovacion.confiabilidad@copower.com.co",
     role: "admin",
-    passwordHash: "8681b0a20b5bc4947060a8cdd0be03266a95087f995f0796767407f07facfbf7",
+    title: "Administrador · Innovación",
+    passwordHash: "8fff6891f7c55a0c328952e2aad747b8894b9ee45b18c284e73f6abd7878eb1f",
   },
   {
-    id: "usr-arthur",
-    name: "Arthur",
-    email: "arthur@copower.com",
-    role: "innovacion",
-    passwordHash: "52ec43c6788fc1e1471005c4fab6f39e3b5f0d2c18d5adf01dc1ad68595cb7f8",
-  },
-  {
-    id: "usr-gerencia",
-    name: "Gerencia",
-    email: "gerencia@copower.com",
-    role: "gerencia",
-    passwordHash: "edfd657457b413ac9ae5bd304eacac18b181d0a5ca3cd7424c755bb7ca7436d3",
-  },
-  {
-    id: "usr-operacion",
-    name: "Operación",
-    email: "operacion@copower.com",
+    id: "usr-william",
+    name: "William Triana",
+    email: "ingeniero.confiabilidad@copower.com.co",
     role: "operacion",
-    passwordHash: "2f2d3f374865dad84c9ec01a4c1c867ca73ac9dadfa555d4c239b2fbc25511c9",
+    title: "Ingeniero de confiabilidad",
+    passwordHash: "1ccf78b181d2a5c00b4d76d74e1251a1b4842516e7d0e97bf4b54b1067fe5223",
   },
   {
-    id: "usr-juan-carlos-pabon",
-    name: "Juan Carlos Pabón",
-    email: "juan.carlos.pabon@copower.com",
-    role: "generacion",
-    passwordHash: "0cea4f3a67fde2f1198053ffad21ced52d79dffc072141b6399955331282b8ca",
-  },
-  {
-    id: "usr-admin-demo",
-    name: "Admin COPOWER",
-    email: "admincopower",
-    role: "admin",
-    passwordHash: "c143f10a8b5f4ba8c9d943f7a24e5073cc0a9cedfdb801b581154b1aa2dbc1fd",
+    id: "usr-hector",
+    name: "Hector Amaya",
+    email: "lideroperaciones@copower.com.co",
+    role: "operacion",
+    title: "Líder de operación",
+    passwordHash: "b64c1d4d73ec98a61bd75a957902af0146c83f06f4dfebb11ef3b8e37d6e7c58",
   },
 ];
-
-/** Acceso de prueba. Usuario y clave son la misma palabra. */
-export const DEMO_LOGIN = {
-  user: "admincopower",
-  password: "admincopower",
-} as const;
 
 export function findUserByEmail(email: string): AppUser | undefined {
   const key = email.trim().toLowerCase();

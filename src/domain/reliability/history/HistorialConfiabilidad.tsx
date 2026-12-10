@@ -37,7 +37,7 @@ export function HistorialConfiabilidad({ month, onOpen }: Props) {
       <header className="card section-head">
         <div>
           <p className="hist-kicker">Confiabilidad 2026</p>
-          <h2>Cómo va el parque</h2>
+          <h2>App de Confiabilidad COPOWER</h2>
         </div>
         <button type="button" className="hist-link" onClick={() => setOpen(true)}>
           Ver más

@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { LogIn } from "lucide-react";
 import { InformeLogo } from "../reports/InformeBrandChrome";
-import { authenticate, DEMO_LOGIN } from "./users";
+import { authenticate } from "./users";
 import type { SessionUser } from "./users";
 
 type Props = {
@@ -49,9 +48,9 @@ export function LoginScreen({ onSuccess }: Props) {
       <div className="login-card">
         <header className="login-brand">
           <InformeLogo className="app-logo app-logo--login" />
-          <h1 className="login-brand-title">Cómo va el parque</h1>
+          <h1 className="login-brand-title">App de Confiabilidad COPOWER</h1>
           <p className="login-brand-sub">
-            Una lectura corta del cierre para gerencia, coordinación de campo y operación.
+            Lectura del cierre para gerencia, coordinación de campo y operación.
           </p>
         </header>
 
@@ -64,25 +63,11 @@ export function LoginScreen({ onSuccess }: Props) {
           ))}
         </ul>
 
-        <button
-          type="button"
-          className="login-submit"
-          disabled={busy}
-          onClick={() => void enter(DEMO_LOGIN.user, DEMO_LOGIN.password)}
-        >
-          <LogIn size={18} aria-hidden />
-          {busy ? "Ingresando…" : "Entrar a probar"}
-        </button>
-        <p className="login-demo-hint">
-          Usuario y clave de prueba: <strong>{DEMO_LOGIN.user}</strong>
-        </p>
-
         <form className="login-form" onSubmit={onSubmit} noValidate>
-          <p className="login-or">o ingrese con su usuario</p>
           <label className="login-field">
-            <span>Usuario</span>
+            <span>Correo</span>
             <input
-              type="text"
+              type="email"
               name="username"
               autoComplete="username"
               autoCapitalize="none"
@@ -91,7 +76,7 @@ export function LoginScreen({ onSuccess }: Props) {
               enterKeyHint="next"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admincopower"
+              placeholder="correo@copower.com.co"
               required
               disabled={busy}
             />
@@ -105,7 +90,7 @@ export function LoginScreen({ onSuccess }: Props) {
               enterKeyHint="go"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="admincopower"
+              placeholder="Contraseña"
               required
               disabled={busy}
             />
@@ -119,7 +104,7 @@ export function LoginScreen({ onSuccess }: Props) {
 
           <button
             type="submit"
-            className="login-secondary"
+            className="login-submit"
             disabled={busy || !email.trim() || !password}
           >
             {busy ? "Ingresando…" : "Iniciar sesión"}

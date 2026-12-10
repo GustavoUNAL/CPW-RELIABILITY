@@ -23265,6 +23265,36 @@ body:has(.informes-report-only) {
   padding-top: 0.35rem;
 }
 
+.shell-manual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.shell-manual-link,
+.shell-manual-dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--panel-soft) 88%, transparent);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+.shell-manual-link:hover,
+.shell-manual-dl:hover {
+  color: var(--text);
+  border-color: color-mix(in oklab, #409eff 35%, var(--border));
+  background: color-mix(in oklab, #409eff 8%, var(--panel));
+}
+
 .shell-theme {
   justify-content: flex-start;
 }

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manual — App de Confiabilidad COPOWER</title>
+<style>
+  @page { size: A4; margin: 20mm; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #e6e6e6;
+    color: #111;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11pt;
+    line-height: 1.42;
+  }
+  .sheet {
+    max-width: 210mm;
+    margin: 16px auto 36px;
+    background: #fff;
+    padding: 18mm 18mm 22mm;
+    border: 1px solid #bbb;
+    box-shadow: 0 1px 3px rgba(0,0,0,.1);
+  }
+  .doc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    border-bottom: 1.4pt solid #111;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .doc-head img { height: 40px; width: auto; }
+  .doc-head .meta {
+    text-align: right;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8pt;
+    line-height: 1.35;
+    color: #222;
+  }
+  .doc-title {
+    margin: 1.1rem 0 .25rem;
+    font-size: 17pt;
+    text-align: center;
+    font-weight: 700;
+  }
+  .doc-sub {
+    margin: 0 0 1.1rem;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+    color: #333;
+  }
+  nav.toc {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.5pt;
+    margin-bottom: 1.3rem;
+  }
+  nav.toc h2 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    margin: 0 0 .4rem;
+    border: 0;
+  }
+  nav.toc ol { margin: 0; padding-left: 1.2rem; }
+  nav.toc a { color: #111; text-decoration: none; border-bottom: 0.4pt dotted #777; }
+  h2 {
+    font-size: 12.5pt;
+    margin: 1.45rem 0 .45rem;
+    padding-bottom: .15rem;
+    border-bottom: 0.8pt solid #111;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11pt; margin: .9rem 0 .3rem; page-break-after: avoid; }
+  h4 { font-size: 10.5pt; margin: .7rem 0 .2rem; font-style: italic; }
+  p { margin: 0 0 .48rem; text-align: justify; }
+  ul, ol { margin: 0 0 .6rem; padding-left: 1.25rem; }
+  li { margin: .12rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: .4rem 0 .75rem;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8.5pt;
+  }
+  th, td { border: 0.55pt solid #444; padding: .3rem .4rem; vertical-align: top; text-align: left; }
+  th { background: #f2f2f2; }
+  code { font-family: "Courier New", Courier, monospace; font-size: 8.5pt; }
+  pre {
+    margin: .4rem 0 .7rem;
+    padding: .55rem .65rem;
+    border: 0.55pt solid #666;
+    background: #fafafa;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 8pt;
+    white-space: pre-wrap;
+  }
+  .note {
+    margin: .55rem 0;
+    padding: .5rem .65rem;
+    border: 0.55pt solid #666;
+    background: #fafafa;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+  }
+  .footer {
+    margin-top: 1.6rem;
+    padding-top: .55rem;
+    border-top: 0.8pt solid #111;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8pt;
+    color: #333;
+  }
+  @media print {
+    body { background: #fff; }
+    .sheet { margin: 0; border: 0; box-shadow: none; max-width: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<article class="sheet">
+  <header class="doc-head">
+    <img src="copower-logo.png" alt="COPOWER Energy Solutions" />
+    <div class="meta">
+      COPOWER Energy Solutions<br />
+      App de Confiabilidad COPOWER<br />
+      Manual de usuario, arquitectura e integración<br />
+      Documento interno · Diciembre 2026 · v1.1
+    </div>
+  </header>
+
+  <h1 class="doc-title">Manual de usuario, arquitectura e integración</h1>
+  <p class="doc-sub">App de Confiabilidad COPOWER · PutNorte (Costayaco / Vonú) y Pad 4 (Acordionero)</p>
+
+  <nav class="toc">
+    <h2>Contenido</h2>
+    <ol>
+      <li><a href="#proposito">Propósito y alcance</a></li>
+      <li><a href="#arquitectura">Arquitectura del sistema</a></li>
+      <li><a href="#integracion">Guía de integración a otras apps</a></li>
+      <li><a href="#auth">Acceso, usuarios y roles</a></li>
+      <li><a href="#navegacion">Navegación y rutas</a></li>
+      <li><a href="#inicio">Inicio global</a></li>
+      <li><a href="#putnorte">Dossier PutNorte</a></li>
+      <li><a href="#vonu">Dossier Vonú</a></li>
+      <li><a href="#pad4">Dossier Pad 4</a></li>
+      <li><a href="#modulos">Módulos transversales</a></li>
+      <li><a href="#presentaciones">Presentaciones mensuales</a></li>
+      <li><a href="#datos">Datos, carpetas y ETL</a></li>
+      <li><a href="#api">Contratos de datos y APIs</a></li>
+      <li><a href="#despliegue">Despliegue y operación</a></li>
+      <li><a href="#glosario">Glosario</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#limites">Limitaciones</a></li>
+    </ol>
+  </nav>
+
+  <section id="proposito">
+    <h2>1. Propósito y alcance</h2>
+    <p>La <strong>App de Confiabilidad COPOWER</strong> es el tablero web para seguimiento de parques de generación frente a Gran Tierra Energy (GTE). Consolida disponibilidad, confiabilidad, generación, fallas FO-GE-033, mantenimiento, pruebas y presentaciones mensuales, con lectura dual GTE (oficial) y COPOWER (operativa / diaria).</p>
+    <p>Ámbito: PutNorte — Costayaco (meta A% 98 %) y Vonú (meta A% 90 %) — y Pad 4 Acordionero (contrato N+1, no consolidado con PutNorte).</p>
+  </section>
+
+  <section id="arquitectura">
+    <h2>2. Arquitectura del sistema</h2>
+    <h3>2.1 Capas</h3>
+    <table>
+      <thead><tr><th>Capa</th><th>Responsabilidad</th><th>Ubicación</th></tr></thead>
+      <tbody>
+        <tr><td>UI / SPA</td><td>React 19 + TypeScript + Vite 8 + Recharts + Lucide</td><td><code>src/</code></td></tr>
+        <tr><td>Dominio</td><td>Tipos, métricas, catálogos, historial, RCA, auth</td><td><code>src/domain/reliability/</code></td></tr>
+        <tr><td>Navegación</td><td>Rutas SPA, dossier de parque, árbol de módulos</td><td><code>nav/</code>, <code>App.tsx</code></td></tr>
+        <tr><td>Datos fuente</td><td>Excel/PDF/HTML de campo y GTE</td><td><code>data/Costayaco</code>, <code>data/Acordionero</code></td></tr>
+        <tr><td>Packs JSON</td><td>Salida de ETL consumida por la UI</td><td><code>src/domain/reliability/history/data/</code></td></tr>
+        <tr><td>Servidor</td><td>Estáticos, presentaciones, analítica</td><td><code>server/opsai-server.mjs</code></td></tr>
+        <tr><td>Proceso</td><td>PM2 <code>opsai-reliability</code> en :4173</td><td><code>ecosystem.config.cjs</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>2.2 Diagrama lógico</h3>
+<pre>Excel GTE / reporte diario / FO / sábana MTO
+        │
+        ▼
+   scripts ETL (npm run etl:*)
+        │
+        ▼
+  JSON / catálogos TS  ──────►  SPA React (rutas /parques, /dashboard, …)
+        │                              │
+        ▼                              ▼
+ data/.../informes (HTML/PDF)    Auth local (hash SHA-256)
+        │
+        ▼
+ /presentaciones/{campo}/{AAAA-MM}/  (Vite plugin + opsai-server)
+        │
+        ▼
+  Nginx / proxy → reliability.opsai.space → 127.0.0.1:4173
+</pre>
+
+    <h3>2.3 Archivos clave</h3>
+    <table>
+      <thead><tr><th>Archivo</th><th>Rol</th></tr></thead>
+      <tbody>
+        <tr><td><code>src/App.tsx</code></td><td>Shell, sidebar, mes, tema, montaje dossier / login</td></tr>
+        <tr><td><code>src/domain/reliability/nav/ParkDossier.tsx</code></td><td>Secciones por parque</td></tr>
+        <tr><td><code>src/domain/reliability/nav/urlRouting.ts</code></td><td>URLs SPA</td></tr>
+        <tr><td><code>src/domain/reliability/nav/HomeBoard.tsx</code></td><td>Inicio global</td></tr>
+        <tr><td><code>src/domain/reliability/reports/ParkInformesHtml.tsx</code></td><td>Presentación HTML + PDF</td></tr>
+        <tr><td><code>src/domain/reliability/reports/monthlyPresentationsCatalog.ts</code></td><td>Índice HTML/PDF por mes</td></tr>
+        <tr><td><code>src/domain/reliability/auth/users.ts</code></td><td>Usuarios, roles, hash de contraseña</td></tr>
+        <tr><td><code>server/opsai-server.mjs</code></td><td>Producción</td></tr>
+        <tr><td><code>vite.config.ts</code></td><td>Dev + plugin <code>/presentaciones</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="integracion">
+    <h2>3. Guía de integración a otras apps</h2>
+    <p>Para integrar o reutilizar esta plataforma desde otra aplicación COPOWER, conviene tratarla como un <strong>módulo de dominio</strong> con contratos estables:</p>
+
+    <h3>3.1 Embebido (iframe / microfrontend)</h3>
+    <ul>
+      <li>URL base producción: <code>https://reliability.opsai.space</code> (proxy a :4173).</li>
+      <li>Deep links recomendados: <code>/parques/costayaco/presentacion</code>, <code>/parques/costayaco/fallas</code>, <code>/</code>.</li>
+      <li>Informes públicos: <code>/informes/...</code> (sin login obligatorio en rutas de informe standalone).</li>
+      <li>Presentación cruda: <code>/presentaciones/costayaco/2026-12/indicadores-diciembre-2026-GTE.html</code>.</li>
+    </ul>
+
+    <h3>3.2 Consumo de datos (sin UI)</h3>
+    <ul>
+      <li>Packs diarios: importar JSON generados por ETL (<code>decemberDailyGte.json</code>, etc.).</li>
+      <li>Índice de presentación: <code>GET /presentaciones/{campo}/{AAAA-MM}/index.json</code> → <code>{ htmlFile, pdfFile, files }</code>.</li>
+      <li>Analítica (si se habilita): <code>POST /api/analytics</code> → <code>data/analytics/usage.json</code>.</li>
+    </ul>
+
+    <h3>3.3 Extender un parque o sección</h3>
+    <ol>
+      <li>Agregar sección en <code>PARK_SECTIONS</code> (<code>ParkDossier.tsx</code>).</li>
+      <li>Renderizar cuerpo en <code>ParkSectionBody</code>.</li>
+      <li>Registrar path en <code>urlRouting.ts</code> si aplica deep link.</li>
+      <li>Añadir datos bajo <code>data/{Campo}/...</code> y, si hace falta, script ETL + entrada en catálogo.</li>
+    </ol>
+
+    <h3>3.4 Extender una presentación mensual</h3>
+    <ol>
+      <li>Colocar HTML/PDF en <code>data/.../informes/AAAA-MM/</code> (preferir nombre <code>*-GTE.html</code>).</li>
+      <li>Registrar en <code>monthlyPresentationsCatalog.ts</code> (htmlFile, pdfFile, status, note).</li>
+      <li>Verificar <code>/presentaciones/.../index.json</code>.</li>
+    </ol>
+
+    <h3>3.5 Auth al integrar</h3>
+    <ul>
+      <li>Hash: SHA-256 de <code>cpw-rel:{email}:{password}</code> (minúsculas en email).</li>
+      <li>Catálogo en <code>APP_USERS</code> (<code>users.ts</code>). No guardar contraseñas en claro.</li>
+      <li><code>AUTH_ENABLED=true</code> fuerza login; <code>false</code> usa <code>LOCAL_PREVIEW_USER</code>.</li>
+      <li>Roles: <code>admin</code>, <code>innovacion</code>, <code>gerencia</code>, <code>operacion</code>, <code>generacion</code> (este último solo Informes).</li>
+    </ul>
+
+    <div class="note"><strong>Contrato mínimo para otra app:</strong> (1) deep link de parque/sección, (2) index.json de presentaciones, (3) pack JSON diario con campos disp/conf/mwh/daily/unitsDetail, (4) rol de sesión si se comparte shell de usuario.</div>
+  </section>
+
+  <section id="auth">
+    <h2>4. Acceso, usuarios y roles</h2>
+    <p>Login con correo corporativo. Las contraseñas se validan en cliente mediante hash; no se muestran en la UI.</p>
+    <table>
+      <thead><tr><th>Nombre</th><th>Cargo</th><th>Correo</th><th>Rol app</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Gustavo Arteaga</td>
+          <td>Administrador · Innovación</td>
+          <td>innovacion.confiabilidad@copower.com.co</td>
+          <td>admin</td>
+        </tr>
+        <tr>
+          <td>William Triana</td>
+          <td>Ingeniero de confiabilidad</td>
+          <td>ingeniero.confiabilidad@copower.com.co</td>
+          <td>operacion</td>
+        </tr>
+        <tr>
+          <td>Hector Amaya</td>
+          <td>Líder de operación</td>
+          <td>lideroperaciones@copower.com.co</td>
+          <td>operacion</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Las contraseñas de acceso se entregan por canal seguro al administrador del sistema (no se imprimen en este documento de arquitectura). Archivo de catálogo: <code>src/domain/reliability/auth/users.ts</code>.</p>
+    <h3>Permisos por rol</h3>
+    <ul>
+      <li><strong>admin</strong>: plataforma completa + Admin (usuarios / uso).</li>
+      <li><strong>operacion</strong>: dossier, análisis operativo, sin módulo Admin.</li>
+      <li><strong>generacion</strong>: solo Informes.</li>
+    </ul>
+  </section>
+
+  <section id="navegacion">
+    <h2>5. Navegación y rutas</h2>
+    <h3>Barra lateral</h3>
+    <ol>
+      <li>Inicio → <code>/</code></li>
+      <li>Parques: PutNorte, Vonú, Pad 4 → <code>/parques/{campo}/{seccion}</code></li>
+      <li>También: Análisis y Reunión</li>
+      <li>Selector de mes (Ene–Dic 2026)</li>
+      <li>Usuario, cierre de sesión (si auth activa), tema claro/oscuro</li>
+    </ol>
+    <h3>Perfiles</h3>
+    <table>
+      <thead><tr><th>ID</th><th>UI</th><th>Meta</th></tr></thead>
+      <tbody>
+        <tr><td>costayaco</td><td>PutNorte · Costayaco · Bloque Chaza</td><td>A% 98 %</td></tr>
+        <tr><td>vonu</td><td>Vonú</td><td>A% 90 %</td></tr>
+        <tr><td>pad4</td><td>Pad 4 · Acordionero</td><td>N+1</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="inicio">
+    <h2>6. Inicio global</h2>
+    <p>Tarjetas PutNorte / Vonú / Pad 4 (disponibilidad, MWh, FO) y gráfica diaria (MWh + disponibilidad vs meta). Fuentes: packs JSON diarios ETL. Clic en tarjeta abre el dossier.</p>
+  </section>
+
+  <section id="putnorte">
+    <h2>7. Dossier PutNorte (Costayaco)</h2>
+    <p>Base: <code>/parques/costayaco/...</code></p>
+    <table>
+      <thead><tr><th>Sección</th><th>Función</th></tr></thead>
+      <tbody>
+        <tr><td>Inicio</td><td>KPIs del mes, vs meta, accesos, ficha técnica</td></tr>
+        <tr><td>Fallas</td><td>Calendario FO-GE-033 (nov digitalizado)</td></tr>
+        <tr><td>Causas</td><td>RCA por evento, editable, <code>?id=EVT-...</code></td></tr>
+        <tr><td>Mantenimiento</td><td>Sábanas MTO, PDF/XLSX</td></tr>
+        <tr><td>Pruebas</td><td>Máxima carga, Windrock, cromatografía</td></tr>
+        <tr><td>Máquinas</td><td>Flota CPW; fuente Auto/GTE/COPOWER</td></tr>
+        <tr><td>Desempeño</td><td>Gráficos y eficiencia</td></tr>
+        <tr><td>Contrato</td><td>Metas Orden 1</td></tr>
+        <tr><td>Activos</td><td>Inventario conceptual</td></tr>
+        <tr><td>Presentación</td><td>HTML embebido + Descargar PDF</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="vonu">
+    <h2>8. Dossier Vonú</h2>
+    <p><code>/parques/vonu/...</code> — Inicio, Desempeño, Contrato, Máquinas, Activos, Fallas. Meta 90 %. Sin Causas / Mantenimiento / Pruebas / Presentación. FO no aplica carpeta Vonú en el periodo.</p>
+  </section>
+
+  <section id="pad4">
+    <h2>9. Dossier Pad 4</h2>
+    <p><code>/parques/pad4/...</code> — Inicio, Fallas, Parada del 12, Pruebas, Protecciones, Válvulas, Presentación. Contrato N+1.</p>
+  </section>
+
+  <section id="modulos">
+    <h2>10. Módulos transversales</h2>
+    <ul>
+      <li>Dashboard, Campos, Generación/Operación</li>
+      <li>Concertación y Facturación (periodos fijos)</li>
+      <li>Confiabilidad (fórmulas, eventos, RCA, riesgo)</li>
+      <li>Mantenimiento, Activos, CAPA, Planeación</li>
+      <li>Informes (Resultados de Gestión, reunión GTE)</li>
+      <li>Admin (usuarios y uso)</li>
+    </ul>
+  </section>
+
+  <section id="presentaciones">
+    <h2>11. Presentaciones mensuales</h2>
+    <ol>
+      <li>Archivos en <code>data/{Costayaco|Acordionero}/informes/AAAA-MM/</code></li>
+      <li>URL <code>/presentaciones/{costayaco|acordionero}/{AAAA-MM}/...</code></li>
+      <li><code>index.json</code> elige <code>*-GTE.html</code> y PDF</li>
+      <li>UI parque: iframe + Descargar PDF</li>
+      <li>Diciembre 2026: 11 láminas preliminares · <code>npm run build:dic-indicadores</code></li>
+    </ol>
+  </section>
+
+  <section id="datos">
+    <h2>12. Datos, carpetas y ETL</h2>
+<pre>data/Costayaco/
+  operacion/reporte-diario/AAAA-MM/
+  operacion/pruebas/AAAA-MM/
+  fallas/AAAA-MM/...
+  Mantenimiento/sabana/AAAA-MM/
+  GTE/AAAA-MM/
+  informes/AAAA-MM/
+data/Acordionero/   (Pad 4)
+data/inbox/ → clasificar → data/archivo/</pre>
+    <table>
+      <thead><tr><th>Script</th><th>Salida</th></tr></thead>
+      <tbody>
+        <tr><td><code>etl:dic-diario-gte</code></td><td>Pack diario PutNorte/Vonú</td></tr>
+        <tr><td><code>etl:nov-diario-gte</code></td><td>Pack noviembre</td></tr>
+        <tr><td><code>etl:dic-diario-pad4</code> / <code>etl:nov-diario-pad4</code></td><td>Packs Pad 4</td></tr>
+        <tr><td><code>build:dic-indicadores</code></td><td>HTML+PDF diciembre</td></tr>
+        <tr><td><code>audit:data</code></td><td>Auditoría</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="api">
+    <h2>13. Contratos de datos y APIs</h2>
+    <h3>13.1 index.json de presentaciones</h3>
+<pre>{
+  "field": "costayaco",
+  "isoMonth": "2026-12",
+  "htmlFile": "indicadores-diciembre-2026-GTE.html",
+  "pdfFile": "indicadores-diciembre-2026-GTE.pdf",
+  "files": ["..."]
+}</pre>
+    <h3>13.2 Pack diario (resumen)</h3>
+    <p>Campos típicos por field (<code>costayaco</code> / <code>vonu</code>): <code>disp</code>, <code>conf</code>, <code>mwh</code>, <code>days</code>, <code>fallas</code>, <code>hOp</code>, <code>hSb</code>, <code>hMtoP</code>, <code>hMtoC</code>, <code>hExt</code>, <code>daily[]</code>, <code>unitsDetail[]</code>, <code>observaciones[]</code>. Meta raíz: <code>corte</code>, <code>sourceFile</code>, <code>generatedAt</code>, <code>dateRange</code>.</p>
+    <h3>13.3 Analítica</h3>
+    <p><code>POST /api/analytics</code> con eventos de uso (si el cliente lo envía). Persistencia en <code>data/analytics/usage.json</code>.</p>
+  </section>
+
+  <section id="despliegue">
+    <h2>14. Despliegue y operación</h2>
+    <ol>
+      <li><code>npm ci</code></li>
+      <li><code>npm run build</code></li>
+      <li><code>npm run deploy:pm2</code> o <code>bash scripts/deploy-server.sh</code> tras <code>git pull</code></li>
+      <li>Proceso: <code>opsai-reliability</code> · <code>127.0.0.1:4173</code></li>
+    </ol>
+    <p>Desarrollo: <code>npm run dev</code> → puerto 5175.</p>
+  </section>
+
+  <section id="glosario">
+    <h2>15. Glosario</h2>
+    <table>
+      <thead><tr><th>Término</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td>A%</td><td>Disponibilidad. Meta CYC 98 %, Vonú 90 %.</td></tr>
+        <tr><td>R%</td><td>Confiabilidad contractual. Meta 98 %.</td></tr>
+        <tr><td>FO-GE-033</td><td>Formato de falla GTE.</td></tr>
+        <tr><td>FO / PF</td><td>Falla imputable / parada no imputable.</td></tr>
+        <tr><td>MTO / CCM</td><td>Mantenimiento / centro de control.</td></tr>
+        <tr><td>GTE / COPOWER</td><td>Fuente oficial / lectura operativa.</td></tr>
+        <tr><td>N+1</td><td>Pad 4 aparte de PutNorte.</td></tr>
+        <tr><td>MTBF / MTTR</td><td>Tiempo medio entre fallas / reparación.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="checklist">
+    <h2>16. Checklist operativo</h2>
+    <ol>
+      <li>Iniciar sesión con correo corporativo.</li>
+      <li>Revisar Inicio y fecha de corte.</li>
+      <li>Seleccionar mes.</li>
+      <li>Entrar al parque y recorrer secciones de la reunión.</li>
+      <li>Presentación: HTML + PDF.</li>
+      <li>Análisis: conciliar COPOWER vs GTE.</li>
+      <li>Nuevo Excel: ETL → build indicadores si aplica → deploy.</li>
+    </ol>
+  </section>
+
+  <section id="limites">
+    <h2>17. Limitaciones actuales</h2>
+    <div class="note">
+      <ul style="margin:0;padding-left:1.1rem">
+        <li>FO digitalizado principalmente en noviembre 2026.</li>
+        <li>Vonú sin Causas / Presentación / FO en dossier.</li>
+        <li>Presentación diciembre PutNorte: preliminar.</li>
+        <li>Menú lateral no lista todos los módulos internos.</li>
+        <li>Pad 4 N+1: no consolidar con PutNorte/Vonú.</li>
+        <li>Auth en cliente (SPA); para SSO corporativo hace falta capa adicional.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>COPOWER Energy Solutions · App de Confiabilidad COPOWER · Manual de usuario, arquitectura e integración · Documento interno · Diciembre 2026 · v1.1</p>
+  </footer>
+</article>
+</body>
+</html>

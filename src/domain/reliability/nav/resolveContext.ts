@@ -351,7 +351,7 @@ export function resolveViewContext(page: PageKey, leafId: string): ViewContext {
     return {
       report: "dual",
       monthOrder: PLATFORM_MONTH_ORDER,
-      reportLabel: "Cómo va el parque",
+      reportLabel: "App de Confiabilidad COPOWER",
       reportShort: "Inicio",
     };
   }

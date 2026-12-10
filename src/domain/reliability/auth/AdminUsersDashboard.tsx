@@ -33,6 +33,7 @@ export function AdminUsersDashboard() {
                 </span>
               </header>
               <p className="admin-user-email">{u.email}</p>
+              {u.title ? <p className="admin-user-hint">{u.title}</p> : null}
               <p className="admin-user-hint">{ROLE_HINT[u.role]}</p>
               <dl className="admin-user-meta">
                 <div>

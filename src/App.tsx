@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react";
+import { BookOpen, Download, LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react";
 import { InformeLogo } from "./domain/reliability/reports/InformeBrandChrome";
 import { PlatformContent } from "./domain/reliability/reports/PlatformContent";
 import type { RcaCaseDetail } from "./domain/reliability/reports/gteJuneRcaCases";
@@ -747,6 +747,27 @@ function App() {
               <span>Salir</span>
             </button>
             ) : null}
+          </div>
+          <div className="shell-manual" aria-label="Manual de uso">
+            <a
+              className="shell-manual-link"
+              href="/manual/manual-confiabilidad-copower.html"
+              target="_blank"
+              rel="noreferrer"
+              title="Abrir manual de uso (HTML)"
+            >
+              <BookOpen size={14} aria-hidden />
+              <span>Manual de uso</span>
+            </a>
+            <a
+              className="shell-manual-dl"
+              href="/manual/manual-confiabilidad-copower.odt"
+              download="manual-confiabilidad-copower.odt"
+              title="Descargar manual (OpenDocument)"
+            >
+              <Download size={14} aria-hidden />
+              <span>ODT</span>
+            </a>
           </div>
           <div className="theme-switch-row shell-theme">
             <span>Oscuro</span>

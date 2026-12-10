@@ -28,6 +28,8 @@ const MIME = {
   ".webp": "image/webp",
   ".gif": "image/gif",
   ".pdf": "application/pdf",
+  ".odt": "application/vnd.oasis.opendocument.text",
+  ".ods": "application/vnd.oasis.opendocument.spreadsheet",
   ".ico": "image/x-icon",
   ".woff": "font/woff",
   ".woff2": "font/woff2",
@@ -425,8 +427,20 @@ function serveStatic(req, res) {
     return;
   }
 
-  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    // SPA fallback
+  const requestedExt = path.extname(filePath).toLowerCase();
+  const missing = !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory();
+  // No hacer SPA fallback para assets (manual ODT/PDF/etc.): evita servir index.html con MIME incorrecto.
+  const assetExt =
+    requestedExt &&
+    requestedExt !== ".html" &&
+    Object.prototype.hasOwnProperty.call(MIME, requestedExt);
+
+  if (missing) {
+    if (assetExt) {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("Not found");
+      return;
+    }
     filePath = path.join(DIST, "index.html");
   }
 
@@ -437,10 +451,16 @@ function serveStatic(req, res) {
   }
 
   const ext = path.extname(filePath).toLowerCase();
-  res.writeHead(200, {
+  const headers = {
     "Content-Type": MIME[ext] || "application/octet-stream",
     "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=86400",
-  });
+  };
+  // Forzar descarga del manual ODT (no SPA / no vista inline accidental).
+  if (ext === ".odt" && filePath.includes(`${path.sep}manual${path.sep}`)) {
+    const base = path.basename(filePath).replace(/"/g, "");
+    headers["Content-Disposition"] = `attachment; filename="${base}"`;
+  }
+  res.writeHead(200, headers);
   fs.createReadStream(filePath).pipe(res);
 }
 

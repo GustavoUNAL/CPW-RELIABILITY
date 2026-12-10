@@ -339,7 +339,7 @@ export const PROJECT_NAV_TREE: NavModule[] = [
   },
 ];
 
-export const PROJECT_TITLE = "Cómo va el parque";
+export const PROJECT_TITLE = "App de Confiabilidad COPOWER";
 
 /** Primera hoja navegable de un módulo (profundidad recursiva). */
 export function firstLeafId(nodes: NavNode[]): string | null {
