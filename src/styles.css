@@ -21921,11 +21921,14 @@ body:has(.informes-report-only) {
 }
 
 .home-board {
-  max-width: 1080px;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
 }
 
 .home-hero {
-  max-width: 42rem;
+  width: 100%;
+  max-width: none;
   margin-bottom: 1.25rem;
 }
 
@@ -22066,7 +22069,8 @@ body:has(.informes-report-only) {
 
 .home-chart-copy {
   min-width: min(100%, 16rem);
-  max-width: 40rem;
+  max-width: none;
+  flex: 1 1 16rem;
 }
 
 .home-chart-head h2 {
@@ -27847,7 +27851,8 @@ body:has(.informes-report-only) {
   }
 
   .home-board {
-    width: min(100%, 1180px);
+    width: 100%;
+    max-width: none;
   }
 
   .home-parks {
