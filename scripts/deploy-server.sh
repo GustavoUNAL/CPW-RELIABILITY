@@ -10,9 +10,10 @@ echo "==> Pull"
 git pull --ff-only origin main
 
 echo "==> Install"
-if [[ -f package-lock.json ]]; then
-  npm ci
+if [[ -f package-lock.json ]] && npm ci; then
+  :
 else
+  echo "==> npm ci falló o no hay lock; usando npm install"
   npm install
 fi
 
